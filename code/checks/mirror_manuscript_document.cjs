@@ -6,11 +6,12 @@ const {pathToFileURL, fileURLToPath} = require('node:url');
 const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '../..');
 const folder = path.join(root, 'fig', '排版检查');
-const name = '有限势垒磁镜中的快离子损失与镜比收益_中文底稿';
+const article = process.argv.includes('--article');
+const name = '有限势垒磁镜中的快离子损失与镜比收益_中文'+(article?'主稿':'底稿');
 const base = path.join(root, 'report', name);
 const markdown = fs.readFileSync(base+'.md','utf8');
 fs.mkdirSync(folder, {recursive:true});
-const shot = label => path.join(folder, 'draft-'+label+'.png');
+const shot = label => path.join(folder, (article?'article-':'draft-')+label+'.png');
 const counts = (pattern) => (markdown.match(pattern)||[]).length;
 
 function checkLinks(links) {
@@ -50,7 +51,7 @@ const formulas = (counts(/\$/g) - markers)/2;
         checkLinks(summary.links);
         delete summary.links;
         console.log('Manuscript',summary);
-        assert.deepEqual(summary,{formula:formulas,display:markers/2,figure:10,tables:11,
+        assert.deepEqual(summary,{formula:formulas,display:markers/2,figure:article?3:16,tables:article?2:20,
             badImages:0,mathErrors:0,stray:0,anchors:0});
         for (const width of [1060,800,390,330]) {
             await page.setViewportSize({width,height:910});
@@ -63,13 +64,13 @@ const formulas = (counts(/\$/g) - markers)/2;
             if (size.width>width+1) errors.push([width,size]);
             if (width===1060) {
                 await page.screenshot({path:shot('title')});
-                for(const n of ['6.7','6.8']){
+                for(const n of article?['2.2','3.2','4.2','5.2']:['6.7','6.8','6.9','6.10','6.11','6.12','6.13','6.14','6.15','6.16']){
                     const heading=page.locator('h3').filter({hasText:n+'　'});
                     await heading.evaluate(e=>e.scrollIntoView());
                     await page.screenshot({path:shot('section'+n)});
                 }
                 for (let i=0;i<summary.figure;i++) await page.locator('img').nth(i).screenshot({path:shot(i+1)});
-                for (const index of [2,4,5,9,10,11,12,13]) {
+                for (const index of article?[2,3,4,5,7]:[2,4,5,9,10,11,12,13,14,15,16,17,18,19,20,21]) {
                     await page.locator('h2').nth(index).evaluate(e=>e.scrollIntoView());
                     await page.screenshot({path:shot('section'+index)});
                 }

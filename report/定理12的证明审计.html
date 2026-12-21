@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>定理 12 的证明审计</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="reading.css" />
+<style>
+    body{overflow-wrap:break-word}
+    p:has(>math[display="block"]){overflow-x:auto}
+    math[display="block"]{width:max-content;margin:.55em auto;overflow:visible}
+    h2{font-size:1.32rem;margin-top:2.3em}
+    table{max-width:100%}
+    </style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">定理 12 的证明审计</h1>
+</header>
+<p><strong>结论。</strong> 在原来的确定性慢化模型、固定轨道和正的紧过渡区内，补证后可以保留式 (O0) 的指数、两个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi>/</mi><mi>M</mi></mrow></math> 因子和原来的正则性假设。原稿最需要展开的是移动初值的局部密度估计。另有两处必须交代的推理，分别是从给定截面出发计算通量，以及在对后向方程求导之前证明解绝对连续。这些补证已写入底稿。</p>
+<p><a href="有限势垒磁镜中的快离子损失与镜比收益_中文底稿.html#过渡区里式-l2-究竟多算准了哪几项">定理 12</a> · <a href="有限势垒磁镜中的快离子损失与镜比收益_中文底稿.html#g.2-为什么两次穿越无限接近时核仍可控">逆矩估计</a> · <a href="有限势垒磁镜中的快离子损失与镜比收益_中文底稿.html#h.2-短程直达的密度和布朗桥">局部分部积分</a> · <a href="有限势垒磁镜中的快离子损失与镜比收益_中文底稿.html#附录-o-过渡区内实际出射与式-l2-的一致比较">附录 O 全文</a> · <a href="./有限势垒磁镜中的快离子损失与镜比收益_中文底稿.md">逐行核对用的 Markdown</a></p>
+<h2 id="审计的命题">1　审计的命题</h2>
+<p>在均匀独立的初始位置、各向同性的初始方向下，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mrow><mi>R</mi><mo>,</mo><mi>l</mi></mrow></msub></math> 记录实际首次合格穿越的累计概率。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math> 是含完整周期修正的连续方程 (L2) 的解。设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>=</mo><mi>R</mi><mi>l</mi><mi>/</mi><mi>L</mi></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi><mo>=</mo><mn>4</mn><mi>R</mi><mi>l</mi></mrow></math>。固定长度单位和轨道，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>κ</mi></math> 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">]</mo></mrow></math> 上正且连续可微，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ζ</mi></math> 为 Lipschitz 函数，闭锥前为正，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow></math>。审计要证明存在同一对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo>,</mo><msub><mi>R</mi><mn>0</mn></msub></mrow></math>，使所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>≥</mo><msub><mi>R</mi><mn>0</mn></msub></mrow></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>c</mi><mo>−</mo></msub><mo>,</mo><msub><mi>c</mi><mo>+</mo></msub><mo stretchy="false" form="postfix">]</mo><mo>⊂</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 都满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><munder><mi mathvariant="normal">sup</mi><mrow><mn>0</mn><mo>≤</mo><mi>u</mi><mo>≤</mo><mi>T</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>G</mi><mrow><mi>R</mi><mo>,</mo><mi>l</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mi>u</mi></msubsup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>C</mi><msup><mi>l</mi><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow></msup><mi>/</mi><msup><mi>M</mi><mn>2</mn></msup><mi>.</mi></mrow></math></p>
+<p><strong>逻辑分界在 O.6。</strong> 到式 (O11) 已经证明定理。O.7 用它来提取积分的二阶项和周期修正，O.8 只核对这些系数及有限参数误差。后两节即使完全删去，定理也不依赖图 16 或任何拟合。</p>
+<h2 id="密度估计为什么成立">2　密度估计为什么成立</h2>
+<h3 id="先查最容易丢掉的幂次">2.1　先查最容易丢掉的幂次</h3>
+<p>短时路程记为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>=</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，时间增量为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>h</mi><mo>=</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo>≍</mo><mi>r</mi></mrow></math>。近极点时，方向横向波动为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>r</mi></msqrt></math> 量级，轴向速度的亏损是横向偏角的平方，位移亏损再多一次时间积分。因而两个横坐标和一个位移差的自然尺度分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mi>r</mi></msqrt><mo>,</mo><msqrt><mi>r</mi></msqrt><mo>,</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></math>。这个量纲判断只能提示应有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>r</mi><mrow><mi>−</mi><mn>3</mn></mrow></msup></math>，它本身证明不了密度存在，更证明不了导数一致有界。</p>
+<p>按 G.2 的定义令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math> 为积分后的投影路径减去其平均值后的平方积分。这里用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>m</mi><mn>0</mn></msub></math> 表示 G.2 的随机最大投影除以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>h</mi></msqrt></math>，避免同本附录的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi><mo>=</mo><mn>4</mn><mi>R</mi><mi>l</mi></mrow></math> 混淆。取任意正整数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>，按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> 个等距时刻条件化，由热核上界和两顶球冠的面积得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>0</mn></msub><mo>&lt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mi>k</mi><msup><mi>x</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mi>.</mi></mrow></math></p>
+<p>在最大投影附近，对长度 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi><mo>≥</mo><msub><mi>c</mi><mn>0</mn></msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>0</mn></msub><mi>/</mi><mi>Q</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></math> 的缩放区间，沿某一固定方向的分量斜率绝对值至少为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>c</mi><mn>1</mn></msub><msup><mi>h</mi><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup><msub><mi>m</mi><mn>0</mn></msub></mrow></math> 且不变号。由区间上的方差恒等式</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mo>∫</mo><mi>I</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>F</mi><mo>−</mo><msub><mover><mi>F</mi><mo accent="true">‾</mo></mover><mi>I</mi></msub><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>b</mi></mrow></mfrac><msub><mo>∫</mo><mi>I</mi></msub><msub><mo>∫</mo><mi>I</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>w</mi></mrow></math></p>
+<p>得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi><mo>≥</mo><msub><mi>c</mi><mn>2</mn></msub><msup><mi>h</mi><mn>4</mn></msup><msubsup><mi>m</mi><mn>0</mn><mn>2</mn></msubsup><msup><mi>b</mi><mn>3</mn></msup></mrow></math>。其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>h</mi></math> 来自换回原时间。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math> 的所有正阶矩和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>m</mi><mn>0</mn></msub></math> 的所有逆矩一致有界，就足以控制 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi><mi>/</mi><msup><mi>h</mi><mn>4</mn></msup></mrow></math> 的所有逆矩。球冠中心随初值移动不改变面积，此处对起始方向一致。</p>
+<h3 id="逆矩只能在正确的区域使用">2.2　逆矩只能在正确的区域使用</h3>
+<p>初端投影应垂直于初始方向 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>N</mi><mn>0</mn></msub></math>，末端二维坐标投影到固定的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>e</mi><mo>⟂</mo></msup></math>。后者在赤道退化。若把北极附近的逆矩界当成整个球面上的逆矩界来使用，分部积分便失去依据。重新计算三维缩放向量的协方差行列式得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>h</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>e</mi><mo>⋅</mo><msub><mi>N</mi><mn>1</mn></msub><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><msup><mi>r</mi><mrow><mi>−</mi><mn>6</mn></mrow></msup><mo>=</mo><mn>8</mn><mo stretchy="false" form="prefix">|</mo><mi>e</mi><mo>⋅</mo><msub><mi>N</mi><mn>1</mn></msub><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mi>/</mi><mi>r</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>6</mn></msup><mi>V</mi><mi>/</mi><msup><mi>h</mi><mn>4</mn></msup><mi>.</mi></mrow></math></p>
+<p>修订稿在较大的北极邻域内构造局部逆，并保留较小邻域内的原始截断。每次散度运算用乘积公式展开，新权重仍含原始截断或其某阶导数。这样可以任意多次迭代。这里复核了 <a href="https://www.hairer.org/notes/Malliavin.pdf#page=51">Hairer 讲义的命题 5.24 与推论 5.25</a> 对散度的估计和<a href="https://www.hairer.org/notes/Malliavin.pdf#page=55">引理 6.8</a> 的分部积分公式。局部逆的构造及其对移动初值的一致性由底稿 H.2、O.3 给出。</p>
+<h3 id="从分布极限到可求和的估计">2.3　从分布极限到可求和的估计</h3>
+<p>把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ε</mi><mo>=</mo><msqrt><mi>r</mi></msqrt></mrow></math>、横向初值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Λ</mi><mo>=</mo><mi>h</mi><mi>/</mi><mi>r</mi></mrow></math>、速度剖面 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi></math> 先当作独立参数。单位区间的线性旋转方程使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>−</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>ε</mi></mrow></math> 在零点通过参数导数的平均延拓。对带北极截断的特征函数，可先插入位移差坐标的任意固定次幂，再对上述参数求一次导数，最后取足够多次分部积分。所得频率界在反演时可积，乘一个频率分量后仍可积。故归一化密度、参数导数、终端空间导数都受 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mi>v</mi><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>j</mi></mrow></msup></mrow></math> 控制，其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> 可任取。回代实际参数只需 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>κ</mi></math> 的一阶导数。</p>
+<p>球面归一化因子是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mi>π</mi><mo stretchy="false" form="prefix">|</mo><mi>e</mi><mo>⋅</mo><msup><mi>n</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">|</mo></mrow></math>。在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow></math> 时对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>v</mi></math> 积分，留下方差为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><msub><mi>κ</mi><mi>s</mi></msub></mrow></math> 的二维高斯密度乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mi>π</mi></mrow></math>，得到 (O4) 的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi>/</mi><msub><mi>κ</mi><mi>s</mi></msub></mrow></math>。另一项独立核对是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>∂</mi><mi>x</mi></msub><mi>P</mi></mrow></math> 的幂次。微分带来 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>r</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup></math>，对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> 积分抵消同样的幂，因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∫</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>∂</mi><mi>x</mi></msub><mi>P</mi><mo stretchy="false" form="prefix">|</mo><mi>d</mi><mi>x</mi><mo>≤</mo><mi>C</mi><msup><mi>r</mi><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow></math>。只证明缩放随机变量依分布收敛，无法得到这两步需要的误差界。</p>
+<h2 id="逐行核对">3　逐行核对</h2>
+<p>两列行号分别对应审计前和修订后的中文底稿 Markdown，连续公式连同上下文一起核对。查阅时也可直接按式号定位。</p>
+<h3 id="前提和依赖">3.1　前提和依赖</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">原行</th>
+<th style="text-align: left;">修订行</th>
+<th style="text-align: left;">判断与依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">642–656</td>
+<td style="text-align: left;">642–656</td>
+<td style="text-align: left;">式 (24) 保留。初生位置若在端面上带原子，O.1 的绝对连续上界可能失效。已在定理中明写抽样条件。</td>
+</tr>
+<tr>
+<td style="text-align: left;">1071–1079</td>
+<td style="text-align: left;">1071–1079</td>
+<td style="text-align: left;">式 (L2) 保留。转置前乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mi>t</mi></msub><mi>/</mi><mi>M</mi></mrow></math>，不会出现无穷量乘以零。</td>
+</tr>
+<tr>
+<td style="text-align: left;">1179–1189</td>
+<td style="text-align: left;">1179–1189</td>
+<td style="text-align: left;">补充常数的量词和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow></math>。固定轨道，不对任意变化的慢化轨道声称统一常数。</td>
+</tr>
+<tr>
+<td style="text-align: left;">1191–1213</td>
+<td style="text-align: left;">1191–1213</td>
+<td style="text-align: left;">修正正权条件。要求非负且在正测度集合上取正值。单点指示函数虽有界变差，却给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>B</mi><mi>w</mi></msub><mo>=</mo><mn>0</mn></mrow></math>。</td>
+</tr>
+<tr>
+<td style="text-align: left;">1514–1535</td>
+<td style="text-align: left;">1514–1535</td>
+<td style="text-align: left;">D.1 的期望穿越强度正确。初生相位平均出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">|</mo><mi>ξ</mi><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mi>κ</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，再由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math> 换元得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><msub><mi>a</mi><mi>s</mi></msub><mi>/</mi><mi>M</mi></mrow></math>。</td>
+</tr>
+<tr>
+<td style="text-align: left;">1831–1841</td>
+<td style="text-align: left;">1831–1841</td>
+<td style="text-align: left;">G.1 的单向段数界可从固定方向出发使用。原相位平均不自动给出固定相位的密度公式。</td>
+</tr>
+<tr>
+<td style="text-align: left;">1854–1877</td>
+<td style="text-align: left;">1854–1877</td>
+<td style="text-align: left;">G.2 的随机旋转导数、二次型和独立径向方差正确。四维行列式为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn><msup><mi>e</mi><mrow><mn>6</mn><mi>G</mi></mrow></msup><msup><mi>h</mi><mn>2</mn></msup><mi>V</mi></mrow></math>。</td>
+</tr>
+<tr>
+<td style="text-align: left;">1879–1888</td>
+<td style="text-align: left;">1879–1894</td>
+<td style="text-align: left;">补出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi><mi>/</mi><msup><mi>h</mi><mn>4</mn></msup></mrow></math> 的逆矩界，核对区间长度的三次幂以及对初始方向的一致性。</td>
+</tr>
+<tr>
+<td style="text-align: left;">1890–1900</td>
+<td style="text-align: left;">1896–1906</td>
+<td style="text-align: left;">未缩放密度的多项式界成立。偏离事件要对密度及其导数作带权估计，不能只用尾概率。</td>
+</tr>
+<tr>
+<td style="text-align: left;">2079–2103</td>
+<td style="text-align: left;">2085–2109</td>
+<td style="text-align: left;">H.2 的位移差等式和单位时间变分成立。独立参数下先定义延拓，再回代实际速度。</td>
+</tr>
+<tr>
+<td style="text-align: left;">2104–2105</td>
+<td style="text-align: left;">2110–2121</td>
+<td style="text-align: left;">补出局部逆、散度迭代及支撑保持。核对缩放后行列式与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>r</mi><mrow><mi>−</mi><mn>6</mn></mrow></msup></math> 的来源。</td>
+</tr>
+<tr>
+<td style="text-align: left;">2107–2123</td>
+<td style="text-align: left;">2123–2139</td>
+<td style="text-align: left;">北极起点的桥极限相容。O.3 只需要一般初值下第一坐标的边缘，无需布朗桥一阶矩。</td>
+</tr>
+<tr>
+<td style="text-align: left;">2201</td>
+<td style="text-align: left;">2217</td>
+<td style="text-align: left;">热核可微展开给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>h</mi><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 在零点的延拓。仅调用展开中与轨道无关的部分。</td>
+</tr>
+<tr>
+<td style="text-align: left;">2236–2282</td>
+<td style="text-align: left;">2252–2298</td>
+<td style="text-align: left;">周期势核的符号与归一化正确。由 (I3) 有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>δ</mi><mo>=</mo><mi>C</mi><mo>−</mo><mi>q</mi></mrow></math>，球面局部平面化不再另乘 2。</td>
+</tr>
+<tr>
+<td style="text-align: left;">2544–2557</td>
+<td style="text-align: left;">2560–2573</td>
+<td style="text-align: left;">乘子和终点延拓正确。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>ψ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>α</mi></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>δ</mi><mo stretchy="false" form="prefix">(</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow></math>。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="首次穿越与传播密度">3.2　首次穿越与传播密度</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">原行</th>
+<th style="text-align: left;">修订行</th>
+<th style="text-align: left;">判断与依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2956–2966</td>
+<td style="text-align: left;">2972–2982</td>
+<td style="text-align: left;">O.1 的首次测度被全部穿越强度支配。支配是测度不等式，未断言首次标记均匀。</td>
+</tr>
+<tr>
+<td style="text-align: left;">2968–2976</td>
+<td style="text-align: left;">2984–2994</td>
+<td style="text-align: left;">补充停止时刻、自由重启、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi><mo>=</mo><mi>T</mi></mrow></math> 的定义。旋转及反射对称性消去方位和符号。</td>
+</tr>
+<tr>
+<td style="text-align: left;">2978–2987</td>
+<td style="text-align: left;">2996–3005</td>
+<td style="text-align: left;">核对 (O1) 两次积分的顺序。取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover><mi mathvariant="normal">Φ</mi><mo accent="true">‾</mo></mover><mo>=</mo><mi>w</mi></mrow></math> 后两式右侧完全相同。</td>
+</tr>
+<tr>
+<td style="text-align: left;">2989–3005</td>
+<td style="text-align: left;">3007–3023</td>
+<td style="text-align: left;">在 (I2) 中置 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>z</mi><mo>=</mo><mi>ρ</mi><msup><mi>p</mi><mo>′</mo></msup></mrow></math>。由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mo>=</mo><mi>ρ</mi><mi>C</mi><mo>+</mo><mi>ρ</mi><msub><mi mathvariant="script">𝒦</mi><mi>ρ</mi></msub><mi>U</mi></mrow></math> 及 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi><mi>ρ</mi><mo>=</mo><mi>a</mi></mrow></math> 得到 (O2)。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3005–3019</td>
+<td style="text-align: left;">3023–3037</td>
+<td style="text-align: left;">每个核项对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ρ</mi></math> 的导数至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mi>/</mi><msup><mi>n</mi><mn>2</mn></msup></mrow></math>。小参数逆算子可用 Neumann 级数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>λ</mi></math> 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math> 处仍有统一 Lipschitz 界。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3021–3033</td>
+<td style="text-align: left;">3039–3053</td>
+<td style="text-align: left;">补固定截面的通量公式。先远离出发时刻，再以正负部分取极限。每极的通量乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>M</mi></math> 后为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>l</mi><msub><mi>a</mi><mi>t</mi></msub></mrow></math>，保留 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow></math> 的返回。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3035–3041</td>
+<td style="text-align: left;">3055–3070</td>
+<td style="text-align: left;">明确横向坐标的有界范围与求导时固定的变量。实际方向由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mi>r</mi><mo>≥</mo><mi>R</mi><mi>l</mi><mo>=</mo><mi>c</mi><mi>L</mi></mrow></math> 保证落在同一个范围内。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3043–3049</td>
+<td style="text-align: left;">3072–3108</td>
+<td style="text-align: left;">补移动初值、局部非退化、加权傅里叶反演及极限。式 (O4) 的指数和前因子通过独立核对。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3051–3055</td>
+<td style="text-align: left;">3110–3116</td>
+<td style="text-align: left;">对南极分支和低位移分支分别插入光滑截断。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>&lt;</mo><mi>l</mi></mrow></math> 时横坐标可无界，只调用固定球冠估计。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3057–3062</td>
+<td style="text-align: left;">3118–3130</td>
+<td style="text-align: left;">逐格积分差至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>l</mi><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>∂</mi><mi>x</mi></msub><mi>P</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>1</mn></msub></mrow></math>。勒让德导数产生 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></math>，积分后为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><msub><mi>r</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo></mrow></math>，得到 (O5)。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="近处求和和后向问题">3.3　近处求和和后向问题</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">原行</th>
+<th style="text-align: left;">修订行</th>
+<th style="text-align: left;">判断与依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3064–3068</td>
+<td style="text-align: left;">3132–3136</td>
+<td style="text-align: left;">跨过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math> 时用零延拓。保留的分支上 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>v</mi><mi>/</mi><mi>d</mi><mi>r</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mi>r</mi><mn>3</mn></msup><mo>&gt;</mo><mn>0</mn></mrow></math>，没有反向计数。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3070–3080</td>
+<td style="text-align: left;">3138–3148</td>
+<td style="text-align: left;">只用平方根的半阶连续性和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mi>x</mi><mo>≥</mo><mi>R</mi><mi>l</mi></mrow></math>。从未假定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ζ</mi></math> 正下界，也未除以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><msub><mi>ζ</mi><mi>s</mi></msub></msqrt></math>。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3082–3089</td>
+<td style="text-align: left;">3150–3165</td>
+<td style="text-align: left;">补逐截面误差被积函数的界。先对初始标记取上确界，再对时间积分，用平移估计控制 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>w</mi></math>。上限为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>16</mn><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3091–3100</td>
+<td style="text-align: left;">3167–3176</td>
+<td style="text-align: left;">(O6) 的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi>/</mi><mi>n</mi><mo>=</mo><mi>l</mi><mi>/</mi><mi>x</mi></mrow></math> 正确。高斯指数系数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ζ</mi><mi>s</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><msub><mi>κ</mi><mi>s</mi></msub><mi>R</mi><mi>n</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>ρ</mi><mi>s</mi></msub><mi>/</mi><mi>n</mi></mrow></math>。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3102–3108</td>
+<td style="text-align: left;">3178–3184</td>
+<td style="text-align: left;">冻结误差和为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msqrt><msub><mi>r</mi><mo>*</mo></msub></msqrt><mo stretchy="false" form="postfix">)</mo></mrow></math>。末段按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mo>*</mo></msub><mo>−</mo><mi>n</mi></mrow></math> 求和，保留最靠近截断处的一个格点。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3110–3118</td>
+<td style="text-align: left;">3186–3194</td>
+<td style="text-align: left;">分离调和和后极限常数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>+</mi><msub><mi>γ</mi><mi mathvariant="normal">E</mi></msub></mrow></math>，势核项为负。尾和至多常数乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>l</mi><mi>/</mi><msub><mi>r</mi><mo>*</mo></msub></mrow></math>。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3120–3127</td>
+<td style="text-align: left;">3196–3211</td>
+<td style="text-align: left;">补出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mi>w</mi></mrow></math> 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>r</mi><mi>/</mi><mi>r</mi></mrow></math> 下的平移误差和冻结 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>λ</mi></math> 的指数积分。(O8) 中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>δ</mi></math> 为正号。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3129–3137</td>
+<td style="text-align: left;">3213–3228</td>
+<td style="text-align: left;">用 (O2) 逐标记抵消，列全 (O9) 的七项误差。先取初始标记上确界的范数足以配对未知的首次测度。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3139–3150</td>
+<td style="text-align: left;">3230–3241</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>U</mi></math> 直接解预解核方程，避免除以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow></math>。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mo>=</mo><mi>U</mi><mi>/</mi><mi>A</mi></mrow></math> 的代换合法。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3151–3158</td>
+<td style="text-align: left;">3242–3249</td>
+<td style="text-align: left;">导数右端符号为正。积分因子迭代给 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mo>≥</mo><mn>0</mn></mrow></math>，代回原式给 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mo>≤</mo><mn>1</mn></mrow></math>。逆算子含恒等项，其界为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>T</mi><mi>/</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3160–3166</td>
+<td style="text-align: left;">3251–3257</td>
+<td style="text-align: left;">在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>h</mi><mo>&lt;</mo><mi>l</mi></mrow></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>h</mi><mo>≥</mo><mi>l</mi></mrow></math> 分别积分，双向 Schur 扰动为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，从而正向和后向逆均一致有界。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3168–3172</td>
+<td style="text-align: left;">3259–3284</td>
+<td style="text-align: left;">原文未先证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>w</mi></math> 的绝对连续性。修订稿先固定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>l</mi></math> 证明，再沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>h</mi></math> 固定的方向求导，得到与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>l</mi></math> 无关的 (O10)。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3174–3182</td>
+<td style="text-align: left;">3286–3302</td>
+<td style="text-align: left;">(O11) 的两个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi>/</mi><mi>M</mi></mrow></math> 分别由缩放残差与首次穿越测度给出。没有用小范数假设近似整个返回算子。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3184–3186</td>
+<td style="text-align: left;">3304–3306</td>
+<td style="text-align: left;">斜坡的导数积分至多为 1。固定参数逐点取极限后取上确界即可，两个端点都无原子。至此主定理闭合。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="附加展开与数值段">3.4　附加展开与数值段</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">原行</th>
+<th style="text-align: left;">修订行</th>
+<th style="text-align: left;">判断与依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3188–3205</td>
+<td style="text-align: left;">3308–3325</td>
+<td style="text-align: left;">(O12) 在有统一 Lipschitz 界和上确界的输入族上成立，范数是时间变量的二范数。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3207–3215</td>
+<td style="text-align: left;">3327–3335</td>
+<td style="text-align: left;">两个指数尾项由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Z</mi><mo>≍</mo><mi>t</mi><mi>/</mi><mi>l</mi></mrow></math> 控制，无需 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi></math> 单调。含 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>t</mi></mrow></math> 的误差可平方积分。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3217–3225</td>
+<td style="text-align: left;">3337–3360</td>
+<td style="text-align: left;">补出残差。带 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>L</mi></mrow></math> 的一项使用有速率的逆差界，另一个含 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="script">ℬ</mi><msub><mi>g</mi><mi>c</mi></msub></mrow></math> 的输入只需紧集上的强收敛。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3227–3234</td>
+<td style="text-align: left;">3362–3375</td>
+<td style="text-align: left;">(O13) 与 (O11) 共同给出实际累计量的二阶项。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>C</mi><mi>w</mi></msub></math> 的符号正确。新增初始时刻的反例界定一致性。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3236–3243</td>
+<td style="text-align: left;">3377–3384</td>
+<td style="text-align: left;">对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>λ</mi></mrow></math> 的导数核总质量趋于 1。初始短层在二范数下消失，参数插值全段有统一 Schur 界。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3244–3251</td>
+<td style="text-align: left;">3385–3392</td>
+<td style="text-align: left;">乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>L</mi><mn>3</mn></msup></math> 后使用两次紧输入族上的收敛。周期修正给出的系数是正的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>π</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>24</mn><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mn>2</mn></msup><msub><mi>g</mi><mi>c</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>c</mi><mo>+</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3253</td>
+<td style="text-align: left;">3394</td>
+<td style="text-align: left;">截至 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>q</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup></math> 后的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>L</mi><mrow><mi>−</mi><mn>3</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></math> 对数误差再乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi>/</mi><mi>L</mi></mrow></math> 和解的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，得到累计 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>L</mi><mrow><mi>−</mi><mn>5</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></math>。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3255–3257</td>
+<td style="text-align: left;">3396–3398</td>
+<td style="text-align: left;">补出图 16 的双端加密网格与周期项的实际算法。独立复算见下文。</td>
+</tr>
+<tr>
+<td style="text-align: left;">3259</td>
+<td style="text-align: left;">3400</td>
+<td style="text-align: left;">从已有细档模拟筛选 22 点并重新计算平均绝对相对偏差，修正动能数据的末位舍入。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="哪些一致性得到了证明">4　哪些一致性得到了证明</h2>
+<p><strong>误差的来源。</strong> 在式 (O9) 的尺度上，以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>r</mi><mo>*</mo></msub></math> 为切分点，格点和换成积分给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>l</mi><mi>/</mi><msubsup><mi>r</mi><mo>*</mo><mn>2</mn></msubsup></mrow></math>，近端冻结给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><msub><mi>r</mi><mo>*</mo></msub></msqrt></math>。令两者相等得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>r</mi><mo>*</mo></msub><mo>=</mo><msup><mi>l</mi><mrow><mn>2</mn><mi>/</mi><mn>5</mn></mrow></msup></mrow></math>。其余项中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><msub><mi>r</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>l</mi><mrow><mn>3</mn><mi>/</mi><mn>5</mn></mrow></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>l</mi><mi>/</mi><msub><mi>r</mi><mo>*</mo></msub><mo>=</mo><msup><mi>l</mi><mrow><mn>3</mn><mi>/</mi><mn>5</mn></mrow></msup></mrow></math>，均更小。这里需要 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>c</mi><mo>−</mo></msub><mo>&gt;</mo><mn>0</mn></mrow></math>。逆界中则要控制 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>T</mi><mi>/</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>M</mi></mrow></math>，其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi><mo>=</mo><mn>4</mn><mi>c</mi><mi>L</mi></mrow></math>。这些界从未让 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math> 随 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> 收敛到某个特定值。</p>
+<p><strong>两种极限不能混用。</strong> 式 (O11) 可以对所有截止时刻统一，也可对上确界和全变差统一有界的权重族使用。若用宽度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">Δ</mi></math> 的区间求平均密度，就会额外损失 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi>/</mi><mi mathvariant="normal">Δ</mi></mrow></math>。由累计误差直接求导得不到逐点密度误差。</p>
+<p>还有两个可以直接检验的反例，限定了附加展开所能声称的范围。</p>
+<ol type="1">
+<li>固定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>，在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math> 有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>a</mi><mn>0</mn></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，比 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>g</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></math> 大 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>a</mi><mn>0</mn><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>c</mi><mo>+</mo><msub><mi>a</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow></math>。而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>f</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></math>，故 (O14) 的左侧第一项在初点恒为零，目标函数在初点却严格为正。由于两侧连续，删掉单个初点也不能消除邻域中的上确界差。这两个例子否定的是连续方程的密度展开在全时段一致成立，未给出实际密度和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math> 之差的反例。</li>
+<li>固定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math> 时，每个固定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>l</mi></math> 的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="script">𝒯</mi><mi>l</mi></msub></math> 都有平方可积核，是紧算子。因而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>P</mi><mi>l</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>c</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>I</mi></mrow></math> 紧。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>P</mi><mi>l</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo>−</mo><msubsup><mi>P</mi><mo>*</mo><mrow><mi>−</mi><mn>1</mn></mrow></msubsup></mrow></math> 在算子范数中趋零，则乘以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mn>4</mn><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>c</mi><mo>+</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow></math> 的算子也必须紧。在一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math> 有正下界的区间上，取两两不交的子区间的归一化指示函数，就能否定这一点。O.7 只在紧的输入族上使用强收敛。</li>
+</ol>
+<h2 id="附录-o.8-的独立复核">5　附录 O.8 的独立复核</h2>
+<p><a href="../code/checks/audit_theorem12.py">复算脚本</a> 不调用原 Volterra 求解器的系数函数。对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>1.98</mn><mi>t</mi></mrow></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><mn>0.01</mn></mrow></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>d</mi></mrow></math>，把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="script">ℬ</mi><msub><mi>g</mi><mi>c</mi></msub></mrow></math> 中最容易发生数值相消的部分解析积掉，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mfrac><mrow><msub><mi>g</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>g</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>h</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>h</mi><mo>=</mo><mfrac><mrow><mn>8</mn><mi>c</mi><mi>d</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mfrac><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow></math></p>
+<p>正则部分用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn><mi>/</mi><mi>h</mi></mrow></math> 计算，外层取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mi>/</mi><mn>2</mn></mrow></math>。160 点和 320 点的积分差小于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></math>。下表为动能权重 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>w</mi><mo>=</mo><mi>u</mi><mo>−</mo><mi>d</mi></mrow></math>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>A</mi><mi>w</mi></msub></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mi>w</mi></msub></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>C</mi><mi>w</mi></msub></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>D</mi><mi>w</mi></msub></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.245066835</td>
+<td style="text-align: right;">0.121343971</td>
+<td style="text-align: right;">0.020994457</td>
+<td style="text-align: right;">0.195836578</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.097462401</td>
+<td style="text-align: right;">0.019194875</td>
+<td style="text-align: right;">0.029943776</td>
+<td style="text-align: right;">0.007746021</td>
+</tr>
+</tbody>
+</table>
+<p>对照 <a href="../data/flight/log_order.csv">56 行方程结果</a>，由存档的开关周期修正两列重新反推系数。900 格与 1800 格的最大变化分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2.3694</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1.2555</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow></math>。在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>=</mo><mn>0.25</mn></mrow></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mn>576</mn></mrow></math> 时，反推的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>C</mi><mi>w</mi></msub></math> 约为 0.02576，仍高于理论极限 0.02099。网格加密和渐近收敛衡量的是不同误差。</p>
+<p>由<a href="../data/flight/transition_mc.csv">原始汇总表</a>的细档筛选 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.25</mn><mo>≤</mo><mn>4</mn><mi>R</mi><mi>l</mi><mi>/</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi><mo>≤</mo><mn>4</mn></mrow></math>，与<a href="../data/flight/linear_memory.csv">960 格计算</a>按镜比和间距逐点配对。22 个点的平均绝对相对偏差分别为动能 0.6434950378%、粒子数 0.4025665947%。原动能值 0.644% 不符合直接取三位小数的舍入，修订稿统一列四位小数。没有重新生成粒子轨迹，也没有用有限样本证明渐近阶。</p>
+<p>在仓库根目录运行 <code>python code/checks/audit_theorem12.py</code> 即可复核本节。原稿和修订稿的 SHA-256 前 16 位分别为 <code>47949F1E038FB49D</code> 和 <code>796FFE6A4830D1B3</code>。</p>
+<p><a href="README.md">研究目录</a> · <a href="定理12的证明审计.md">推导源稿</a></p>
+</body>
+</html>

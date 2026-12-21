@@ -42,3 +42,19 @@ python code/mirror_second_results.py
 - 汇总表的 quad 是六个镜比的加权二次外推，linear 是从 64 到 512 四个镜比的加权线性外推。以 $16/R$ 为自变量。权重是各点批均值方差的倒数。se 是抽样标准误，chi2 是加权残差平方和。拟合截距没有强制等于理论值。离散误差、外推偏差和短镜长公式截断误差均未包括在标准误内。
 
 主表三个长度的动能系数为 2.69899860、0.113902008、0.000119882291。两种确定性计算在这三点的最大绝对差为 $1.81\times10^{-12}$ 以内。傅里叶与拉普拉斯算法都使用勒让德基，逆向粒子法不使用这一离散。图 10 的 DT 部分检验极限与系数量级，临界镜比的复算仍用[有限渡越原表](README.md)。
+
+## 图 11、短镜长修正和高 q 周期解
+
+在仓库根目录按以下顺序复算。第一条命令会重算两个分辨率的完整截面和、布朗桥局部检验及 10 米估值。只核验已保存的结果可直接运行最后一条。
+
+```bash
+python code/checks/mirror_clock_correction.py
+python code/checks/periodic_cone.py
+python code/mirror_clock_figure.py
+python code/checks/check_release.py
+```
+
+- [完整截面和](clock_pairs.csv) 中 B 是实际飞行，B_regular 是初相均匀、锥内以轴向速度绝对值接受的规则检查。weight 为 energy 时用到端动能，number 时计数。该表取 $\kappa=1$，D 等于式 (34) 的 $D_w^*$。difference 是实际减规则，scaled 是 $-48l(B_l-\widetilde B_l)/D_w^*$，finite_slope 是式 (H6) 中实际飞行的 $(8l^2B_l-\mathcal F_l)/(lD_w)$。两档参数依次为勒让德维数 236、266，空间模数 76、88，频率数 1850、2070。检查最短间距时要单独检验差值收敛。
+- [同极短程密度差](clock_bridges.csv) 在相同的 262144 条二维布朗桥上取 64、128、256 等分。scaled 是附录 H.5 的配对样本均值除以 $D_w^*/12$，se 为一个抽样标准误，difference_to_fine 和 paired_se 为相对最细网格的配对差和标准误。variable_energy 取 $1/\kappa=1.5-s$。桥的种子为 731043，起点采样用 731044。余弦和共轭势对角度平方展开到十次，沿每条离散桥检验球冠范围和换元残差。这一检验只计算直达密度的跳量。
+- [10 米 DT 估值](clock_dt.csv) 中 change 只取 $-D_w^*/(48l)$，relative 除以式 (33) 的短镜长近似。此比值不能用作有限镜比的出射能量误差。
+- [周期损失锥](periodic_cone.csv) 中 eta 是前 80 步直接使用贝塞尔核、尾部取 8 次展开的 32 点求积，power 采用 16 点求积和 41 次幂级数。direct4 和 direct7 分别以普通半径 4 和 7 为远场匹配点，直接求解一个周期的传播和清除。lower 和 upper 是定理 8 的界，scaled_3 是 $q^3(\eta-\eta_2)$。大 $q$ 下该列放大浮点相消误差。表中的差值用于数值检验，定理中的界由附录 I 证明。

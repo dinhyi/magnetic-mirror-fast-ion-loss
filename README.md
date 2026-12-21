@@ -1,10 +1,16 @@
 # 有限势垒磁镜中的快离子损失与镜比收益
 
-**提高磁镜比，能让多少快离子留到慢化结束，又能让多少动能转移给背景等离子体？**
+**快离子第一次进入损失锥，离真正逃出磁镜还有多远？** 研究比较这两种损失判据，并计算提高镜比能给背景等离子体多留下多少慢化能量。
 
-本仓库保存中文研究底稿、推导、数值程序和复算数据。研究区分粒子第一次进入损失锥与第一次实际穿过端面，比较球面俯仰角扩散、平直角度近似和逐时本征模近似。
+| 文稿 | GitHub 阅读 | 离线阅读 |
+|---|---|---|
+| 中文主稿 | [物理问题、主要结果和算例](report/有限势垒磁镜中的快离子损失与镜比收益_中文主稿.md) | [主稿 HTML](report/有限势垒磁镜中的快离子损失与镜比收益_中文主稿.html) |
+| 完整底稿 | [定理、附录和数值检验](report/有限势垒磁镜中的快离子损失与镜比收益_中文底稿.md) | [底稿 HTML](report/有限势垒磁镜中的快离子损失与镜比收益_中文底稿.html) |
+| 定理 12 的证明审计 | [48 项逐行核对与修订依据](report/定理12的证明审计.md) | [审计报告 HTML](report/定理12的证明审计.html) |
 
-[阅读中文底稿](report/有限势垒磁镜中的快离子损失与镜比收益_中文底稿.md) · [研究资料目录](report/README.md) · [固定镜长二阶展开与图 10](data/flight/SECOND.md) · [文献对照](report/定理4与定理5查重_从磁镜寿命到首次出射.md)
+定理 12 对应主稿第 4.2 节的式 (10)。完整陈述见底稿第 6.16 节，证明见附录 O.1–O.6。审计报告按修订前后的底稿行号列出核对结果。[独立复算程序](code/checks/audit_theorem12.py) · [研究资料目录](report/README.md)
+
+在 10 米氘氚方阱的确定性慢化算例中，镜比从 50 提到 100，实际到端动能从初生总动能的 4.442% 降至 3.271%。两个镜比的飞行修正几乎相消。但在镜比 39.4 时，修正足以改变是否达到 5% 目标的判断。主稿第 5 节给出参数和数据。下表定理及图号沿用完整底稿的编号。
 
 ## 从哪里开始
 
@@ -15,16 +21,20 @@
 | 镜比和势垒共同改变时，损失怎样变化？ | [氘氚参数浏览器](report/氘氚磁镜参数浏览器.html) · [41 × 57 组参数和能谱](data/p0/README.md) |
 | 飞行过程中再次散射会改变什么？ | [端面出射和能量分配](data/flight/README.md) · [有理数下界](data/flight/certificate.csv) |
 | 固定镜长的二阶系数能否从粒子模拟中测出？ | [二阶系数汇总](data/flight/second_summary.csv) · [逐时寿命与首次出射对照](data/flight/second_compare.csv) |
+| 过渡区能否用定理 6 校准有限镜比计算？ | [逐点预测](data/flight/transition_predictions.csv) · [算法偏差](data/flight/transition_errors.csv) · [图 12](fig/manuscript/transition.png) |
+| 开启速率扩散后，飞完 10 米会改变 5% 判别吗？ | [四组对照与复算](data/flight/JOINT.md) · [临界镜比](data/flight/joint_roots.csv) · [图 13](fig/manuscript/joint.png) |
+| 允许降到势垒以下的粒子再次出射，判断会变吗？ | [停止条件与过渡区复算](data/flight/EXTENSION.md) · [数值上界](data/flight/return_bounds.csv) · [图 15](fig/manuscript/return_threshold.png) |
+| 角向约束能收紧多少动能上界？过渡首项漏掉了什么？ | [定理 11、12 的数值检验与复算](data/flight/PROOF.md) · [图 16](fig/manuscript/log_order.png) |
 
-GitHub 上可以直接读 Markdown。查看公式排版和交互内容时，请[下载仓库](https://github.com/dinhyi/magnetic-mirror-fast-ion-loss/archive/refs/heads/main.zip)，解压后在浏览器中打开 [HTML 底稿](report/有限势垒磁镜中的快离子损失与镜比收益_中文底稿.html) 或上表中的交互页面。仓库内的网页可以离线使用。
+GitHub 上可以直接读 Markdown。查看公式排版和交互内容时，请[下载仓库](https://github.com/dinhyi/magnetic-mirror-fast-ion-loss/archive/refs/heads/main.zip)，解压后在浏览器中打开 [HTML 主稿](report/有限势垒磁镜中的快离子损失与镜比收益_中文主稿.html) 或上表中的交互页面。仓库内的网页可以离线使用。
 
 ## 研究范围
 
-底稿采用确定性慢化、球面角扩散和给定约束势垒。有限渡越模型假设初生位置均匀、中央段均匀、端区很薄。以初生动能 3.5 MeV、势垒 35 keV、全长 10 米的氘氚算例为例，要求到端动能低于初生总动能的 5% 时，数值估计的临界镜比约为 39.28。独立的界能区分镜比 35 与 50 两个端点。该结果适用于底稿给定的模型和参数。
+模型采用均匀初生、中央段均匀、端区很薄的方阱。主稿先在确定性慢化下研究出射时间、重复穿越和能量损失，再用统一碰撞系数检查速率扩散的影响。给定的 5% 动能目标只用于比较模型。
 
-![固定镜长二阶系数的谱计算与粒子模拟对照](fig/manuscript/second.png)
+![进入损失锥、反射与首次穿过端面的同一条示例轨迹](fig/manuscript/article_path.png)
 
-左图使用无量纲线性慢化轨道检验二阶系数。右图使用 10 米氘氚轨道和极大镜比考察渐近极限。工程算例的临界镜比由有限镜比计算给出。具体见底稿第 6 节和附录 G。
+上图的绿色区域是损失锥。只有下图中展开位置通过整数截面，且此时方向仍在锥内，粒子才离开磁镜。灰色部分是为了计算重复穿越而保留的假想轨迹。
 
 ## 复算
 
@@ -35,18 +45,22 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -B code/checks/check_release.py
+python -B code/checks/audit_theorem12.py
+python -B code/mirror_article.py
 python -B code/mirror_second_results.py
 ~~~
 
-Linux 或 macOS 可用 `source .venv/bin/activate` 激活环境。第一项检查读取已存的结果，核对论文配图、文档链接、能谱维度和二阶系数。第二个程序从现有数据重新生成图 10、外推表和寿命对比表。完整的谱计算、粒子追踪与随机种子见[复算说明](data/flight/SECOND.md)。重算会覆盖相应的输出文件。
+Linux 或 macOS 可用 `source .venv/bin/activate` 激活环境。前两项检查只读已有数据。`check_release.py` 核对论文配图、文档链接、能谱维度和二阶系数。`audit_theorem12.py` 独立计算附录 O.8 的四个理论系数，并核对 56 行方程结果和 22 个粒子模拟点。
+
+后两项会覆盖相应的输出文件。`mirror_article.py` 重建主稿图 1–3 并核算镜比翻倍收益与交点。`mirror_second_results.py` 从现有数据重新生成完整底稿的图 10、外推表和寿命对比表。谱计算、粒子追踪与随机种子见[二阶系数复算说明](data/flight/SECOND.md)和[定理 12 复算说明](data/flight/PROOF.md)。
 
 作图使用 Microsoft YaHei，可将脚本中的字体换成本机可用的中文字体。重建阅读版需安装 Pandoc，并在仓库根目录执行以下命令。
 
 ~~~powershell
-python -B code/build_mirror_notes.py 有限势垒磁镜中的快离子损失与镜比收益_中文底稿
+python -B code/build_mirror_notes.py 有限势垒磁镜中的快离子损失与镜比收益_中文底稿 有限势垒磁镜中的快离子损失与镜比收益_中文主稿 定理12的证明审计
 ~~~
 
-浏览器排版检查是可选步骤。安装 Node.js 后，执行 `npm install --no-save playwright` 和 `npx playwright install chromium`，再运行 `node code/checks/mirror_manuscript_document.cjs`。也可通过环境变量 `CHROME_PATH` 指向已有的 Chrome 可执行文件。
+浏览器排版检查是可选步骤。安装 Node.js 后，执行 `npm install --no-save playwright` 和 `npx playwright install chromium`，再运行 `node code/checks/mirror_manuscript_document.cjs`。加上 `--article` 检查中文主稿。也可通过环境变量 `CHROME_PATH` 指向已有的 Chrome 可执行文件。
 
 ## 目录
 
@@ -59,4 +73,4 @@ python -B code/build_mirror_notes.py 有限势垒磁镜中的快离子损失与�
 | [report](report/) | 主稿、专题推导、文献核查和离线网页 |
 | [端点自相似定理](端点自相似定理/README.md) | 早期独立研究归档，内含当时的程序、图、数据和证明稿 |
 
-当前版本为研究底稿。阶段性报告保留当时的假设和计算口径，主线结论以中文底稿为准。引用的论文通过原始出处访问。
+主稿用于通读，完整底稿保留技术推导、数值检验与文献对照。早期报告保留当时的假设和计算口径。引用的论文通过原始出处访问。

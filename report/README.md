@@ -2,9 +2,23 @@
 
 ## 磁镜主线
 
+**从这里开始**　[有限势垒磁镜中快离子的首次出射与镜比收益](有限势垒磁镜中的快离子损失与镜比收益_中文主稿.md) · [网页阅读版](有限势垒磁镜中的快离子损失与镜比收益_中文主稿.html) · [主稿图表及数值核对](../code/mirror_article.py)
+
+主稿共六节。第 3 节讨论两种损失律，第 4 节讨论首次出射方程，第 5 节用同档粒子模拟比较镜比收益和单点判别。下列专题的定理及图号均沿用完整底稿。
+
+**定理 10 的来源与推广、过渡区的一致精度**　中文底稿第 6.15、6.16 节及附录 N、O 给出定理 11、12 和短距离推论。[数据与复算](../data/flight/PROOF.md) · [图 16](../fig/manuscript/log_order.png)
+
+**定理 12 的独立审计**　[逐行核对与证明修订](定理12的证明审计.md) · [网页阅读版](定理12的证明审计.html) · [附录 O.8 独立复算](../code/checks/audit_theorem12.py)
+
+**DT 过渡区与低能停止条件**　中文底稿第 6.13、6.14 节和附录 L、M 给出定理 9、10。[保留返回历史的数值检验](../data/flight/dt_smooth.csv) · [粒子数与动能交点](../data/flight/return_brackets.csv) · [图 14、15 的复算说明](../data/flight/EXTENSION.md)
+
 **中文论文底稿**　[有限势垒磁镜中快离子的球面扩散、首次逃逸与镜比收益](有限势垒磁镜中的快离子损失与镜比收益_中文底稿.md) · [网页阅读版](有限势垒磁镜中的快离子损失与镜比收益_中文底稿.html) · [5% 目标的严格判别](../data/manuscript/target_certificate.csv)
 
 **有限渡越与固定镜长二阶展开**　[图 9 和端面损失](../data/flight/README.md) · [图 10 和二阶系数](../data/flight/SECOND.md) · [与已有寿命公式对照](定理4与定理5查重_从磁镜寿命到首次出射.md)
+
+**实际飞行与周期检查**　中文底稿第 6.9、6.10 节和附录 H、I 给出定理 7、8。[图 11 的系数差](../data/flight/clock_pairs.csv) · [布朗桥模拟](../data/flight/clock_bridges.csv) · [高 q 周期解](../data/flight/periodic_cone.csv) · [复算说明](../data/flight/SECOND.md)
+
+**有限镜比与速率扩散**　中文底稿第 6.11、6.12 节和附录 J、K。[过渡区误差](../data/flight/transition_errors.csv) · [统一碰撞系数下的四组对照](../data/flight/joint_contrast.csv) · [按到端动能分组](../data/flight/joint_bands.csv) · [5% 镜比交点](../data/flight/joint_roots.csv) · [图 12、13 的复算说明](../data/flight/JOINT.md)
 
 **Li 全文复核**　[论文、代码与原始计数对照](Li论文的几何漂移与磁镜损失复核.html) · [复算数据](../data/p1/li_comparison.csv) · [三种漂移的极限](../data/p1/li_limits.csv)
 

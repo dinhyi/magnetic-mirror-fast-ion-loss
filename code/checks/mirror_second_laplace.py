@@ -191,9 +191,14 @@ def finite_part(nt):
     return amp,np.euler_gamma+np.log(T)+T*(b@reg)/amp
 
 
-def short_rows(grid):
+def short_rows(grid, lengths=None):
     n,k,sigma,period,nfreq,nh,nt,terms,damping = grid
-    lengths = .0025*2.**np.arange(6)
+    if lengths is None:
+        lengths = .0025*2.**np.arange(6)
+    else:
+        lengths = np.asarray(lengths, dtype=float)
+        if not np.all((lengths>0)&(lengths<T)) or np.any(np.diff(lengths)<=0):
+            raise ValueError("Lengths must increase strictly inside (0,T)")
     x,g = roots_legendre(nh)
     h = (x+1)*T/2
     p = sigma+2j*np.pi*np.arange(nfreq)/period
@@ -216,7 +221,7 @@ def short_rows(grid):
     amp, predicted = finite_part(nt)
     scaled = 8*lengths[:,None]**2*coefs/amp
     const = scaled+np.log(lengths[:,None])
-    slope = (scaled[:-1]-scaled[1:])/np.log(2)
+    slope = (scaled[:-1]-scaled[1:])/np.log(lengths[1:]/lengths[:-1])[:,None]
     for i,l in enumerate(lengths):
         row = dict(length=l,T=T,d=D,kappa=1,legendre=n,modes=k,period=period,
                    sigma=sigma,frequencies=nfreq,h_order=nh,t_order=nt,

@@ -6,9 +6,10 @@ import sys
 from pathlib import Path
 
 report = Path(__file__).resolve().parents[1] / "report"
+article = "有限势垒磁镜中的快离子损失与镜比收益_中文主稿"
 
 
-def manuscript_page(html):
+def manuscript_page(html, *, short=False):
     """Keep the article readable offline even when only the HTML is shared."""
     css = (report / "reading.css").read_text(encoding="utf-8")
     css += """
@@ -29,10 +30,19 @@ def manuscript_page(html):
     sections = re.findall(r'<h2 id="([^"]+)">', html)
     captions = ("引言", "球面几何", "损失界与渐近律", "首次通过方程", "氘氚算例",
                 "有限渡越", "结论", "附录 A　静态谱", "附录 B　一致展开", "附录 C　能量目标",
-                "附录 D　过渡律", "附录 E　平行动能", "附录 F　端面下界", "附录 G　二阶系数", "文献", "复算")
+                "附录 D　过渡律", "附录 E　平行动能", "附录 F　端面下界", "附录 G　二阶系数",
+                "附录 H　飞行修正", "附录 I　周期损失锥",
+                "附录 J　过渡区计算", "附录 K　联合碰撞模型",
+                "附录 L　逐时系数与返回历史", "附录 M　再次越过势垒",
+                "附录 N　锥约束与短镜长", "附录 O　过渡区误差证明", "文献", "复算")
+    if short:
+        captions = ("引言", "首次出射", "镜比收益", "过渡区方程", "氘氚算例", "结论", "文献", "证明与数据")
     entries = list(zip(sections, captions, strict=True))
-    details = dict(re.findall(r'<h3 id="([^"]+)">(6\.[78])　', html))
-    shortcuts = {"6.7": "二阶展开", "6.8": "粒子检验"}
+    details = dict(re.findall(r'<h3 id="([^"]+)">(6\.(?:[789]|1[0-6]))　', html))
+    shortcuts = {"6.7": "二阶展开", "6.8": "粒子检验", "6.9": "实际与规则检查", "6.10": "高 q 展开",
+                 "6.11": "有限镜比校准", "6.12": "速率扩散与飞行",
+                 "6.13": "DT 过渡区", "6.14": "低能停止条件",
+                 "6.15": "角散射与损失上界", "6.16": "过渡区一致精度"}
     entries[6:6] = [(key, shortcuts[num]) for key, num in details.items()]
     links = ''.join(f'<a href="#{key}">{caption}</a>' for key, caption in entries)
     nav = '<nav id="contents" aria-label="章节导航">' + links + '</nav>'
@@ -50,7 +60,8 @@ names = ("提高镜比的收益定理", "二阶展开的独立检验", "移动�
          "氘氚磁镜的逃逸谱与能量收支", "磁镜四项验证与主要结论",
          "球面本征模与解析近似的误差分解", "球面粒子模拟与独立验证",
          "Volterra加速与精度", "到端动能与镜比反求定理", "磁镜研究的前作与贡献边界",
-         "Li论文的几何漂移与磁镜损失复核", "有限势垒磁镜中的快离子损失与镜比收益_中文底稿")
+         "定理12的证明审计",
+         "Li论文的几何漂移与磁镜损失复核", "有限势垒磁镜中的快离子损失与镜比收益_中文底稿", article)
 for name in names:
     if len(sys.argv)>1 and name not in sys.argv[1:]:
         continue
@@ -60,7 +71,8 @@ for name in names:
         source = "---\ntitle: "+title[2:]+"\nlang: zh-CN\n---\n"+body
     for other in names:
         source = source.replace("]("+other+".md)", "]("+other+".html)")
-    source += "\n\n[研究目录](README.md) · [推导源稿]("+name+".md)\n"
+    label = "主稿 Markdown" if name == article else "推导源稿"
+    source += "\n\n[研究目录](README.md) · ["+label+"]("+name+".md)\n"
     proc = subprocess.run(["pandoc", "-f", "markdown+tex_math_dollars+pipe_tables",
                            "-t", "html5", "--mathml", "--standalone", "--wrap=none",
                            "--css=reading.css"], cwd=report, input=source, encoding="utf8",
@@ -82,5 +94,7 @@ for name in names:
         if (report / (audit+".html")).exists():
             html = html.replace('href="'+audit+'.md"', 'href="'+audit+'.html"')
         html = manuscript_page(html)
+    elif name == article:
+        html = manuscript_page(html, short=True)
     (report/(name+".html")).write_text(html, encoding="utf8")
     print(name, html.count("<math "), "formulas")
