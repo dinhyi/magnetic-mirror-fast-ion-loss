@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>提高镜比，氘氚聚变的 α 粒子能多留下多少能量？</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="reading.css" />
+<style>
+    body{overflow-wrap:break-word}
+    p:has(>math[display="block"]){overflow-x:auto}
+    math[display="block"]{width:max-content;margin:.55em auto;overflow:visible}
+    h2{font-size:1.32rem;margin-top:2.3em}
+    table{max-width:100%}
+    </style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">提高镜比，氘氚聚变的 α 粒子能多留下多少能量？</h1>
+</header>
+<p><a href="氘氚磁镜参数浏览器.html">打开交互图，比较任意两个镜比</a>　·　<a href="../data/p0/scan.csv">三模型总表</a>　·　<a href="../data/p0/gains.csv">镜比收益表</a>　·　<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf">原论文</a></p>
+<p>先想象在磁镜中同时产生 100 颗动能为 3.5 MeV 的 α 粒子，方向各向同性。取 35 keV 的约束势垒。我们从它们出生开始看，直到各自逃逸，或者动能降到势垒、损失锥完全闭合。</p>
+<p><strong>把镜比从 5 提到 50，最后能多留下约 25 颗粒子。</strong> 这 100 颗粒子在慢化过程中合计多交给背景等离子体约 48.6 MeV，相当于初生总动能的 <strong>13.88%</strong>。</p>
+<p>追踪这 25 颗粒子来自哪里，能看到一个容易忽略的现象。提高镜比后才免于初生即损失的那组粒子，只贡献了新增留存的 <strong>14.4%</strong>，却贡献了新增慢化转移能量的 <strong>50.4%</strong>。其中不少最终还是逃逸了，但在逃逸之前，它们已经把相当多的能量交给了等离子体。</p>
+<p>这也解释了为什么要把粒子数、逃逸能谱和能量收支放在一起看。在同一算例下，球面方程给出的<strong>途中损失粒子数降幅</strong>是原文截平解析式的 <strong>1.64 倍</strong>，给出的<strong>慢化转移能量增幅</strong>却只有它的 <strong>1.03 倍</strong>。如果反过来问，为了把理想到达端部的动能压到初生总动能的 5%，需要多大镜比，两者的答案又相差很大，分别约为 <strong>39.5 和 106.1</strong>。</p>
+<h2 id="一先把这-100-颗粒子算清楚">一、先把这 100 颗粒子算清楚</h2>
+<p>我们沿用 <a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=3">Mesa Dame、Ochs 和 Fisch（2025）的表 1 与式 (8)–(10)</a>。初生动能 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mn>3500</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><msqrt><mrow><mi>E</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub></mrow></msqrt></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><msqrt><mrow><mi mathvariant="normal">Φ</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub></mrow></msqrt></mrow></math>。其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">Φ</mi></math> 是单颗 α 粒子要克服的势垒能量。本文取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow></math>，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0.1</mn></mrow></math> 表示势垒为初生动能的 1%。</p>
+<p>把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>μ</mi></math> 记为投掷角的余弦。能量为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>E</mi></math> 时，被困的条件是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">|</mo><mi>μ</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mi>/</mi><mi>E</mi></mrow><mi>R</mi></mfrac></mrow></msqrt><mi>.</mi></mrow></math></p>
+<p>初生各向同性意味着 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">|</mo><mi>μ</mi><mo stretchy="false" form="prefix">|</mo></mrow></math> 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></math> 上均匀。记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>b</mi><mn>0</mn></msub><mo>=</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></math>，初生即损失的比例为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>b</mi><mn>0</mn></msub></mrow></math>。用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 表示慢化到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>E</mi></math> 时仍然被困的粒子占全体初生粒子的比例，记闭锥留存为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>S</mi><mi>a</mi></msub><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">球面模型，每 100 颗初生粒子</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></math></th>
+<th style="text-align: right;">从 5 到 50 的变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">初生即损失 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi></math></td>
+<td style="text-align: right;">10.446</td>
+<td style="text-align: right;">0.995</td>
+<td style="text-align: right;">−9.451</td>
+</tr>
+<tr>
+<td style="text-align: left;">慢化途中损失 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math></td>
+<td style="text-align: right;">35.275</td>
+<td style="text-align: right;">20.145</td>
+<td style="text-align: right;">−15.130</td>
+</tr>
+<tr>
+<td style="text-align: left;">闭锥时仍留存 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>S</mi><mi>a</mi></msub></math></td>
+<td style="text-align: right;">54.280</td>
+<td style="text-align: right;">78.860</td>
+<td style="text-align: right;">+24.580</td>
+</tr>
+<tr>
+<td style="text-align: left;">两类损失合计 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi><mo>+</mo><mi>P</mi></mrow></math></td>
+<td style="text-align: right;">45.720</td>
+<td style="text-align: right;">21.140</td>
+<td style="text-align: right;">−24.580</td>
+</tr>
+</tbody>
+</table>
+<p>前三行相加等于 100，表内保留三位小数。初生即损失者的动能全是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>E</mi><mn>0</mn></msub></math>，逃逸时间取零，因此在总能谱和总时间谱上各有一个质量为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi></math> 的点。后面的连续谱只画途中损失者。</p>
+<p><strong>为什么能用留存率算损失？</strong> 在慢化经过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mi>h</mi></msub><mo>&gt;</mo><msub><mi>E</mi><mi>l</mi></msub></mrow></math> 这段能量区间时，留存从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></math> 下降到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mi>l</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></math>，少掉的就是这段途中损失。于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>P</mi><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mi>l</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><mo>−</mo><msub><mi>S</mi><mi>a</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>S</mi></mrow><mrow><mi>d</mi><mi>E</mi></mrow></mfrac><mi>.</mi></mrow></math></p>
+<p>把每格 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>P</mi></mrow></math> 除以格宽就是这一格的平均 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>J</mi></math>。再除以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 才得到给定粒子途中逃逸时的条件能谱 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>p</mi><mi>E</mi></msub></math>。这样计算可以直接检查每一格有没有丢失概率。</p>
+<h2 id="二同一批粒子三种算法给出了什么谱">二、同一批粒子，三种算法给出了什么谱？</h2>
+<p>三种模型使用相同的初生分布、移动边界和慢化规律。它们在角度散射的处理上有区别。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">本文名称</th>
+<th style="text-align: left;">具体计算</th>
+<th style="text-align: left;">用来回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">球面方程</td>
+<td style="text-align: left;">直接解原文式 (10) 的角向扩散，保留 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ν</mi><mrow><mi mathvariant="normal">cot</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow></math> 漂移</td>
+<td style="text-align: left;">原文控制方程预言什么</td>
+</tr>
+<tr>
+<td style="text-align: left;">平直角度</td>
+<td style="text-align: left;">按印刷式 (14) 的标量角度更新取连续极限，只有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>2</mn><mi>ν</mi></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub></mrow></math></td>
+<td style="text-align: left;">去掉球面漂移会改变多少</td>
+</tr>
+<tr>
+<td style="text-align: left;">原文解析式</td>
+<td style="text-align: left;">对式 (36) 求和，保留原值，并用作者建议的截平法另算一遍</td>
+<td style="text-align: left;">解析近似和回升段处理分别产生多少影响</td>
+</tr>
+</tbody>
+</table>
+<p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>ν</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow></math> 作时钟，球面算子为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>∂</mi><mi>μ</mi></msub><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>μ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><msub><mi>∂</mi><mi>μ</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow></math>。靠近任一磁极时，角度漂移指向远离该极的方向。平直角度模型漏掉了这项，所以粒子更容易接近损失锥。<a href="mirror.html">角度漂移与逃逸顺序的推导</a>给出了路径比较。式 (36) 还包含本征值和振幅的近似，因此表中后两行需要分别计算。</p>
+<p>记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 为途中逃逸时的中面动能之和除以初生总动能。对途中逃逸者，平均能量和平均逃逸时间分别为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo>=</mo><msubsup><mo>∫</mo><mi mathvariant="normal">Φ</mi><msub><mi>E</mi><mn>0</mn></msub></msubsup><mfrac><mi>E</mi><msub><mi>E</mi><mn>0</mn></msub></mfrac><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>E</mi><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">⟨</mo><mi>E</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mfrac><mrow><msub><mi>E</mi><mn>0</mn></msub><mi>W</mi></mrow><mi>P</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">⟨</mo><mi>t</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mfrac><mn>1</mn><mi>P</mi></mfrac><msubsup><mo>∫</mo><mi mathvariant="normal">Φ</mi><msub><mi>E</mi><mn>0</mn></msub></msubsup><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>E</mi><mi>.</mi></mrow></math></p>
+<p>按<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=7">原文式 (19)、(44)</a>把能量换成秒。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Z</mi><mi>i</mi></msub><mo>=</mo><mn>233.33</mn></mrow></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Z</mi><mi>e</mi></msub><mo>=</mo><mn>3819.5</mn></mrow></math> 表示表 1 中的两个平行慢化系数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>τ</mi><mi>i</mi></msub><mo>=</mo><mn>2114.3</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msub><mi>τ</mi><mi>i</mi></msub><mrow><mn>3</mn><msub><mi>Z</mi><mi>e</mi></msub></mrow></mfrac><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mfrac><mrow><msub><mi>Z</mi><mi>i</mi></msub><mo>+</mo><msub><mi>Z</mi><mi>e</mi></msub></mrow><mrow><msub><mi>Z</mi><mi>i</mi></msub><mo>+</mo><msub><mi>Z</mi><mi>e</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow></mfrac><mi>.</mi></mrow></math></p>
+<p>在 35 keV 势垒下，闭锥时间为 523.75 ms。下表的两个均值只对途中逃逸者计算，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>,</mo><mi>W</mi></mrow></math> 的分母仍为全体初生粒子数和动能。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">镜比</th>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math></th>
+<th style="text-align: right;">平均动能 (keV)</th>
+<th style="text-align: right;">平均时间 (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">球面方程</td>
+<td style="text-align: right;">35.275%</td>
+<td style="text-align: right;">8.352%</td>
+<td style="text-align: right;">828.7</td>
+<td style="text-align: right;">367.53</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">平直角度</td>
+<td style="text-align: right;">44.236%</td>
+<td style="text-align: right;">9.622%</td>
+<td style="text-align: right;">761.3</td>
+<td style="text-align: right;">379.07</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">式 (36) 截平</td>
+<td style="text-align: right;">44.437%</td>
+<td style="text-align: right;">9.729%</td>
+<td style="text-align: right;">766.3</td>
+<td style="text-align: right;">377.96</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: left;">球面方程</td>
+<td style="text-align: right;">20.145%</td>
+<td style="text-align: right;">3.674%</td>
+<td style="text-align: right;">638.3</td>
+<td style="text-align: right;">402.12</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: left;">平直角度</td>
+<td style="text-align: right;">36.041%</td>
+<td style="text-align: right;">5.521%</td>
+<td style="text-align: right;">536.2</td>
+<td style="text-align: right;">420.28</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: left;">式 (36) 截平</td>
+<td style="text-align: right;">35.219%</td>
+<td style="text-align: right;">5.513%</td>
+<td style="text-align: right;">547.9</td>
+<td style="text-align: right;">417.85</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="../fig/p0/spectra.png" alt="图 1　初生后很快逃逸的粒子构成高能端尖峰。两行分别为镜比 5 和 50。零密度区间在对数纵轴上留空。" />
+<figcaption aria-hidden="true">图 1　初生后很快逃逸的粒子构成高能端尖峰。两行分别为镜比 5 和 50。零密度区间在对数纵轴上留空。</figcaption>
+</figure>
+<p><strong>平均逃逸时间为什么反而更长？</strong> 平直角度模型让更多原先能留到闭锥的粒子在后期逃掉。这些晚逃、低能的粒子也进入了平均值。以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></math> 为例，平直角度的途中逃逸者平均多等了 18.16 ms。若对所有初始被困者都计时，直到逃逸或闭锥，平均值应当是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>P</mi><mo stretchy="false" form="prefix">⟨</mo><mi>t</mi><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><msub><mi>S</mi><mi>a</mi></msub><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>b</mi><mn>0</mn></msub></mfrac><mi>.</mi></mrow></math></p>
+<p>这时球面方程给出 499.00 ms，平直角度给出 486.08 ms，顺序反过来了。比较约束时，要说清哪些粒子进入了平均值。</p>
+<h3 id="误差主要来自哪段能量">误差主要来自哪段能量？</h3>
+<p>固定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></math>，比较截平解析式与球面方程。下表把两者之差拆开，每一格的单位都是百分点。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">中面动能 (keV)</th>
+<th style="text-align: right;">球面 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math></th>
+<th style="text-align: right;">解析式多算的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math></th>
+<th style="text-align: right;">球面 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math></th>
+<th style="text-align: right;">解析式多算的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1000 至 3500</td>
+<td style="text-align: right;">3.966</td>
+<td style="text-align: right;">1.589</td>
+<td style="text-align: right;">2.310</td>
+<td style="text-align: right;">0.772</td>
+</tr>
+<tr>
+<td style="text-align: left;">350 至 1000</td>
+<td style="text-align: right;">5.130</td>
+<td style="text-align: right;">3.857</td>
+<td style="text-align: right;">0.875</td>
+<td style="text-align: right;">0.643</td>
+</tr>
+<tr>
+<td style="text-align: left;">140 至 350</td>
+<td style="text-align: right;">5.384</td>
+<td style="text-align: right;">4.646</td>
+<td style="text-align: right;">0.353</td>
+<td style="text-align: right;">0.303</td>
+</tr>
+<tr>
+<td style="text-align: left;">35 至 140</td>
+<td style="text-align: right;">5.666</td>
+<td style="text-align: right;">4.981</td>
+<td style="text-align: right;">0.136</td>
+<td style="text-align: right;">0.121</td>
+</tr>
+<tr>
+<td style="text-align: left;">合计</td>
+<td style="text-align: right;">20.145</td>
+<td style="text-align: right;">15.074</td>
+<td style="text-align: right;">3.674</td>
+<td style="text-align: right;">1.839</td>
+</tr>
+</tbody>
+</table>
+<p><strong>350 keV 以下贡献了粒子数偏差的 63.9%，只贡献动能偏差的 23.1%。</strong> 这直接说明了为什么修正后粒子数变化大，能量收支变化相对小。反过来，只占粒子数偏差 10.5% 的 1 MeV 以上部分，贡献了动能偏差的 42.0%。<a href="../data/p0/bands.csv">四个能段的原始积分</a>还列出了平直角度和未截平的结果。</p>
+<h3 id="为什么要保留式-36-的两种处理">为什么要保留式 (36) 的两种处理？</h3>
+<p>真实的首次逃逸过程中，留存粒子不会自己回来。式 (36) 的留存率在末段出现回升。<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=7">作者在第 7 页</a>提出可以在最低点之后维持常数，也提到了冻结振幅的办法。这里采用前一种，沿时间取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>S</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">p</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mrow><mi>v</mi><mo>≤</mo><mi>t</mi></mrow></msub><msub><mi>S</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">w</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，然后从这条曲线重新计算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 和归一化谱。</p>
+<p>取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0.6</mn></mrow></math>，可以看清这个选择的影响。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">处理</th>
+<th style="text-align: right;">途中损失 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math></th>
+<th style="text-align: right;">闭锥留存</th>
+<th style="text-align: right;">动能一阶矩除以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math></th>
+<th style="text-align: right;">时间一阶矩除以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">直接积分式 (36)</td>
+<td style="text-align: right;">3.016%</td>
+<td style="text-align: right;">79.446%</td>
+<td style="text-align: right;">4107.5 keV</td>
+<td style="text-align: right;">−91.54 ms</td>
+</tr>
+<tr>
+<td style="text-align: left;">截平后重新归一化</td>
+<td style="text-align: right;">5.519%</td>
+<td style="text-align: right;">76.943%</td>
+<td style="text-align: right;">2840.0 keV</td>
+<td style="text-align: right;">58.37 ms</td>
+</tr>
+<tr>
+<td style="text-align: left;">球面方程</td>
+<td style="text-align: right;">2.797%</td>
+<td style="text-align: right;">79.665%</td>
+<td style="text-align: right;">3048.7 keV</td>
+<td style="text-align: right;">39.25 ms</td>
+</tr>
+</tbody>
+</table>
+<p>第一次计算把负损失也积了进去，所得比值没有概率均值的含义。<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=8">原文图 11–13</a>在这一点的两个均值更接近截平计算，留存率更接近原式的端点。图注没有说明各图采用的具体步骤。表中负时间来自我们直接积分印刷式的检验。</p>
+<p>回到 35 keV 算例，若用未经截平的式 (36)，镜比从 5 提到 50 时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 从 43.019% 降到 34.923%，降幅为 8.096 个百分点。先前的 <strong>1.87 倍</strong>由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>15.130</mn><mi>/</mi><mn>8.096</mn></mrow></math> 得到。截平后的降幅为 9.218 个百分点，对应 <strong>1.64 倍</strong>。因此引用倍数时需要同时给出处理方法。</p>
+<h2 id="三把动能从中面一直算到端部">三、把动能从中面一直算到端部</h2>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><mi mathvariant="normal">Φ</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><msubsup><mi>x</mi><mi>a</mi><mn>2</mn></msubsup></mrow></math>，把所有能量都除以全体初生粒子的总动能。每颗途中逃逸的粒子，先在慢化中交出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>−</mo><mi>E</mi></mrow></math>，再以中面动能 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>E</mi></math> 入锥。留到闭锥的粒子则各自剩下 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">Φ</mi></math>。因此，直到逃逸或闭锥为止，背景等离子体通过慢化得到的份额为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi><mo>=</mo><msubsup><mo>∫</mo><mi>d</mi><mn>1</mn></msubsup><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><msub><mi>E</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo>−</mo><mi>W</mi><mo>−</mo><mi>d</mi><msub><mi>S</mi><mi>a</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>=</mo><mi>E</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub><mi>.</mi></mrow></math></p>
+<p>积分式有直观解释。每降下一小段能量，只有当时还在磁镜内的粒子能把这段能量交出来。把每一段乘以当时的留存比例再相加，就得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math>。</p>
+<p>如果粒子入锥后无碰撞地越过势垒，按<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=2">原文式 (2) 的能量守恒</a>，到达端部时的总动能为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>−</mo><mi mathvariant="normal">Φ</mi></mrow></math>。这里计算总动能，包含垂直分量。把初生即损失者加回来，得到两个不同的量</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><munder><munder><mrow><mi>q</mi><mo>+</mo><mi>W</mi></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">逃逸时的中面动能</mtext></munder><mo>=</mo><munder><munder><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>+</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">克服势垒</mtext></munder><mo>+</mo><munder><munder><mi>K</mi><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">理想到端动能</mtext></munder><mi>.</mi></mrow></math></p>
+<p>因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi><mo>+</mo><mi>P</mi><mo>+</mo><msub><mi>S</mi><mi>a</mi></msub><mo>=</mo><mn>1</mn></mrow></math>，所以有一个很有用的恒等式</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><menclose notation="box"><mrow><mi>D</mi><mo>+</mo><mi>K</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>d</mi><mi>.</mi></mrow></menclose></math></p>
+<p>固定势垒时，端部少到达多少动能，慢化就多交出多少能量。这条关系允许我们直接拿时间演化的积分与逃逸能谱的一阶矩相互核对。若改变势垒，右边也会改变。</p>
+<h3 id="电子和离子各得到了多少">电子和离子各得到了多少？</h3>
+<p>按原文式 (8) 的两项慢化阻力分配每一小段能量。离子得到的份额为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mi>d</mi><mn>1</mn></msubsup><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><msub><mi>E</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mfrac><msub><mi>Z</mi><mi>i</mi></msub><mrow><msub><mi>Z</mi><mi>i</mi></msub><mo>+</mo><msub><mi>Z</mi><mi>e</mi></msub><msup><mi>u</mi><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mi>e</mi></msub><mo>=</mo><mi>D</mi><mo>−</mo><msub><mi>D</mi><mi>i</mi></msub><mi>.</mi></mrow></math></p>
+<p>高能段电子阻力更大，能量降到约 543 keV 后，离子阻力占主导。下表的前五行给出能量的五个去向，加起来是 100%。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">球面方程，势垒 35 keV</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></math></th>
+<th style="text-align: right;">变化（百分点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">慢化转给电子</td>
+<td style="text-align: right;">62.372%</td>
+<td style="text-align: right;">72.017%</td>
+<td style="text-align: right;">+9.645</td>
+</tr>
+<tr>
+<td style="text-align: left;">慢化转给离子</td>
+<td style="text-align: right;">18.288%</td>
+<td style="text-align: right;">22.526%</td>
+<td style="text-align: right;">+4.238</td>
+</tr>
+<tr>
+<td style="text-align: left;">闭锥时留存粒子的余能</td>
+<td style="text-align: right;">0.543%</td>
+<td style="text-align: right;">0.789%</td>
+<td style="text-align: right;">+0.246</td>
+</tr>
+<tr>
+<td style="text-align: left;">逃逸粒子克服势垒做功</td>
+<td style="text-align: right;">0.457%</td>
+<td style="text-align: right;">0.211%</td>
+<td style="text-align: right;">−0.246</td>
+</tr>
+<tr>
+<td style="text-align: left;">逃逸粒子到端动能 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math></td>
+<td style="text-align: right;">18.340%</td>
+<td style="text-align: right;">4.458%</td>
+<td style="text-align: right;">−13.883</td>
+</tr>
+<tr>
+<td style="text-align: left;">慢化转移合计 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math></td>
+<td style="text-align: right;">80.660%</td>
+<td style="text-align: right;">94.542%</td>
+<td style="text-align: right;">+13.883</td>
+</tr>
+</tbody>
+</table>
+<p>从中面看，含初生即损失的动能损失下降了 14.128 个百分点。其中 0.246 个百分点仍在新留到闭锥的粒子身上。扣掉这部分，平均到每颗初生 α 粒子，慢化转移多了 <strong>485.9 keV</strong>，其中约 <strong>148.3 keV</strong> 直接转给背景离子。</p>
+<p>如果进一步假定所有闭锥余能以后也会在等离子体内完全热化，那么到最终热化为止的转移份额可写为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi><mo>+</mo><mi>d</mi><msub><mi>S</mi><mi>a</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo>−</mo><mi>W</mi></mrow></math>。本报告的主结果只累计到闭锥。势垒维持功率、闭锥后的输运、能量回收效率和磁体代价均未进入模型，因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math> 还不能直接换算为装置净功率。</p>
+<h3 id="新增的能量来自哪一组粒子">新增的能量，来自哪一组粒子？</h3>
+<p>比较 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></math> 时，直接拿两个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 相减会把两件事混在一起。原先的被困粒子更难逃逸了，同时又有一批原先会立即逃逸的粒子加入慢化。我们按出生方向分组，在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>R</mi><mn>2</mn></msub></math> 下单独求解第二组，再用线性叠加分出第一组的贡献。记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>b</mi><mi>j</mi></msub><mo>=</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>0</mn></msub><mo>;</mo><msub><mi>R</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></math>。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">初生方向，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>5</mn><mo>→</mo><mn>50</mn></mrow></math></th>
+<th style="text-align: right;">初生人数（每百颗）</th>
+<th style="text-align: right;">新增闭锥留存（每百颗）</th>
+<th style="text-align: right;">多转移的动能（百分点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">两种镜比下均初生被困，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo>≤</mo><mo stretchy="false" form="prefix">|</mo><mi>μ</mi><mo stretchy="false" form="postfix">|</mo><mo>≤</mo><msub><mi>b</mi><mn>1</mn></msub></mrow></math></td>
+<td style="text-align: right;">89.554</td>
+<td style="text-align: right;">21.038</td>
+<td style="text-align: right;">6.889</td>
+</tr>
+<tr>
+<td style="text-align: left;">只有较大镜比下才初生被困，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>&lt;</mo><mo stretchy="false" form="prefix">|</mo><mi>μ</mi><mo stretchy="false" form="postfix">|</mo><mo>≤</mo><msub><mi>b</mi><mn>2</mn></msub></mrow></math></td>
+<td style="text-align: right;">9.451</td>
+<td style="text-align: right;">3.542</td>
+<td style="text-align: right;">6.993</td>
+</tr>
+<tr>
+<td style="text-align: left;">两种镜比下都初生即损失</td>
+<td style="text-align: right;">0.995</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>第二组的 9.451 颗中，只有 3.542 颗留到了闭锥。其余约 5.91 颗仍在途中逃逸。<strong>在第二组内平均，每颗粒子多交出了 2.59 MeV。</strong> 只统计最终逃掉几颗，就看不到这部分能量。这里给出的是同一批初生方向的贡献分解，不能把初生即损失比例减少的 9.451 个百分点直接算作慢化收益。</p>
+<figure>
+<img src="../fig/p0/budget.png" alt="图 2　上排看总损失和到端动能。下排把每次镜比翻倍的收益拆成两组，蓝绿色代表原本就能初生俘获的粒子。" />
+<figcaption aria-hidden="true">图 2　上排看总损失和到端动能。下排把每次镜比翻倍的收益拆成两组，蓝绿色代表原本就能初生俘获的粒子。</figcaption>
+</figure>
+<p>在 35 keV 下，镜比从 5 翻到 10，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math> 增加 7.180 个百分点。从 10 翻到 20，增加 3.927 个百分点。从 50 翻到 100，增加 1.170 个百分点。最后一次翻倍的能量收益约 90% 来自两种镜比下都能初生俘获的粒子。<a href="../data/p0/cohorts.csv">每一组的分解数据</a>覆盖全部翻倍组合和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>5</mn><mo>→</mo><mn>50</mn></mrow></math>。</p>
+<h2 id="四从给定的能量目标反推镜比">四、从给定的能量目标反推镜比</h2>
+<p>如果关心端部承受的总动能，可以直接给定一个上限，反求模型需要的镜比。在 35 keV 势垒下，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi><mo>+</mo><mi>K</mi><mo>=</mo><mn>0.99</mn></mrow></math>，例如要求 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>K</mi><mo>≤</mo><mn>5</mn><mi>%</mi></mrow></math>，等价于要求在逃逸或闭锥前 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi><mo>≥</mo><mn>94</mn><mi>%</mi></mrow></math>。下表选取四个目标展示敏感性。它们是计算示例。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">到端动能占初生总动能</th>
+<th style="text-align: right;">对应慢化转移</th>
+<th style="text-align: right;">球面方程的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math></th>
+<th style="text-align: right;">平直角度的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math></th>
+<th style="text-align: right;">截平解析式的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">89%</td>
+<td style="text-align: right;">11.81</td>
+<td style="text-align: right;">15.22</td>
+<td style="text-align: right;">15.29</td>
+</tr>
+<tr>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">91%</td>
+<td style="text-align: right;">16.87</td>
+<td style="text-align: right;">24.61</td>
+<td style="text-align: right;">24.68</td>
+</tr>
+<tr>
+<td style="text-align: right;">6%</td>
+<td style="text-align: right;">93%</td>
+<td style="text-align: right;">27.88</td>
+<td style="text-align: right;">53.95</td>
+<td style="text-align: right;">53.94</td>
+</tr>
+<tr>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">94%</td>
+<td style="text-align: right;">39.53</td>
+<td style="text-align: right;">106.42</td>
+<td style="text-align: right;">106.08</td>
+</tr>
+</tbody>
+</table>
+<p>为什么输入相同镜比时，能量预测仅差一两个百分点，反算的镜比却能差到两倍以上？看图 2 右上角。镜比增大后，曲线逐渐变平。这时想再减少一个百分点的到端动能，需要很大的镜比增量。<strong>正向计算的绝对误差很小，反求参数时仍可能改变选择。</strong></p>
+<p>例如在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></math>，球面方程给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>K</mi><mo>=</mo><mn>4.458</mn><mi>%</mi></mrow></math>，截平解析式给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>6.146</mn><mi>%</mi></mrow></math>。对 5% 这个示例目标，前者判断已经达到，后者判断尚未达到。若另选粒子目标，要求含初生即损失的总粒子损失不超过 25%，球面方程给出的临界镜比为 27.14。</p>
+<p>这些数值通过重新求解方程并求根得到。为计算最严格的能量目标，单独将求根区间扩至 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>≤</mo><mi>R</mi><mo>≤</mo><mn>120</mn></mrow></math>，没有用二维图向外延长曲线。<a href="../data/p0/targets.csv">双网格求根表</a>中，各交点的镜比变化小于 0.0011。<a href="../data/p0/target_volterra.csv">Volterra 独立回代</a>在 8192 档下得到的四个球面能量份额与目标的最大绝对差为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>9.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow></math>。</p>
+<h2 id="五二维扫描揭示了哪些参数依赖">五、二维扫描揭示了哪些参数依赖？</h2>
+<p>扫描包括 57 个镜比和 41 个势垒，共 2337 组，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>2</mn></mrow></math> 至 100，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0.10</mn></mrow></math> 至 0.90，间隔 0.02。对应的势垒为 35 至 2835 keV。横轴为对数镜比，纵轴为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>x</mi><mi>a</mi></msub></math>。网格特意包含所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>≤</mo><mn>50</mn></mrow></math> 的翻倍点，因此 1927 组翻倍结果都可以直接相减。高势垒区用于检验模型的参数依赖。</p>
+<figure>
+<img src="../fig/p0/sphere.png" alt="图 3　球面解。上排看途中损失，下排把初生即损失和慢化转移纳入。右下图顶部的慢化转移较小，因为闭锥发生得早。" />
+<figcaption aria-hidden="true">图 3　球面解。上排看途中损失，下排把初生即损失和慢化转移纳入。右下图顶部的慢化转移较小，因为闭锥发生得早。</figcaption>
+</figure>
+<p><strong>固定势垒提高镜比，和固定镜比提高势垒，有一个关键差别。</strong> 前者不改变观测终点。给两台磁镜同一条尚未吸收的球面扩散路径，较大镜比对应的被困区始终包含较小镜比的被困区。将初生即损失也视为零时刻逃逸，首次逃逸只可能推迟。因此总粒子损失和总逃逸中面动能不增，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math> 不减。</p>
+<p>提高势垒也能使同一能量下的损失锥变窄，却还会提前结束慢化统计。以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>2</mn></mrow></math> 为例，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>x</mi><mi>a</mi></msub></math> 从 0.10、0.28 增至 0.50 时，闭锥留存依次为 28.37%、57.74%、74.41%，而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math> 为 58.99%、61.06%、56.81%。中间这一点的慢化转移最高。比较不同势垒时，必须同时考察闭锥余能，不能据此认定某个势垒能使整机加热最优。</p>
+<h3 id="单点误差与提高镜比的收益误差">单点误差与提高镜比的收益误差</h3>
+<figure>
+<img src="../fig/p0/bias.png" alt="图 4　以球面模型为基准。粒子损失使用百分点，途中动能损失使用相对百分比。两排颜色不共用刻度。" />
+<figcaption aria-hidden="true">图 4　以球面模型为基准。粒子损失使用百分点，途中动能损失使用相对百分比。两排颜色不共用刻度。</figcaption>
+</figure>
+<p>所有 2337 个网格点上，平直角度和截平解析式都高估了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>,</mo><mi>W</mi></mrow></math>，都低估了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math>。以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0.1</mn></mrow></math> 为例，截平解析式高估 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 约 74.8%，高估 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 约 50.1%，低估 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math> 约 1.69 个百分点。总能量分母不同，百分比与百分点也要区分。</p>
+<figure>
+<img src="../fig/p0/doubling.png" alt="图 5　翻倍收益及其预测偏差。下排零线两侧的偏差方向相反。每格由相同势垒下的两个直接解相减。" />
+<figcaption aria-hidden="true">图 5　翻倍收益及其预测偏差。下排零线两侧的偏差方向相反。每格由相同势垒下的两个直接解相减。</figcaption>
+</figure>
+<p>同一个模型在两个镜比上都高估损失，仍然可能高估或低估改善幅度。原因是收益的偏差等于两端偏差之差。在 1927 个翻倍组合中，截平解析式在 1072 组高估新增留存，在 855 组低估。对新增慢化转移，分别为 1478 组和 449 组。这些数字是所选网格的计数。</p>
+<p>还有一个小而明确的例外。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0.58</mn></mrow></math>，镜比从 2 变到 4 时，途中损失 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 从 3.093% <strong>增至</strong> 3.110%，总粒子损失却从 21.350% <strong>降至</strong> 11.781%。原有被困粒子的损失减少了，新增进入慢化阶段的粒子也带来了新的途中损失。前面证明的顺序适用于含初生即损失的总量。</p>
+<h3 id="归一化的谱能揭示多少误差">归一化的谱能揭示多少误差？</h3>
+<p>把每个模型的 128 格粒子损失分别除以各自的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math>。用两张归一化谱每格差的绝对值之和的一半，即总变差，衡量形状差别。它表示在这些能段中任意挑选一组，两个模型对落入这组的条件概率最多能差多少。</p>
+<figure>
+<img src="../fig/p0/shape.png" alt="图 6　左上比较谱形，右上和左下显示式 (36) 原式的行为，右下是固定损失锥能同时拟合两个积分量的程度。" />
+<figcaption aria-hidden="true">图 6　左上比较谱形，右上和左下显示式 (36) 原式的行为，右下是固定损失锥能同时拟合两个积分量的程度。</figcaption>
+</figure>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0.1</mn></mrow></math> 时，截平解析式与球面方程的条件谱总变差仅为 4.68%，但途中损失相对偏差达到 74.8%。只把谱面积归一到 1 会掩盖总量误差。</li>
+<li>直接计算式 (36) 时，全部 2337 个点都有回升，幅度为 0.045 至 3.020 个百分点。610 个点的时间矩比值为负，531 个点的动能矩比值超过了初生动能。两类会重叠。</li>
+<li>作为另一种简化，允许为每一点单独挑选一个最合适的固定锥，保留原始被困人群，最小化 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 两个相对误差绝对值的较大者。即使如此，仍有 1473 个点无法把两项误差同时压到 10% 以内。在 35 keV 下，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math> 和 50 的最小误差分别为 13.97% 和 7.07%。<a href="二阶展开的独立检验.html">固定锥定义与最优性</a>　·　<a href="../data/p0/fixed.csv">完整拟合</a>　·　<a href="../data/p0/fixed_check.csv">25 点加密</a></li>
+</ul>
+<h2 id="六数值精度能支持哪些结论">六、数值精度能支持哪些结论？</h2>
+<p>全参数扫描使用跟随移动边界的守恒有限体积法。角度网格在损失锥附近加密，在慢化路径的两端也加密。主网格为 2048 个慢化区间、800 个角度单元。均值和能量矩在主网格上积分，再合并成 128 格供画谱和比较。存档的每一格同时保留粒子数、能量矩和时间矩。</p>
+<p><strong>第一层检查覆盖全部参数。</strong> 从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1024</mn><mo>×</mo><mn>400</mn></mrow></math> 加密到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2048</mn><mo>×</mo><mn>800</mn></mrow></math>，对球面、平直角度和解析式的两种处理取最大差。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 的变化小于 0.000086 个百分点，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 小于 0.000053 个百分点，平均动能小于 0.013 keV，平均时间小于 1.27 微秒。分组计算中，第二组的新增留存和慢化转移随网格加密的最大变化均小于 0.000077 个百分点。</p>
+<p><strong>第二层检查取九组基准参数，逐格核对。</strong> 选取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0.1</mn></mrow></math> 下的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>50</mn><mo>,</mo><mn>100</mn></mrow></math>，以及 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>a</mi></msub><mo>,</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.16</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>0.3</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo>,</mo><mn>20</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>0.9</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></math>。用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><mo>−</mo><mi>S</mi></mrow></math> 表示累计途中损失。在相同的 129 个格点上检查 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>F</mi></math>，再看它的 128 个增量。下表是相对于全体初生粒子的绝对差，最后一列则比较归一化的条件分布。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">对照方法</th>
+<th style="text-align: right;">最大累计差</th>
+<th style="text-align: right;">最大单格差</th>
+<th style="text-align: right;">最大条件谱总变差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">主算法加密至 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4096</mn><mo>×</mo><mn>1600</mn></mrow></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2.28</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1.64</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2.95</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">球面独立网格，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mrow><mi mathvariant="normal">atanh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">|</mo><mi>μ</mi><mo stretchy="false" form="postfix">|</mo></mrow></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2.52</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1.93</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3.51</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">平直角度的反射高斯核积分方程</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2.99</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2.17</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3.80</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">球面 Volterra 积分方程，4096 档</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>6.65</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2.18</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3.94</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow></math></td>
+</tr>
+</tbody>
+</table>
+<p>表内向上取整。未截平的有符号结果不参与条件谱总变差。球面 Volterra 方程用自己的散射时钟求解，再把累计量插值到共同格点。它在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0.1</mn><mo>,</mo><mi>R</mi><mo>=</mo><mn>100</mn></mrow></math> 的累计偏差最大。九点中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 的最大差为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>5.94</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow></math>，平均动能差最多 0.011 keV，平均时间差最多 2.11 微秒。最后未算区间的尾部上界只控制这一小段，不能代替整条曲线的离散误差。</p>
+<p><strong>第三层单独检查解析式。</strong> 出生附近用泊松求和，其他区间直接累加奇数模。另在 13 组参数、三档网格上做高阶直接求和复核，存活率最大差小于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 最大差小于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow></math>。这排除了本次求和截断导致明显回升的解释。解析式计算得再精确，也仍需与球面方程比较。</p>
+<p>这些数值给出了网格变化和独立算法间的差。接近初生时，瞬时损失率有可积尖峰，因此检验的是<strong>有限能窗中的粒子数</strong>，没有把它外推为每一点的谱密度误差界。</p>
+<p><a href="../data/p0/grid_change.csv">全网格加密</a>　·　<a href="../data/mirror_p0_reference.csv">独立基准曲线</a>　·　<a href="../data/p0/reference_check.csv">逐项对照</a>　·　<a href="../data/mirror_p0_de_check.csv">解析式求和验证</a>　·　<a href="移动损失锥的首次逃逸积分方程.html">Volterra 方程推导</a></p>
+<h2 id="七哪些结果值得写进论文">七、哪些结果值得写进论文？</h2>
+<p>我会把第一个主结果放在<strong>给定镜比时，预测哪一段能量的粒子会逃掉</strong>。对 35 keV 势垒、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></math>，截平解析式对总量的误差，远大于把谱归一化以后看见的形状误差。只有把两者一起给出，读者才能判断逃逸通量有多大、会带走多少动能。</p>
+<p>第二个主结果放在<strong>给定能量损失目标时，需要多大的镜比</strong>。镜比从 5 提到 50，慢化转移的增量从截平解析式的 13.480 个百分点修正为 13.883 个百分点。这一差别只有 0.403 个百分点。但当目标收紧，镜比收益递减，反算镜比会对这类误差很敏感。把目标从 10% 收紧到 5%，截平解析式给出的镜比与球面解之比由 1.29 增至 2.68。这正是对镜比选择有实际影响的地方。</p>
+<p>以上结果针对原文的确定性慢化、各向同性初生、忽略能量扩散、入锥即吸收的氘氚模型。时间指首次入锥，不含到达端板的飞行时间。若要转到具体装置，还需要把势垒与镜比的实际关系、有限通过时间和闭锥后的输运加入模型。</p>
+<p><a href="氘氚磁镜参数浏览器.html">查看全部 2337 组交互结果</a>　·　<a href="../data/p0/model_errors.csv">模型偏差</a>　·　<a href="../data/p0/gain_errors.csv">收益偏差</a>　·　<a href="../data/p0/spectra_examples.csv">19 组逐格谱</a>　·　<a href="../data/p0/spectra.npz">完整分箱数据</a>　·　<a href="../data/p0/README.md">数据字典和复算步骤</a></p>
+<p><a href="README.md">研究目录</a> · <a href="氘氚磁镜的逃逸谱与能量收支.md">推导源稿</a></p>
+</body>
+</html>

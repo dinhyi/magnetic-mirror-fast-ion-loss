@@ -1,0 +1,24 @@
+# Local environments and generated caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.nbi
+*.nbc
+.ipynb_checkpoints/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Local reference PDFs, meeting notes and layout screenshots
+*.pdf
+/mirror_guide_src/
+/fig/排版检查/
+/端点自相似定理/fig/排版检查/*
+!/端点自相似定理/fig/排版检查/mirrorguide-shape.png

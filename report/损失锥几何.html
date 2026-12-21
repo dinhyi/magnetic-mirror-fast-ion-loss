@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>磁镜中的损失锥与初生逃逸比例</title>
+<style>
+:root{--foreground:#143446;--muted-foreground:#647989;--viz-series-1:#00736e;--viz-series-2:#b54c17;--font-size-base:16px}
+body{margin:0 auto;max-width:810px;padding:22px clamp(14px,4vw,46px);color:var(--foreground);font:16px/1.75 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+h1{font-size:clamp(21px,4vw,29px);margin:.1em 0}h3{font-size:16px;margin-bottom:0}.text-small,svg text{font-size:13px}
+p{margin:.6em 0}a{color:var(--viz-series-1)}
+.viz-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 32px;padding:16px 0}
+.tabular-nums{font-variant-numeric:tabular-nums}input{display:block;width:100%;accent-color:var(--viz-series-1)}
+.mlc-readout{padding:12px 16px;background:#eef6f6}.mlc-value,output{color:var(--viz-series-1);font-weight:700}
+footer{border-top:1px solid #c6d7d9;margin:14px 0;padding-top:10px;font-size:14px}
+</style>
+</head>
+<body>
+<h1>有多少初生粒子指向损失锥？</h1>
+<p>拖动滑块，观察等能半圆和逃逸边界的交点。保持镜比不变，逐渐降低中面动能，看看两端的橙色圆弧怎样消失。</p>
+<div id="mlc-demo">
+  <style>
+    #mlc-demo .mlc-legend {display:flex;align-items:center;flex-wrap:wrap;gap:calc(var(--font-size-base)*1.1);margin-top:calc(var(--font-size-base)*0.45)}
+    #mlc-demo .mlc-legend span {display:inline-flex;gap:calc(var(--font-size-base)*.35);align-items:center}
+    #mlc-demo .mlc-legend i {height:4px;width:18px;background:var(--viz-series-1)}
+    #mlc-demo .mlc-legend span:nth-child(2) i {background:var(--viz-series-2)}
+    #mlc-demo .mlc-legend span:nth-child(3) i {height:1.5px;background:var(--muted-foreground)}
+    #mlc-demo .mlc-plane {display:block;width:100%;overflow:visible}
+    #mlc-demo .mlc-plane text {fill:var(--foreground)}
+    #mlc-demo .mlc-plane .mlc-axis {stroke:var(--muted-foreground);stroke-width:1}
+    #mlc-demo .mlc-readout {display:flex;flex-wrap:wrap;justify-content:space-between;gap:calc(var(--font-size-base)*.45);margin:calc(var(--font-size-base)*.4) 0 var(--font-size-base)}
+    #mlc-demo .mlc-value {font-weight:500}
+  </style>
+  <h3>中面速度空间的截面</h3>
+  <div class="mlc-legend text-small">
+    <span><i></i>俘获方向</span><span><i></i>逃逸方向</span><span><i></i>损失边界</span>
+  </div>
+  <svg class="mlc-plane" role="img" aria-labelledby="mlc-name mlc-desc">
+    <title id="mlc-name">中面等能速率半圆与两侧双曲线的交点</title>
+    <desc id="mlc-desc">横轴为平行速度，纵轴为垂直速率，均以势垒对应速率为单位。半圆与两侧损失区相交的部分可以逃逸。</desc>
+    <path id="mlc-fill" fill="var(--viz-series-2)" opacity=".1"/>
+    <path id="mlc-wall" fill="none" stroke="var(--muted-foreground)" stroke-width="1.4"/>
+    <line id="mlc-x" class="mlc-axis"/>
+    <line id="mlc-y" class="mlc-axis"/>
+    <g id="mlc-ticks" class="text-small"></g>
+    <path id="mlc-rays" fill="none" stroke="var(--viz-series-2)" stroke-width="1.4"/>
+    <path id="mlc-sectors" fill="var(--viz-series-2)" opacity=".12"/>
+    <path id="mlc-trap" fill="none" stroke="var(--viz-series-1)" stroke-width="4.5"/>
+    <path id="mlc-loss" fill="none" stroke="var(--viz-series-2)" stroke-width="4.5"/>
+    <g id="mlc-dots" fill="var(--foreground)"><circle r="3.6"/><circle r="3.6"/></g>
+    <text id="mlc-topy" text-anchor="middle">v⊥ / vΦ</text>
+    <text id="mlc-rightx" text-anchor="end">v∥ / vΦ</text>
+    <text id="mlc-label" text-anchor="middle" class="text-small"></text>
+  </svg>
+  <div class="mlc-readout tabular-nums" aria-live="polite">
+    <span>损失锥半角　<span id="mlc-angle" class="mlc-value"></span></span>
+    <span>两锥占全立体角　<span id="mlc-share" class="mlc-value"></span></span>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">能量比 E / Φ　<output id="mlc-e" for="mlc-energy" class="tabular-nums"></output>
+      <input type="range" id="mlc-energy" class="form-range" min="0.5" max="4" step="0.01" value="2" aria-label="中面动能与势垒能之比">
+    </label>
+    <label class="form-label">镜比 R　<output id="mlc-r" for="mlc-ratio" class="tabular-nums"></output>
+      <input type="range" id="mlc-ratio" class="form-range" min="1.5" max="10" step="0.1" value="5" aria-label="端部与中面磁场强度之比">
+    </label>
+  </div>
+  <script>
+  (function(){
+    const root=document.getElementById("mlc-demo");
+    const item=name=>root.querySelector("#mlc-"+name);
+    const plane=root.querySelector(".mlc-plane");
+    const sliders=[item("energy"),item("ratio")];
+    const dims=()=>sliders.map(x=>Number(x.value));
+    const attr=(el,vals)=>Object.entries(vals).forEach(([k,v])=>el.setAttribute(k,v));
+    const pos=(el,x,y)=>attr(el,{x,y});
+    const path=(name,v)=>item(name).setAttribute("d",v);
+    const line=(el,x1,y1,x2,y2)=>attr(el,{x1,y1,x2,y2});
+    const ns="http://www.w3.org/2000/svg";
+    let w,c,scale,base;
+    function layout(){
+      w=Math.max(280,root.clientWidth);
+      c=w/2;
+      scale=Math.min((w-40)/4.5,138);
+      base=Math.round(2.08*scale+31);
+      attr(plane,{width:w,height:base+46,viewBox:"0 0 "+w+" "+(base+46)});
+      line(item("x"),c-2.24*scale,base,c+2.24*scale,base);
+      line(item("y"),c,base,c,22);
+      pos(item("topy"),c,15);
+      pos(item("rightx"),c+2.24*scale,base+40);
+      item("ticks").replaceChildren();
+      for(const i of [-2,-1,0,1,2]){
+        const x=c+i*scale;
+        const tick=document.createElementNS(ns,"line");
+        tick.setAttribute("class","mlc-axis");
+        line(tick,x,base,x,base+5);
+        const t=document.createElementNS(ns,"text");
+        pos(t,x,base+19);
+        t.setAttribute("text-anchor","middle");
+        t.textContent=String(i).replace("-","−");
+        item("ticks").append(tick,t);
+      }
+      pos(item("label"),c,base+40);
+    }
+    function paint(energy,ratio){
+      const alpha=Math.asin(Math.sqrt(Math.max(0,1-1/energy)/ratio));
+      const radius=Math.sqrt(energy)*scale;
+      const dx=radius*Math.cos(alpha),dy=radius*Math.sin(alpha);
+      const point=(x,y)=>x.toFixed(3)+" "+y.toFixed(3);
+      const origin=point(c,base);
+      const start=point(c+radius,base),end=point(c-radius,base);
+      const right=point(c+dx,base-dy),left=point(c-dx,base-dy);
+      const curve=" A "+point(radius,radius)+" 0 0 0 ";
+      let edges="",areas="";
+      for(const sign of [-1,1]){
+        const ytop=Math.min(2.01,Math.sqrt((2.2**2-1)/(ratio-1)));
+        const corner=point(c+sign*2.2*scale,base);
+        let edge="";
+        for(let j=0;j<=90;j++){
+          const y=ytop*j/90;
+          const x=Math.sqrt(1+(ratio-1)*y*y);
+          edge+=(j===0?" M ":" L ")+point(c+sign*scale*x,base-scale*y);
+        }
+        edges+=edge;
+        areas+=edge+" L "+point(c+sign*2.2*scale,base-scale*ytop)+" L "+corner+" Z ";
+      }
+      path("wall",edges);
+      path("fill",areas);
+      path("trap","M "+right+curve+left);
+      path("loss",alpha>0?"M "+start+curve+right+" M "+left+curve+end:"");
+      path("rays",alpha>0?"M "+left+" L "+origin+" L "+right:"");
+      path("sectors",alpha>0?"M "+origin+" L "+start+curve+right+" Z M "+origin+" L "+left+curve+end+" Z":"");
+      item("dots").setAttribute("visibility",alpha>0?"visible":"hidden");
+      const dots=item("dots").children;
+      attr(dots[0],{cx:c-dx,cy:base-dy});
+      attr(dots[1],{cx:c+dx,cy:base-dy});
+      item("angle").textContent=(180*alpha/Math.PI).toFixed(2)+"°";
+      item("share").textContent=((1-Math.cos(alpha))*100).toFixed(2)+"%";
+      item("label").textContent=alpha>0?"":"损失锥已闭合";
+      item("e").textContent=energy.toFixed(2);
+      item("r").textContent=ratio.toFixed(1);
+    }
+    layout();
+    paint(...dims());
+    for (const input of sliders) input.addEventListener("input",()=>paint(...dims()));
+    new ResizeObserver(()=>{if(root.clientWidth!==w){layout();paint(...dims());}}).observe(root);
+  })();
+  </script>
+</div>
+
+<p>图中以势垒对应的速率为单位。若初生方向各向同性，两顶球冠占整个球面的比例为 1 − cos θ，其中 θ 为损失锥半角。这个比例已经计入两个端面。</p>
+<p>图中只判断中面的方向条件。有限镜长下，粒子还要在满足条件时真正抵达端面才会出射。</p>
+<footer><a href="有限势垒磁镜中的快离子损失与镜比收益_中文底稿.html">阅读中文底稿</a>　·　<a href="氘氚磁镜参数浏览器.html">查看氘氚算例</a></footer>
+</body>
+</html>

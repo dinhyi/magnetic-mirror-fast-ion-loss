@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>固定一个损失锥，能同时算准粒子数和动能吗？</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="reading.css" />
+<style>
+    body{overflow-wrap:break-word}
+    p:has(>math[display="block"]){overflow-x:auto}
+    math[display="block"]{width:max-content;margin:.55em auto;overflow:visible}
+    h2{font-size:1.32rem;margin-top:2.3em}
+    table{max-width:100%}
+    </style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">固定一个损失锥，能同时算准粒子数和动能吗？</h1>
+<p class="subtitle">镜比收益定理的证明复核、数值检验与文献定位</p>
+</header>
+<h2 id="先看一个有限镜比的结果">1　先看一个有限镜比的结果</h2>
+<p>设初生 α 粒子动能为 3.5 MeV，势垒为 35 keV，镜比为 5。慢化时损失锥逐渐缩小。在球面扩散、确定性慢化和首次入锥即损失的模型中，途中损失的粒子约占初生粒子的 <strong>35.27%</strong>，它们带走的中面动能约占全部初生动能的 <strong>8.35%</strong>。</p>
+<p>现在做一个实验。只用一个固定的损失锥替代逐渐收缩的锥，允许自由挑选这个固定锥的大小。除锥口外，两边的初生粒子、散射、慢化、最终停止时间都相同。先排除同一批初生即损失者，固定锥多出的俘获区域最初为空。</p>
+<table>
+<thead>
+<tr>
+<th>怎样选锥口</th>
+<th style="text-align: right;">途中粒子损失</th>
+<th style="text-align: right;">途中中面动能损失</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真实移动边界</td>
+<td style="text-align: right;">35.27%</td>
+<td style="text-align: right;">8.35%</td>
+</tr>
+<tr>
+<td>固定在初生锥口</td>
+<td style="text-align: right;">43.08%</td>
+<td style="text-align: right;">8.74%</td>
+</tr>
+<tr>
+<td>调到粒子数相同</td>
+<td style="text-align: right;">35.27%</td>
+<td style="text-align: right;">5.18%</td>
+</tr>
+<tr>
+<td>调到动能相同</td>
+<td style="text-align: right;">42.41%</td>
+<td style="text-align: right;">8.35%</td>
+</tr>
+<tr>
+<td>让两项相对误差中较大的一项最小</td>
+<td style="text-align: right;">40.20%</td>
+<td style="text-align: right;">7.19%</td>
+</tr>
+</tbody>
+</table>
+<p>为什么粒子数算准了，动能还会差这么多？开始时粒子能量高，锥口也最大。固定锥若比初生锥窄，一部分原本在高能段逃逸的粒子会多留一会儿。后来真实锥口缩得更小，固定锥又会多丢掉一部分低能粒子。这两部分在粒子计数上可以抵消，按动能加权后就无法同样抵消。</p>
+<figure>
+<img src="../fig/mirror_fixed_fit.png" alt="相同初始粒子群下固定锥的两个相对误差" />
+<figcaption aria-hidden="true">相同初始粒子群下固定锥的两个相对误差</figcaption>
+</figure>
+<p>横轴是固定半角正弦相对初生值的减小量。绿色和橙色曲线分别穿过零线的位置，正是单独拟合粒子数和动能所需的两个锥口。两种损失都随锥口变窄而减少，所以两条曲线等大反号的点就是最优折中点。</p>
+<p><strong>在这四组参数上，计算结果如下。</strong> 最后一列是相对误差，第三、四列是损失份额相差的百分点。不能把二者直接比较。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">势垒（keV）</th>
+<th style="text-align: right;">镜比</th>
+<th style="text-align: right;">配准粒子数后动能差（百分点）</th>
+<th style="text-align: right;">配准动能后粒子数差（百分点）</th>
+<th style="text-align: right;">最优折中相对误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">−3.172</td>
+<td style="text-align: right;">+7.138</td>
+<td style="text-align: right;">13.97%</td>
+</tr>
+<tr>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">−0.677</td>
+<td style="text-align: right;">+2.233</td>
+<td style="text-align: right;">7.07%</td>
+</tr>
+<tr>
+<td style="text-align: right;">315</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">−2.659</td>
+<td style="text-align: right;">+5.596</td>
+<td style="text-align: right;">23.81%</td>
+</tr>
+<tr>
+<td style="text-align: right;">315</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">−0.654</td>
+<td style="text-align: right;">+1.462</td>
+<td style="text-align: right;">10.97%</td>
+</tr>
+</tbody>
+</table>
+<p>这是本次专门构造的<strong>固定锥对照</strong>。<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=6">Mesa Dame 等（2025）第 6 页式 (36)</a> 的边界随慢化变化，不能将这里的误差归于该公式。此处也没有复现某台装置。</p>
+<h2 id="二阶项究竟多告诉了我们什么">2　二阶项究竟多告诉了我们什么</h2>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> 为累计散射时间，总时长为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math>。用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mi>/</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 记锥口大小，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>R</mi></mrow></math>。写 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 为粒子损失份额，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 为动能损失份额，取权重 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub></mrow></math> 就能统一表示为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>X</mi><mi>w</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>w</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>F</mi><mi>R</mi></msub></mrow></math>。</p>
+<p><a href="提高镜比的收益定理.html">完整推导第 6、7 节</a>给出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>X</mi><mi>w</mi></msub><mo>=</mo><mfrac><msub><mi>A</mi><mi>w</mi></msub><mi>L</mi></mfrac><mo>+</mo><mfrac><msub><mi>B</mi><mi>w</mi></msub><msup><mi>L</mi><mn>2</mn></msup></mfrac><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>L</mi><mrow><mi>−</mi><mn>3</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>A</mi><mi>w</mi></msub><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>,</mo></mrow></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>B</mi><mi>w</mi></msub><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">[</mo><msub><mi>K</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><mi>s</mi><mo>−</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mi>.</mi></mrow></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>K</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></math> 是从极点出发，自由球面扩散 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> 后对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>−</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>m</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></math> 取的期望。时间历程保持不变时，球面扩散的瞬态部分在固定锥和移动锥之间抵消。<strong>锥口的收缩对两个观测量的影响都从第二阶开始，而且权重不同。</strong></p>
+<p>如果只想单独拟合某一个量，渐近上应取</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mi>P</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi mathvariant="normal">ln</mi><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>a</mi><mi>W</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></math></p>
+<p>它们是两种几何平均。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>a</mi><mi>W</mi></msub></math> 给早期的高能粒子更大权重，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mi>W</mi></msub><mo>&gt;</mo><msub><mi>a</mi><mi>P</mi></msub></mrow></math>。以 35 keV 为例，初生 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mn>0.99</mn></mrow></math>，理论给出大镜比极限 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mi>P</mi></msub><mo>=</mo><mn>0.62119</mn></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mi>W</mi></msub><mo>=</mo><mn>0.87937</mn></mrow></math>。在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math> 直接拟合则是 0.67839 和 0.96269。由此也能看出有限镜比和大镜比的区别。</p>
+<p><strong>一个可检验的误差下限。</strong> 如果在每个镜比上都重新选一个固定锥，最小化粒子数和动能中较大的绝对相对误差，记这个最小值为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mi mathvariant="script">ℰ</mi><mi>R</mi><mi mathvariant="normal">min</mi></msubsup></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><menclose notation="box"><mrow><msubsup><mi mathvariant="script">ℰ</mi><mi>R</mi><mi mathvariant="normal">min</mi></msubsup><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>W</mi></msub><mi>/</mi><msub><mi>a</mi><mi>P</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>2</mn><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></mfrac><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></menclose></math></p>
+<p>35 keV 和 315 keV 的首项系数分别是 0.17379 和 0.20210。证明只利用固定锥口的单调性和一个与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> 无关的折中锥口，这样即使允许锥口随 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> 变化，也无法逃开这个下界。这里仅允许调整固定锥的大小，若再调整初生分布、有效散射率或吸收时间，需要重新分析。</p>
+<h2 id="对证明做了哪些检查">3　对证明做了哪些检查</h2>
+<h3 id="停时和闭锥时刻">3.1　停时和闭锥时刻</h3>
+<p>对任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi><mo>&lt;</mo><mi>T</mi></mrow></math>，在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> 或首次命中时停止，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>m</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></math> 在到达区域内有界。保持均匀初态的自由过程支配未损失子密度，因此后者处处不超过 1。指定时刻的自由分布有密度，闭锥时才第一次到达极点的概率为零。再用短区间质量估计控制对数核的积分，就可以取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi><mo>↑</mo><mi>T</mi></mrow></math>。这里没有把一个未证一致可积的局部鞅直接停在奇点。</p>
+<h3 id="首项第二项与镜比差">3.2　首项、第二项与镜比差</h3>
+<p>上一版直接证明给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>L</mi><mi>/</mi><msup><mi>L</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></math> 的二阶余项。复核中将卷积项改写成函数增量，把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi>/</mi><mi>h</mi></mrow></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>h</mi><mi>α</mi></msup></math> 配对，再用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℓ</mi></math> 的单调性控制闭锥端。这样每作用一次积分算子，只需稍微降低 Hölder 指数。对每个预先固定的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math> 都可以迭代 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math> 次，得到一致的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>O</mi><mi>N</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>L</mi><mrow><mi>−</mi><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></math> 余项。这个结论没有给出与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math> 无关的常数。</p>
+<p>特别地，在计算镜比提高 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>&gt;</mo><mn>1</mn></mrow></math> 倍的收益时，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>c</mi></mrow></math>，可得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>X</mi><mi>w</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>X</mi><mi>w</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mi>w</mi></msub><mi>d</mi></mrow><msup><mi>L</mi><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><msub><mi>B</mi><mi>w</mi></msub><mi>d</mi><mo>−</mo><msub><mi>A</mi><mi>w</mi></msub><msup><mi>d</mi><mn>2</mn></msup></mrow><msup><mi>L</mi><mn>3</mn></msup></mfrac><mo>+</mo><msub><mi>O</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>L</mi><mrow><mi>−</mi><mn>4</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></math></p>
+<p>要严谨地得到这里的第二项，必须将单个镜比的损失先展开到三阶，再利用两个三阶系数相同。直接相减两个带 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>L</mi><mrow><mi>−</mi><mn>3</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></math> 余项的二阶展开还不够。</p>
+<h3 id="用固定锥的本征函数核对系数">3.3　用固定锥的本征函数核对系数</h3>
+<p>这一项可以不使用移动锥积分方程。设固定边界 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi></mrow></msup><mi>/</mi><mi>R</mi></mrow></msqrt></mrow></math>，最低本征值为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>λ</mi></math>，取正主本征函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow></math>，在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">[</mo><mi>b</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></math> 零延拓。用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>−</mo><mi>H</mi><mi>/</mi><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 作 Rayleigh 试函数得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>λ</mi><mo>=</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></math>。在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow></math> 对本征方程积分，得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo>≤</mo><mn>1</mn><mo>−</mo><mi>ϕ</mi><mo>≤</mo><mi>λ</mi><mi>H</mi><mi>/</mi><mn>2</mn></mrow></math>。Green 恒等式给出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>b</mi></msubsup><mi>H</mi><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>m</mi></mrow><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>b</mi></msubsup><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>m</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>.</mi></mrow></math></p>
+<p>因此令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi><mo>=</mo><mn>2</mn><mo>−</mo><mn>2</mn><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow></math>，有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>λ</mi><mo>=</mo><mn>2</mn><mi>/</mi><mi>L</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mi>L</mi><mn>2</mn></msup><mo>+</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>L</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></math>。再从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>m</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><msup><mi>ϕ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>λ</mi><msubsup><mo>∫</mo><mn>0</mn><mi>m</mi></msubsup><mi>ϕ</mi></mrow></math> 逐点取极限，并用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi><mo>∈</mo><msup><mi>L</mi><mn>2</mn></msup></mrow></math> 支配，得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mi>H</mi></mrow></math> 于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>L</mi><mn>2</mn></msup></math>。零延拓部分使用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>≤</mo><mi>H</mi></mrow></math>。</p>
+<p>将初始常数函数投影到主模和正交补。正交补乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi></math> 后趋于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi><mo>−</mo><mi>M</mi></mrow></math>。对固定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>，带吸收半群强收敛到自由半群，因为对有界函数，两者的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>L</mi><mn>2</mn></msup></math> 误差平方受函数上界平方乘以均匀初态的总命中概率控制，而后者趋零。再用有界函数逼近一般 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>L</mi><mn>2</mn></msup></math> 函数。由自伴性，存活质量为主模贡献加上正交补与其演化结果的内积。代入可得固定锥的二阶系数</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>B</mi><mo>*</mo></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><munder><mo>∑</mo><mrow><mi>l</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mi>…</mi></mrow></munder><mfrac><mrow><mn>2</mn><mi>l</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false" form="prefix">[</mo><mi>l</mi><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup></mrow></mfrac><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>l</mi><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>s</mi></mrow></msup><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow></math></p>
+<p>和式来自 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow></math>，初态取自由平稳分布。它与将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>K</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></math> 逐项积分完全一致。仅保留主模会漏掉这个瞬态贡献。真实移动锥的二阶系数再减去 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi></mrow></math>。</p>
+<h2 id="独立数值检验">4　独立数值检验</h2>
+<h3 id="为什么要更换角坐标">为什么要更换角坐标</h3>
+<p>在很大的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> 下，双精度数会把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>b</mi><mi>s</mi></msub></math> 舍入为 1。直接将它传给原有的 Legendre 核，会丢失本来要分辨的窄锥。因此重新取</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>=</mo><mrow><mi mathvariant="normal">atanh</mi><mo>&#8289;</mo></mrow><mi>m</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>L</mi><mo>+</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></mfrac><mo>+</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>b</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></math></p>
+<p>在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mi>Y</mi></mrow></math> 内，方程化为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi mathvariant="normal">sech</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>y</mi><mspace width="0.167em"></mspace><msub><mi>∂</mi><mi>s</mi></msub><mi>f</mi><mo>=</mo><msub><mi>∂</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mi>f</mi></mrow></math>。在零点反射、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi></math> 处吸收。即使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>b</mi><mi>s</mi></msub></math> 在浮点数中等于 1，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi></math> 的主项仍精确保留了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>+</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。数值上用守恒有限体积法求解，在移动网格的通量中保留网格速度。程序直接积分边界通量和相应的能量矩，没有向方程输入渐近系数。</p>
+<p>三套角网格取 256、512、1024 格，对应时间步数为 512、1024、2048。时间采用两阶段二阶隐式 Runge–Kutta。以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>0</mn></msub><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow></math> 推进到 32，余段用<a href="移动损失锥的首次逃逸积分方程.html">最后一格的损失上界</a>控制。汇总表按二阶网格收敛作 Richardson 外推，只外推数值网格，不拟合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi></math>。原始三档网格也单独保存。</p>
+<h3 id="二阶项的检验方式">二阶项的检验方式</h3>
+<p>对每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi></math>，从求解得到的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>X</mi><mi>w</mi></msub></math> 中扣去已知首项，反推</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>w</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>L</mi><mn>2</mn></msup><msub><mi>X</mi><mi>w</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>L</mi><msub><mi>A</mi><mi>w</mi></msub><mi>.</mi></mrow></math></p>
+<p>下图比较的是这个量和独立积分给出的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mi>w</mi></msub></math>。大镜比扫描取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mn>8</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>128</mn><mo>,</mo><mn>256</mn><mo>,</mo><mn>512</mn></mrow></math>，还在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>+</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow></math> 处另解一次。这里的 512 是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></math>，极端参数专用于数学检验。</p>
+<figure>
+<img src="../fig/mirror_large_ratio.png" alt="由独立球面方程数值解提取二阶系数" />
+<figcaption aria-hidden="true">由独立球面方程数值解提取二阶系数</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>慢化历程</th>
+<th>量</th>
+<th style="text-align: right;">理论二阶系数</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mn>32</mn></mrow></math> 反推</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mn>128</mn></mrow></math> 反推</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mn>512</mn></mrow></math> 反推</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DT，35 keV</td>
+<td>粒子</td>
+<td style="text-align: right;">0.475584</td>
+<td style="text-align: right;">0.47065</td>
+<td style="text-align: right;">0.47455</td>
+<td style="text-align: right;">0.47534</td>
+</tr>
+<tr>
+<td>DT，35 keV</td>
+<td>动能</td>
+<td style="text-align: right;">0.175858</td>
+<td style="text-align: right;">0.19285</td>
+<td style="text-align: right;">0.17977</td>
+<td style="text-align: right;">0.17682</td>
+</tr>
+<tr>
+<td>DT，315 keV</td>
+<td>粒子</td>
+<td style="text-align: right;">0.302893</td>
+<td style="text-align: right;">0.31470</td>
+<td style="text-align: right;">0.30577</td>
+<td style="text-align: right;">0.30361</td>
+</tr>
+<tr>
+<td>DT，315 keV</td>
+<td>动能</td>
+<td style="text-align: right;">0.136513</td>
+<td style="text-align: right;">0.15037</td>
+<td style="text-align: right;">0.13969</td>
+<td style="text-align: right;">0.13729</td>
+</tr>
+<tr>
+<td>人工线性闭锥</td>
+<td>粒子</td>
+<td style="text-align: right;">−2.639198</td>
+<td style="text-align: right;">−2.5521</td>
+<td style="text-align: right;">−2.6169</td>
+<td style="text-align: right;">−2.6336</td>
+</tr>
+<tr>
+<td>人工线性闭锥</td>
+<td>动能</td>
+<td style="text-align: right;">−0.525793</td>
+<td style="text-align: right;">−0.49844</td>
+<td style="text-align: right;">−0.51886</td>
+<td style="text-align: right;">−0.52405</td>
+</tr>
+</tbody>
+</table>
+<p>人工算例取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Φ</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn></mrow></math>。此时 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，真实移动锥和固定在初生值的锥之间，粒子损失差乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>L</mi><mn>2</mn></msup></math> 应趋于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mo>−</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>=</mo><mn>2</mn></mrow></math>。直接求解在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mn>32</mn><mo>,</mo><mn>128</mn><mo>,</mo><mn>512</mn></mrow></math> 依次给出 1.8586、1.9641、1.9910，连系数的符号改变也得到了检验。</p>
+<p><strong>全时段检验。</strong> 在 513 个公共时间节点比较 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover><mi>B</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，取三种慢化历程中的最大绝对差。在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mn>32</mn><mo>,</mo><mn>128</mn><mo>,</mo><mn>512</mn></mrow></math>，粒子项依次约为 0.08705、0.02233、0.00562，动能项约为 0.02735、0.00694、0.00174。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi></math> 每增大四倍，差值约减至四分之一，与三阶余项相符。最细两次网格外推在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mn>512</mn></mrow></math> 的二阶系数曲线上最大相差约 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>5.82</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow></math>。离散节点上的检验不能替代连续时间的一致证明。</p>
+<p><strong>再查一阶。</strong> 直接以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mi>P</mi></msub><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mo stretchy="false" form="prefix">[</mo><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">[</mo><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi></mrow></math> 计算三阶理论值，三组依次为 −0.12441、0.36557、2.88260。从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mn>512</mn></mrow></math> 的数值解反推 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>P</mi></msub><mo>−</mo><msub><mi>B</mi><mi>P</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></math>，依次为 −0.12634、0.36634、2.87671。两套系数积分采用不同的变量和求积方式，全部六个二阶系数的差都小于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow></math>。</p>
+<p><strong>镜比翻倍。</strong> 对 35 keV，计算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>w</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>X</mi><mi>w</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn><mo>−</mo><msub><mi>A</mi><mi>w</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow></math>。粒子数的理论极限为 0.43470，动能为 0.29996。在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mn>32</mn><mo>,</mo><mn>128</mn><mo>,</mo><mn>512</mn></mrow></math>，粒子数分别给出 0.40043、0.42668、0.43273，动能给出 0.34062、0.30911、0.30220。该检验直接比较两次求解的差。</p>
+<h3 id="有限镜比为什么仍需直接求解">有限镜比为什么仍需直接求解</h3>
+<p>取 35 keV。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math> 时，粒子损失的一阶式给出 46.30%，二阶式给出 64.66%，直接解为 35.27%。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></math> 时，三者依次为 19.05%、22.15%、20.15%。这两组参数上，加入二阶项反而使粒子损失的估计变差。二阶项在这里的主要用途是分离物理机制、控制模型之差。</p>
+<p>对第 1 节的固定锥拟合，还用均匀 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math> 网格离散固定区间上的自伴算子，对称三对角矩阵对角化后直接作指数演化，按能量积分求 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math>。这样绕开了移动网格和时间步进。在 12 组已经选好的固定锥口上，512、1024、2048 格解相对原方法的最大粒子差分别为 0.04090、0.01073、0.00270 个百分点，最大动能差为 0.01733、0.00500、0.00126 个百分点。35 keV、镜比 5 的粒子数匹配算例给出 5.17996% 的动能损失。表中的百分数是数值估计，未做区间算术认证。</p>
+<h2 id="文献把创新空间留在哪里">5　文献把创新空间留在哪里</h2>
+<p><strong>固定锥的二阶结果有直接先例。</strong> <a href="https://www.math.csi.cuny.edu/~rosen/29-sausage-surfaces.pdf#page=2">Chavel、Feldman 与 Rosen（1991），第 84 页定理 1.3 和式 (1.4)</a>给出有界几何曲面上布朗轨迹固定半径邻域面积的二阶展开。将对跖两极识别后，目标变成实射影平面上的一个测地圆盘。该曲面面积为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>π</mi></mrow></math>，两点间有交换它们的等距变换。对均匀初态积分，可以把固定圆盘命中概率写成从圆心出发的布朗轨迹邻域面积的期望除以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>π</mi></mrow></math>。原文生成元为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>/</mi><mn>2</mn></mrow></math>，故时间要取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>s</mi></mrow></math>，半径为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">arcsin</mi><mo>&#8289;</mo></mrow><msqrt><mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi></mrow></msup><mi>/</mi><mi>R</mi></mrow></msqrt></mrow></math>。初生即损失只贡献 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>R</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></math>。固定锥的有限时二阶及翻倍首项已经可以从这一结果推出。</p>
+<p><strong>固定小靶的全阶对数处理也有前作。</strong> <a href="https://arxiv.org/pdf/1607.08095#page=8">Lindsay、Spoonmore 和 Tzou 的式 (3.8)–(3.9)</a>和 <a href="https://arxiv.org/pdf/2010.11885#page=8">Bressloff 的式 (26)–(29)</a>在平面固定小靶问题的拉普拉斯域处理了多阶对数贡献。<a href="https://pure.mpg.de/pubman/item/item_1756304_10/component/file_1756303/379994_edoc.pdf#page=16">Coombs、Straube 和 Ward（2009）式 (4.16)–(4.17)</a>已经计算固定球冠主本征值的二阶项。<a href="https://arxiv.org/pdf/1909.12365#page=16">Grebenkov 附录 E</a>还讨论了球面固定小靶的各阶谱。</p>
+<p><strong>移动锥的想法也早于本工作。</strong> <a href="https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/fdm425.pdf#page=17">Santarius 和 Callen（1983），印刷页 13 的式 (41) 后</a>写出随能量改变的损失边界，并在特定算例中用固定磁损失锥加能量截止作近似。他们的固定锥取法与第 1 节的同初态拟合不同。<a href="https://arxiv.org/pdf/astro-ph/0212459#page=7">Milosavljević 和 Merritt（2003），式 (32) 附近</a>在恒星角动量扩散问题中随双星收缩更新损失锥。<a href="https://arxiv.org/pdf/astro-ph/0006073#page=21">Malyshkin 和 Kulsrud 的附录 A</a>已有固定磁镜的对数边界结构。</p>
+<p><strong>应当怎样表述贡献。</strong> 即使时变锥的二阶系数，也要考虑它能否由固定靶定理配合时间分割推出。例如先假定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℓ</mi></math> 有界，把每段锥口在两个固定值之间夹住，利用平稳初态和事件并集上界控制两种命中概率的差，就能提取移动部分的积分。闭锥时还需要处理对数发散的末段。本次查到的论文中，尚未见直接给出本文收缩至零的球面锥口、闭区间上任意固定阶的一致时域余项，以及同初态单一固定锥同时拟合粒子和动能时的最小误差公式。后两项更值得作为优先权核查的重点。</p>
+<h2 id="复算与文件">6　复算与文件</h2>
+<ul>
+<li><a href="提高镜比的收益定理.html">定理证明</a> · <a href="原文/磁镜球面几何修正与研究定位笔记.md">原文研究定位</a></li>
+<li><a href="../code/checks/mirror_large_ratio.py">独立有限体积程序</a> · <a href="../data/mirror_large_ratio_mesh.csv">225 次网格计算</a> · <a href="../data/mirror_large_ratio.csv">系数和收益汇总</a> · <a href="../data/mirror_large_ratio_profiles.csv">时间历程</a></li>
+<li><a href="../code/checks/mirror_coefficients.py">第二套系数积分</a> · <a href="../data/mirror_coefficients.csv">直接求积数据</a></li>
+<li><a href="../code/checks/mirror_fixed_fit.py">固定锥的单独匹配与折中拟合</a> · <a href="../data/mirror_fixed_fit.csv">三档网格拟合结果</a></li>
+<li><a href="../code/checks/mirror_fixed_spectrum.py">固定锥独立谱计算</a> · <a href="../data/mirror_fixed_spectrum.csv">独立对照表</a></li>
+<li><a href="../code/checks/mirror_ratio_figures.py">作图程序</a> · <a href="../data/mirror_fixed_scan.csv">锥口扫描表</a></li>
+</ul>
+<p>代码中的 log_R 为自然对数。log_shift 表示 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>−</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></math>，即相对初生锥的对数变化。拟合程序采用的求根区间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow></math> 是这四个参数点所用的数值范围。推导允许任意非负的 log_shift。</p>
+<p><a href="README.md">研究目录</a> · <a href="二阶展开的独立检验.md">推导源稿</a></p>
+</body>
+</html>

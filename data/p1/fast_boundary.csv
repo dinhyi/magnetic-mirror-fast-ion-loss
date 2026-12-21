@@ -1,0 +1,17 @@
+case,xa,R,n,solver,status,detail,P,min_mass,negative_mass
+coarse,0.9,2.0,512,mirror_p1_fast,ArithmeticError,"('Invalid probabilities', -1.6086360282201647e-13, 0.9472648883621643, 2.203098814490545e-16)",,,
+coarse,0.9,2.0,512,mirror_volterra,ArithmeticError,"Invalid probabilities: min=-1.6086451117876768e-13, survival=0.9472648883621635",,,
+refined,0.9,2.0,1024,mirror_p1_fast,ok,,0.004049934170599345,-2.767953998554788e-14,1.3589929816929053e-12
+refined,0.9,2.0,1024,mirror_volterra,ok,,0.004049934170597848,-2.7678726213119815e-14,1.3590054021488402e-12
+refined,0.9,2.0,2048,mirror_p1_fast,ok,,0.00404990815946115,-4.571218904637134e-15,3.9898414333145524e-13
+refined,0.9,2.0,2048,mirror_volterra,ok,,0.004049908159464393,-4.570622892123033e-15,3.9890326337348386e-13
+refined,0.9,2.0,4096,mirror_p1_fast,ok,,0.004049897480893848,-7.3747314886823e-16,1.142071961620897e-13
+refined,0.9,2.0,4096,mirror_volterra,ok,,0.004049897480898332,-7.374093928161517e-16,1.141643423089131e-13
+nonpositive_scattering,0.05,5.0,1024,mirror_p1_fast,ValueError,"Require 0 < xa < 1 and positive DT scattering on [xa,1].",,,
+nonpositive_scattering,0.05,5.0,1024,mirror_volterra,ValueError,"Require 0 < xa < 1 and positive DT scattering on [xa,1].",,,
+zero_interval,1.0,5.0,1024,mirror_p1_fast,ValueError,"Require 0 < xa < 1 and positive DT scattering on [xa,1].",,,
+zero_interval,1.0,5.0,1024,mirror_volterra,ValueError,"Require 0 < xa < 1 and positive DT scattering on [xa,1].",,,
+invalid_ratio,0.1,1.0,1024,mirror_p1_fast,ValueError,Require finite R > 1,,,
+invalid_ratio,0.1,1.0,1024,mirror_volterra,ValueError,Require finite R > 1 and n >= 4,,,
+duplicate_cut,0.1,5.0,1024,mirror_p1_fast,ValueError,Energy cuts too close together. Increase n.,,,
+duplicate_cut,0.1,5.0,1024,mirror_volterra,ValueError,Energy cuts too close together. Increase n.,,,

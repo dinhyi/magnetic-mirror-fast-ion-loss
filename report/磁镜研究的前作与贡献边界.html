@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>磁镜研究的前作与贡献边界</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="reading.css" />
+<style>
+    body{overflow-wrap:break-word}
+    p:has(>math[display="block"]){overflow-x:auto}
+    math[display="block"]{width:max-content;margin:.55em auto;overflow:visible}
+    h2{font-size:1.32rem;margin-top:2.3em}
+    table{max-width:100%}
+    </style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">磁镜研究的前作与贡献边界</h1>
+</header>
+<p><strong>检索截至 2026 年 12 月 14 日。</strong> 我会先问，镜比最高为 50 时，能否把到端动能限制在初生总动能的 5% 以内？这一例子在本次核对的三套碰撞系数下给出一致的模型分歧。再用 2025 年表 1 的 3% 算例证明，不限制镜比时，近似公式依然可能判断错目标能否达到。</p>
+<p><a href="磁镜四项验证与主要结论.html">四项工作总览</a> · <a href="到端动能与镜比反求定理.html">到端动能与镜比反求</a> · <a href="球面本征模与解析近似的误差分解.html">本征模分解</a></p>
+<h2 id="有直接重合的工作">1　有直接重合的工作</h2>
+<p><strong>几何漂移和误差方向已经有人明确指出。</strong> Greta X. Li 在普林斯顿大学物理系 2026 年 4 月 27 日的本科毕业论文中研究了 α 粒子与氘氚等离子体的碰撞。公开摘要明确说，从 Fokker–Planck 方程转换到 Langevin 模拟时，非均匀测度会带来几何漂移。忽略它会高估磁镜中 α 粒子初期慢化时的损失，并低估总约束时间。<a href="https://theses-dissertations.princeton.edu/entities/publication/9a6df67a-165d-4373-ac7b-30a89e038db8">Li 的论文记录及摘要</a></p>
+<p><strong>全文和源代码复核。</strong> 第 33–35、49 页直接讨论 2025 年工作。第 43–48 页图 6.6–6.8 已比较逃逸速度、时间和损失计数，并覆盖有无速率扩散的情形。图 6.7 的两组各有百万初生粒子，按其绘图规则计入 53.8245% 和 34.8077%。她在俯仰角余弦中删除漂移的对照与 2025 年印刷式 (14) 的平直角度扩散不同。核查还发现表 5.1 与程序的电子密度不一致。这会影响 3% 的具体数值判断。见<a href="Li论文的几何漂移与磁镜损失复核.html">Li 全文、提交版代码、实际计数与三种漂移对照</a>。</p>
+<p><strong>原文自己已经发现末段回升。</strong> <a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=6">Mesa Dame、Ochs 和 Fisch（2025），第 6–7 页</a>给出式 (36)，讨论了解析曲线非单调的问题和截平处理。我们用式 (14) 指印刷的单角度随机更新的连续极限，用式 (36) 指解析近似。前者和后者在移动锥下并不相同。只凭论文无法确认作者实际运行的程序与印刷式逐行相同。本文比较可以公开复算的数学模型。</p>
+<p>可进一步问，若把所有静态本征值与投影权重换成精确的，末段回升会不会消失？<a href="球面本征模与解析近似的误差分解.html">本征模分解第五节</a>给出否定回答。它针对原式采用的逐时均匀投影，说明留存率在闭锥前会低于最终值。这个结论能区分本征模近似和边界运动引起的误差。</p>
+<h2 id="哪些物理和数学基础已经具备">2　哪些物理和数学基础已经具备？</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>已有结论与最接近的来源</th>
+<th>对我们这篇文章的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/fdm425.pdf#page=5">Santarius 与 Callen，UWFDM-425，1981 年报告，1983 年发表</a>研究串列磁镜中 α 粒子逃逸和能量沉积，含方阱、镜比与角向展开。</td>
+<td>不能以“第一次计算氘氚 α 粒子能量损失”立题。需要说清比较的能量口径、势垒和移动边界。</td>
+</tr>
+<tr>
+<td><a href="https://iopscience.iop.org/article/10.1088/1741-4326/ac99ec/pdf#page=4">Egedal 等（2022），图 2 与后续近似</a>给出方阱 Lorentz 算子的本征值，使用最低本征值约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>/</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></math>。</td>
+<td>单独给出主模具有对数标度，或数值求出固定锥精确谱，已有直接先例。移动边界全时段保留多少粒子还要考虑初态投影和模间耦合。</td>
+</tr>
+<tr>
+<td><a href="https://epubs.siam.org/doi/10.1137/080733280">Coombs、Straube 与 Ward（2009）</a>研究球面小陷阱的主本征值。<a href="https://arxiv.org/pdf/1909.12365#page=16">Grebenkov，附录 E</a>给出球面固定靶的 Legendre 展开。</td>
+<td>球面窄逃逸、吸收小靶和谱展开都是已有方法。本文只对具体比较公式和移动锥误差提出主张。</td>
+</tr>
+<tr>
+<td><a href="https://www.sciencedirect.com/science/article/pii/002212369090108W">Le Gall（1990）</a>讨论平面布朗路径邻域面积的高阶展开。<a href="https://www.math.csi.cuny.edu/~rosen/29-sausage-surfaces.pdf#page=2">Chavel、Feldman 与 Rosen（1991），定理 1.3</a>给出曲面固定半径邻域的有限时二阶结果。</td>
+<td>在齐性曲面上，均匀初态的命中概率可以改写成期望扫过面积的比例。两极对称还可以通过对径点等同来处理。固定靶的二阶项或由它直接做差的镜比收益，不能单独支撑优先权。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1607.08095">Lindsay、Spoonmore 与 Tzou</a>研究二维小靶的首次命中时间分布。<a href="https://arxiv.org/abs/2010.11885">Bressloff</a>研究多靶窄捕获及逆对数项的求和。</td>
+<td>不宜笼统声称首次得到逆对数高阶展开。要写明这里的半径在同一条轨道上随时间减小，直至闭合。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1403.1756">Sacerdote、Telve 与 Zucca</a>已研究一维扩散两条时变边界的首次命中积分方程。<a href="https://www.numdam.org/article/PS_2001__5__261_0.pdf">Gobet（2001）</a>研究吸收边界附近的路径离散。</td>
+<td>首次命中分解、Volterra 方程和步间越界校正都有前作。本项目的可复用成果是球面对称核、递推、误差比较和实测实现。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="关于移动边界再多查一步">3　关于移动边界，再多查一步</h2>
+<p><strong>平直角度的一阶系数。</strong> <a href="https://arxiv.org/abs/2401.16787">Liang 与 Borovkov</a>研究了时变边界穿越概率对边界的导数。<a href="https://arxiv.org/abs/2611.25833">Liang（2026 年 11 月预印本）</a>进一步给出布朗首次通过分布沿 Cameron–Martin 方向的 Taylor 展开。故一般的边界变化求导已有系统理论。</p>
+<p>在这里，极限热方程区间的内移量为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">arcsin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>R</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mi>/</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mrow></math>。在慢化速度于闭锥时非零的假设下，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 正比于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mrow><mi>T</mi><mo>−</mo><mi>s</mi></mrow></msqrt></math>，其导数在端点的平方不可积，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow></math>。不能把它原样当作从零出发的 Cameron–Martin 方向。我们的<a href="到端动能与镜比反求定理.html">定理 4</a>先对到端动能积分，利用可积热核得到一阶系数，再与式 (36) 比较。最具体的结论是两种近似下限相同，趋近下限的系数却有严格顺序。光滑截断加极限的其他证明仍可能成立。</p>
+<p><strong>球面边界收缩至零。</strong> 固定半径问题把靶的尺度从一场计算到下一场计算逐步缩小。这里同一场计算中靶还在随时刻收缩直至消失。取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></math>，在累计命中概率的二阶系数中会出现</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>−</mi><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mi>/</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></math></p>
+<p>它记录了此前全部锥口，靠固定末时刻的锥口不能得到。第 4 节证明的关键是控制短时间段上的命中质量，使含 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 和热核对角奇性的两项在闭锥时刻也可迭代。已有<a href="二阶展开的独立检验.html">固定锥与二阶项对照</a>讨论了为什么同一固定锥通常无法同时匹配粒子和能量两个矩。</p>
+<h2 id="投稿时应当主张到哪一步">4　投稿时应当主张到哪一步？</h2>
+<p>按物理问题的重要性，我会按以下顺序写。</p>
+<ol type="1">
+<li><strong>给定到端动能目标，模型会不会判断错可达性？</strong> 完整球面模型中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>K</mi><mi>R</mi></msub><mo>→</mo><mn>0</mn></mrow></math>。平直角度、式 (36) 及其截平都趋向同一个正数。在指定的 DT 参数下，用有限镜比双侧界和有理数积分证明 3% 目标落在两种判断之间。这里有一个不依赖数值求解器的结论。</li>
+<li><strong>为什么会错？</strong> 固定谱的最低本征值在近似下趋于 1，球面下趋于 0。再把实际移动边界下的偏差拆成衰减率、权重重置和耦合项。证明即使静态谱全部精确，逐时重置仍会导致闭锥前回升。</li>
+<li><strong>提高镜比的收益怎么量化？</strong> 对固定慢化轨道，给出含闭锥时刻的一致累计展开、加权矩与反求律。平直角度和解析式在正下限之上的首阶项还能分辨出边界历史。</li>
+<li><strong>别人怎么用和复查？</strong> 用球面有限体积、Volterra 积分与独立粒子路径核对，公开扫描、逐格谱、步长变化和实测时间。速度是指定平台上的结果。本文没有建立通用的时间离散误差定理。</li>
+</ol>
+<p><strong>检索范围。</strong> 从 2025 原文和前期查重记录出发，按作者、题名和引文追查 Princeton、PPPL、期刊和 arXiv 公开记录。交叉使用过 magnetic mirror / alpha particle / geometric drift / pitch angle / escape spectrum、moving loss cone / eigenvalue / mirror ratio、Wiener sausage / geodesic disk / shrinking target / inverse logarithm、moving boundary / first passage / Volterra / boundary derivative 等检索词。对物理文献看其是否同为单能初生、固定势垒、确定性慢化和瞬时吸收。对数学文献看其半径是否随时刻变化、是否包括闭合时刻、控制累计量还是密度、给出何种余项。上表区分了直接重合、可迁移工具与仍需比较的条件。截至本次可核对的公开材料，尚未找到同时覆盖本节前三项具体结论的文本。未取得的全文及未公开手稿仍可能改变其中某一项的优先权判断。</p>
+<p><a href="README.md">研究目录</a> · <a href="磁镜研究的前作与贡献边界.md">推导源稿</a></p>
+</body>
+</html>

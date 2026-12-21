@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>提高镜比，能把到端动能压到 3% 吗？</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="reading.css" />
+<style>
+    body{overflow-wrap:break-word}
+    p:has(>math[display="block"]){overflow-x:auto}
+    math[display="block"]{width:max-content;margin:.55em auto;overflow:visible}
+    h2{font-size:1.32rem;margin-top:2.3em}
+    table{max-width:100%}
+    </style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">提高镜比，能把到端动能压到 3% 吗？</h1>
+<p class="subtitle">氘氚磁镜中的球面扩散、逃逸谱与镜比反求</p>
+</header>
+<p><strong>在我们研究的方阱磁镜里，可以。</strong> 取 3.5 MeV 的 α 粒子，约束势垒 35 keV。把所有逃逸粒子越过势垒后剩下的动能加起来，除以所有 α 粒子的初生总动能，记作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math>。球面方程给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>K</mi><mo>=</mo><mn>3</mn><mi>%</mi></mrow></math> 所需的临界镜比约为 <strong>126.18</strong>。按平直角度模型或原论文式 (36) 计算，无论镜比多高，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math> 都大于 <strong>3.1517%</strong>。</p>
+<p>3% 是特意选来检验模型的目标，以上数值严格限定于 2025 年表 1 的碰撞系数。在<a href="Li论文的几何漂移与磁镜损失复核.html">Li 全文与程序复核</a>中，换成她的代码参数，平直角度下限为 2.8175%。更稳健的有限镜比例子是镜比最高为 50、目标 5%，三套系数都给出球面达标、平直角度不达标。</p>
+<p><a href="到端动能与镜比反求定理.html">理论证明</a>　·　<a href="球面本征模与解析近似的误差分解.html">本征模分解</a>　·　<a href="球面粒子模拟与独立验证.html">独立粒子模拟</a>　·　<a href="Volterra加速与精度.html">Volterra 求解器</a>　·　<a href="磁镜研究的前作与贡献边界.html">前作与贡献边界</a></p>
+<figure>
+<img src="../fig/p1/inverse.png" alt="左图选定镜比看损失，右图选定目标读出镜比。右图浅色区是解析式无法达到的目标。平直角度与截平后的解析式很接近，数值分别列在下表。" />
+<figcaption aria-hidden="true">左图选定镜比看损失，右图选定目标读出镜比。右图浅色区是解析式无法达到的目标。平直角度与截平后的解析式很接近，数值分别列在下表。</figcaption>
+</figure>
+<h2 id="先把动能算清楚">1　先把动能算清楚</h2>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>E</mi><mn>0</mn></msub></math> 为每个粒子的初生动能，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><mi mathvariant="normal">Φ</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mn>0.01</mn></mrow></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi></math> 是初生即损失的比例，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 是原先被困、慢化途中才逃逸的粒子占全部初生粒子的比例。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 只统计这批途中损失者在逃逸时的中面动能，分母为全部初生动能。于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>K</mi><mo>=</mo><munder><munder><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mi>q</mi></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">初生即损失</mtext></munder><mo>+</mo><munder><munder><mrow><mi>W</mi><mo>−</mo><mi>d</mi><mi>P</mi></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">慢化途中逃逸</mtext></munder><mi>.</mi></mrow></math></p>
+<p>例如 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></math> 时，每 100 份初生动能，约 0.985 份由初生即损失者带到端部，约 3.473 份由途中损失者带到端部。合计 <strong>4.458 份</strong>。只报途中粒子损失 20.145%，很难看出这个结果，因为这些粒子逃逸前已交出了不少能量。</p>
+<p>在给定势垒下，截止逃逸或闭锥，碰撞慢化转移给背景的能量比例为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>−</mo><mi>d</mi><mo>−</mo><mi>K</mi></mrow></math>。把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> 从 5 提到 50，球面模型的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math> 从 18.340% 降到 4.458%，多转移给背景 <strong>13.883 个百分点</strong>。这条等式用的是固定背景、方阱、各向同性单能初生、确定性慢化、首次入锥即损失、越过势垒途中无碰撞的假设。维持磁场和势垒的功率、端部回收效率、闭锥后热化及装置能否实现所需磁场都没有计入。</p>
+<h2 id="目标严一点设计判断能差多远">2　目标严一点，设计判断能差多远？</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math> 的目标上限</th>
+<th style="text-align: right;">球面方程所需 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math></th>
+<th style="text-align: right;">平直角度所需 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math></th>
+<th style="text-align: right;">式 (36) 截平后所需 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">39.53</td>
+<td style="text-align: right;">106.42</td>
+<td style="text-align: right;">106.08</td>
+</tr>
+<tr>
+<td style="text-align: right;">4%</td>
+<td style="text-align: right;">63.17</td>
+<td style="text-align: right;">395.63</td>
+<td style="text-align: right;">392.44</td>
+</tr>
+<tr>
+<td style="text-align: right;">3.5%</td>
+<td style="text-align: right;">85.87</td>
+<td style="text-align: right;">1,997</td>
+<td style="text-align: right;">1,973</td>
+</tr>
+<tr>
+<td style="text-align: right;">3.2%</td>
+<td style="text-align: right;">106.94</td>
+<td style="text-align: right;">约 92,400</td>
+<td style="text-align: right;">约 90,900</td>
+</tr>
+<tr>
+<td style="text-align: right;">3%</td>
+<td style="text-align: right;">126.18</td>
+<td style="text-align: right;">无解</td>
+<td style="text-align: right;">无解</td>
+</tr>
+</tbody>
+</table>
+<p>这些是对<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=3">原论文表 1</a>所用 DT 系数直接求根的结果。3.2% 那一行的大数显示近似接近极限时的敏感性。超出原 2,337 点扫描范围的根都重新计算过。未用插值把原扫描延长到这些镜比。<a href="../data/p1/inverse_roots.csv">两档网格的反求结果</a></p>
+<p><strong>为什么会有下限？</strong> 镜比越大，损失锥越接近两个极点。在平直角度坐标上，一维布朗运动还能碰到区间两端。在球面上，方向需要同时接近一个点的两个局部坐标，有限时间命中一个指定极点的概率为零。这个几何差别决定极限。原文解析式的最低衰减率也趋于 1，因而和一维模型一样，最终保留了非零损失。</p>
+<p>把散射频率沿慢化过程积分得到无量纲时间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi><mo>=</mo><mi>E</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub></mrow></math>，在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi><mo>=</mo><mi>T</mi></mrow></math> 闭锥。两种近似的极限留存率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>e</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup></math>，所以共同下限就是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>K</mi><mi>∞</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msup><mi>u</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mi>.</mi></mrow></math></p>
+<p><strong>球面也有收益递减。</strong> 到端动能的首项随 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi>/</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></math> 减小。镜比翻倍带来的绝对改善在大镜比下约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></math>，其中这个算例的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>=</mo><mn>0.06721481</mn></mrow></math>。给定很小的目标 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>κ</mi></math>，球面所需的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></math> 按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>/</mi><mi>κ</mi><mo>+</mo><mi>B</mi><mi>/</mi><mi>A</mi><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>κ</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 增长。能达到一个数学目标和建得出相应磁镜之间还有很大距离。上表使用有限镜比方程，不能直接拿渐近首项代替。</p>
+<h3 id="这个数有多可靠">3% 这个数有多可靠？</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>证据</th>
+<th>它能回答的问题</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="到端动能与镜比反求定理.html">有限镜比不等式与有理数上下界</a></td>
+<td>能否达到？有几个临界值？</td>
+<td>球面有唯一临界值，严格在 32 与 450 之间。两种近似的共同下限严格介于 3.151% 与 3.153%。</td>
+</tr>
+<tr>
+<td><a href="../data/p1/inverse_roots.csv">球面有限体积法</a></td>
+<td>具体在哪里？</td>
+<td>两档网格得 126.18054 和 126.18025。</td>
+</tr>
+<tr>
+<td><a href="../data/p1/inverse_volterra.csv">Volterra 首次通过方程</a></td>
+<td>换一种求解方法，代回去还对吗？</td>
+<td>取 126.1802451，16384 个节点得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>K</mi><mo>=</mo><mn>3.0000082</mn><mi>%</mi></mrow></math>。<a href="../data/p1/inverse_fast_roots.csv">独立重新求根</a>得 126.18114。</td>
+</tr>
+<tr>
+<td><a href="球面粒子模拟与独立验证.html">新种子独立粒子模拟</a></td>
+<td>直接数粒子也相符吗？</td>
+<td>同一镜比追踪 1,048,576 条路径，16384 步得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>K</mi><mo>=</mo><mn>2.99606</mn><mi>%</mi></mrow></math>，统计标准误为 0.01203 个百分点。</td>
+</tr>
+</tbody>
+</table>
+<p>严格证明给出存在性和区间。126.18 是数值估计。粒子统计能核对目标附近的量级，分辨不了末两位小数。</p>
+<h2 id="为什么换成精确静态本征值还会错">3　为什么换成精确静态本征值还会错？</h2>
+<p>把镜比 5 和 50 放在一起看，最容易看出主要误差来自哪里。表内是途中损失 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math>，均以全体初生粒子为分母。</p>
+<table>
+<thead>
+<tr>
+<th>计算方法</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></math></th>
+<th style="text-align: right;">提高镜比后少损失（百分点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>式 (36) 原始值</td>
+<td style="text-align: right;">43.019%</td>
+<td style="text-align: right;">34.923%</td>
+<td style="text-align: right;">8.096</td>
+</tr>
+<tr>
+<td>只换精确主本征值</td>
+<td style="text-align: right;">31.957%</td>
+<td style="text-align: right;">17.271%</td>
+<td style="text-align: right;">14.686</td>
+</tr>
+<tr>
+<td>全部静态本征值和投影权重都换成精确值</td>
+<td style="text-align: right;">31.957%</td>
+<td style="text-align: right;">17.271%</td>
+<td style="text-align: right;">14.686</td>
+</tr>
+<tr>
+<td>球面方程，保留移动锥的完整演化</td>
+<td style="text-align: right;">35.275%</td>
+<td style="text-align: right;">20.145%</td>
+<td style="text-align: right;">15.130</td>
+</tr>
+<tr>
+<td>式 (36) 按原文建议截平，供对照</td>
+<td style="text-align: right;">44.437%</td>
+<td style="text-align: right;">35.219%</td>
+<td style="text-align: right;">9.218</td>
+</tr>
+</tbody>
+</table>
+<p>这一组镜比的收益少算了 7.034 个百分点。只换主本征值就补回约 <strong>6.590 个百分点，约占 94%</strong>。但绝对损失仍然差约 3 个百分点。原因在于，锥口不断变化后，活下来的粒子已有自己的角度分布。按当前锥口重新投影均匀初态，等于丢掉了这段历史。</p>
+<p>还可以证明，保留这种逐时重算权重的结构，<strong>即使每个时刻用精确静态谱，闭锥前也必有留存率低于最终值的时段</strong>。这与纯吸收过程的单调性相冲突。权重在闭锥极限只剩主模，所以表中两行的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 一样。途中动能 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 还取决于何时损失，这两行的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 并不一样。</p>
+<p>这里拆解未经截平的式 (36)，保留回升对应的带符号项。前面的反求表采用截平版本。原式在 2,337 个点中有 638 个点的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 比球面值低，两项误差能相互抵消。不能把印刷式 (14) 平直角度模型的比较定理直接套给式 (36)。<a href="球面本征模与解析近似的误差分解.html">逐项替换及证明</a></p>
+<h2 id="怎样把结果算快又看得出是否算错">4　怎样把结果算快，又看得出是否算错？</h2>
+<p><strong>直接跟踪粒子。</strong> 三轮模拟合计 15,728,640 条路径，含固定锥测试。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></math> 的同一批粒子只在 4096 个步末查入锥，得到 19.0426%。允许粒子在步内越界又返回，按首次碰到边界计损失，得到 20.1955%。换种子加密到 8192 步，得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>20.1383</mn><mi>%</mi><mo>±</mo><mn>0.0401</mn><mi>%</mi></mrow></math>，与球面方程 20.1451% 相符。步末漏算和抽样误差的量级相差很大。<a href="球面粒子模拟与独立验证.html">分段能谱、时间和独立复核</a></p>
+<p><strong>快速求解。</strong> 通过偶数阶 Legendre 递推、指数更新与网格复用，加速后的 Volterra 程序在本机 35 keV、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn><mo>,</mo><mn>50</mn></mrow></math>、4096 节点下，预热后含建网约 11.6 毫秒，较原程序快 16.8 至 17.7 倍。高势垒 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0.9</mn><mo>,</mo><mi>R</mi><mo>=</mo><mn>2</mn></mrow></math> 时约 126 毫秒。以同一网格分辨率扫描 41 个势垒和 57 个镜比，相对独立有限体积解，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 最大绝对差为 0.000665 和 0.0000594 个百分点。1024 节点的粗网格有 98 点未通过检查。<a href="Volterra加速与精度.html">算法、冷启动和使用示例</a></p>
+<h2 id="哪些结论值得写进论文">5　哪些结论值得写进论文？</h2>
+<p><a href="https://theses-dissertations.princeton.edu/entities/publication/9a6df67a-165d-4373-ac7b-30a89e038db8">Greta X. Li（2026）</a>已明确指出几何漂移，并在图 6.7、6.8 比较了 DT 磁镜 α 粒子慢化和热化阶段的损失。<a href="Li论文的几何漂移与磁镜损失复核.html">核对全文和提交版程序</a>后可确定，她的无修正对照在俯仰角余弦中删漂移，和原文印刷式 (14) 对应不同过程。固定锥的谱、窄逃逸对数律以及移动边界积分方程同样有前作。</p>
+<p>我会把<strong>动能目标的可达性和所需镜比</strong>放在文章开头。随后用静态谱与移动边界误差分解解释偏差，再给出全时段一致的球面累积损失展开及两种近似的不同首阶系数，最后用快速积分和独立路径给出可复算的 DT 算例。这几项各有明确条件和可检验的数值预测。<a href="磁镜研究的前作与贡献边界.html">查重依据和范围</a></p>
+<p><a href="../data/p1/README.md">数据和复算顺序</a>　·　<a href="氘氚磁镜的逃逸谱与能量收支.html">上一阶段的三模型能量收支</a>　·　<a href="氘氚磁镜参数浏览器.html">查看扫描点的能谱与时间谱</a></p>
+<p><a href="README.md">研究目录</a> · <a href="磁镜四项验证与主要结论.md">推导源稿</a></p>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>氘氚磁镜 · 逃逸谱与镜比收益</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f1;color:#153545;font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1100px;margin:auto;background:white;padding:30px 5% 60px;border-top:6px solid #00746e}header,.row,.tabs,.controls,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem}header{font-size:.9rem;color:#45636a}a{color:#006c65}h1{font-size:clamp(23px,3vw,32px);margin:.6em 0 .32em}h2{font-size:1.23rem;margin:.6em 0;color:#173a4d}p{margin:.4em 0 .8em}.caption,small{color:#536b76;font-size:.9rem}
+select,button{font:inherit;color:#1b4852;background:white;border:1px solid #c6d8d6;border-radius:6px;padding:.32em .7em;cursor:pointer}button:hover,select:hover{border-color:#008377}button.on{color:white;background:#006f68;border-color:#006f68}.controls{background:#eff6f4;padding:16px 18px;border-radius:8px;margin:1.1rem 0 .8rem}.controls label{display:flex;align-items:center;gap:10px}.controls select{min-width:95px;font-size:1.07rem;font-weight:600}.tabs,.key{justify-content:flex-start;font-size:.88rem}.key{gap:.4em 1.1em;margin:10px 0 0}.key span:before{content:"";display:inline-block;vertical-align:middle;width:24px;border-top:3px solid currentcolor;margin-right:6px}.key span:nth-child(2):before{border-top-style:dashed}.key span:nth-child(3):before{border-top-style:dotted}
+section{margin-top:22px;padding-top:12px;border-top:1px solid #cfdcda}
+input{accent-color:#006e67}#chart{width:100%;display:block;touch-action:pan-y;cursor:crosshair}#probe{background:#f2f6f6;padding:10px 16px;font-size:.89rem;min-height:44px}#bin{width:100%;display:block;margin:10px 0}
+.wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font-size:.91rem;white-space:nowrap}th,td{padding:8px;border-bottom:1px solid #d9e5e4}th{color:#45636a;font-weight:500}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:bold}tbody tr:first-child{background:#eef7f4}#warning{color:#90305d}#ledger{display:flex;height:19px;border-radius:3px;overflow:hidden;margin:.75em 0}.ledgerkey{display:flex;flex-wrap:wrap;gap:.6em 1.3em;font-size:.9rem}.ledgerkey i{width:.67em;height:.67em;display:inline-block;margin-right:5px}.accent{color:#006e67;font-weight:bold}#desc{font-size:.92rem;margin-top:.8em}footer{margin-top:32px;color:#57717b;font-size:.85rem}
+@media(max-width:690px){body{font-size:15px}main{padding:16px 4vw 40px}.controls{display:grid;padding:10px;grid-template-columns:1fr 1fr}.controls label{display:block}.controls select{display:block;min-width:78px}.controls #phi{grid-column:1/-1}.controls .tabs{grid-column:1/-1}.row{gap:7px}.key{font-size:.81rem;gap:4px 10px}.tabs button{padding:.35rem .45rem}table{font-size:.84rem}}
+</style>
+<main>
+<header><span>氘氚聚变　/　3.5 MeV α 粒子</span><a href="氘氚磁镜的逃逸谱与能量收支.html">阅读计算与分析 ↗</a></header>
+<h1>粒子在什么时候、带着多少能量逃逸？</h1>
+<div class="controls">
+<label>镜比 R<select id="ratio"></select></label>
+<label>势垒参数 x<sub>a</sub><select id="xa"></select></label>
+<strong id="phi"></strong>
+<div class="tabs"><button id="base">低势垒</button><button id="high">高镜比</button><button id="rise">回升案例</button></div>
+</div>
+<div id="desc"></div>
+<section>
+<div class="row"><div class="tabs" id="options"><button class="on">累计损失</button><button>条件能谱</button><button>条件时间谱</button><button>每单位能量损失</button></div>
+<label class="caption"><input type="checkbox" id="raw"> 显示未截平式 (36)</label></div>
+<div id="key" class="key"></div>
+<svg id="chart" role="img" aria-label="各模型的逃逸分布，图下滑条可逐格查看"></svg>
+<div id="probe"></div><input type="range" min="0" max="127" value="80" id="bin" aria-label="沿慢化方向查看第几格">
+<div class="row"><small id="how"></small><button id="export">下载此点的分箱数据</button></div>
+</section>
+<section>
+<h2>沿途损失和平均逃逸时间</h2>
+<div class="wrap"><table><thead><tr><th>模型</th><th>途中粒子 P</th><th>途中动能 W</th><th>平均动能 / keV</th><th>平均时间 / ms</th><th>闭锥留存</th></tr></thead><tbody id="means"></tbody></table></div>
+<p class="caption">P 和 W 除以全部初生粒子数和动能。两个均值只对途中逃逸者计算。动能取首次入锥时的中面值，时间从初生算起。</p>
+<p id="warning"></p>
+</section>
+<section><h2>球面模型下，初生动能去了哪里？</h2><div id="ledger"></div><div class="ledgerkey" id="labels"></div><p id="explain"></p>
+<p class="caption">理想到端动能含初生即损失者，假定入锥后无碰撞地越过势垒。闭锥余能还在留存粒子中，未计入慢化转移。</p></section>
+<section><div class="row"><h2>固定势垒，比较两个镜比</h2><div class="tabs"><label>从 <strong id="from"></strong> 到 <select id="to"></select></label><button id="double">翻倍</button></div></div>
+<div class="wrap"><table><thead><tr><th>模型</th><th>途中损失减少</th><th>总损失减少</th><th>慢化转移增加</th><th>其中转给离子</th></tr></thead><tbody id="gain"></tbody></table></div>
+<p class="caption">单位均为百分点。总损失含初生即损失。负数表示变化方向相反。</p>
+</section>
+<footer>41 个势垒 × 57 个镜比，直接读取计算结果。每条曲线含 128 格，下载文件同时提供四种处理。<br>确定性慢化，初生各向同性，入锥立即吸收。<a href="../data/p0/scan.csv">全部积分结果</a>　<a href="../data/p0/gains.csv">镜比收益表</a></footer>
+</main>
+<script>
+'use strict';
+const cfg=__CONFIG__;
+function decode(b){const raw=atob(b),bytes=new Uint8Array(raw.length);for(let i=0;i<bytes.length;i++)bytes[i]=raw.charCodeAt(i);return new Float64Array(bytes.buffer)}
+const summary=decode('__MOMENTS__'),p=decode('__MASSES__');
+const $=id=>document.getElementById(id),fmt=(x,n=2)=>x.toFixed(n),pct=(v,n=2)=>fmt(v*100,n)+'%';
+const names=['球面方程','平直角度','未截平（有符号）','式 (36) 截平'],colors=['#00746e','#c04d1c','#a32d67','#4d51ac'];
+const fields=cfg.fields, N=128, nr=cfg.R.length;
+let view=0,xi,ri,selected,all,ee,tt,xx,yy,scaleX;
+const opt=(values,f)=>values.map((v,j)=>'<option value="'+j+'">'+f(v)+'</option>').join('');
+$('ratio').innerHTML=$('to').innerHTML=opt(cfg.R,String);
+$('xa').innerHTML=opt(cfg.xa,v=>fmt(v));
+function point(i,j,k){
+ const idx=(i*nr+j)*4+k;
+ const obj=Object.fromEntries(fields.map((key,f)=>[key,summary[idx*fields.length+f]]));
+ obj.p=p.subarray(N*idx,N*idx+N);return obj;
+}
+const name=k=>'<span style="color:'+colors[k]+'">'+names[k]+'</span>';
+function table(target,fn){
+ $(target).innerHTML=selected.map(k=>'<tr><td>'+name(k)+'</td>'+fn(all[k],k).map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('');
+}
+function compare(){
+ const j=+$('to').value;
+ $('from').textContent=cfg.R[ri];
+ $('double').disabled=cfg.R[ri]>50;
+ $('double').style.opacity=$('double').disabled ? 0.4 : 1;
+ table('gain',(m,k)=>{let b=point(xi,j,k);return [m.P-b.P,b.S_end-m.S_end,b.drag-m.drag,b.drag_ions-m.drag_ions].map(d=>(d>0?'+':'')+fmt(100*d,3))})
+}
+function refresh(){
+ xi=+$('xa').value;ri=+$('ratio').value;ee=cfg.E_edges_keV[xi];tt=cfg.t_edges_s[xi];
+ all=[0,1,2,3].map(k=>point(xi,ri,k));selected=$('raw').checked?[0,1,3,2]:[0,1,3];
+ const s=all[0];
+ $('phi').textContent='Φ = '+Number(fmt(ee[N],1))+' keV';
+ $('desc').innerHTML='初生即损失 <b>'+pct(s.prompt,3)+'</b>。损失锥在 <b>'+fmt(tt[N]*1000,2)+' ms</b> 闭合。按球面模型，初始被困者到逃逸或闭锥的平均时间为 <b>'+fmt(s.mean_trapped_to_exit_or_closure_s*1000,2)+' ms</b>。';
+ $('key').innerHTML=selected.map(name).join('');
+ table('means',m=>[pct(m.P,3),pct(m.W,3),fmt(m.mean_E_keV,1),fmt(m.mean_time_s*1000),pct(m.S_end,3)]);
+ $('warning').textContent=$('raw').checked?'未截平时，存活率回升了 '+fmt(all[2].negative_mass*100,4)+' 个百分点。该行的积分包含负损失，两个比值只用于诊断。':'';
+ const list=[['转给电子',s.drag_electrons,'#006967'],['转给离子',s.drag_ions,'#48a9a3'],['闭锥余能',s.residual,'#6364a8'],['克服势垒',s.barrier,'#dfa344'],['理想到端动能',s.terminal_kinetic,'#bd542f']];
+ $('ledger').innerHTML=list.map(([label,v,c])=>'<div style="background:'+c+';width:'+v*100+'%"></div>').join('');
+ $('labels').innerHTML=list.map(([label,v,c])=>'<span><i style="background:'+c+'"></i>'+label+' '+pct(v,3)+'</span>').join('');
+ $('explain').innerHTML='每颗初生 α 粒子平均通过慢化转移 <b class="accent">'+fmt(3500*s.drag,1)+' keV</b>，占初生动能的 '+pct(s.drag,3)+'。';
+ compare();plot();
+}
+function plot(){
+ const w=Math.max(290,$('chart').clientWidth),h=w<540?266:320,L=52,B=w-21,T=35,H=h-39;
+ const time=view===0||view===2, density=view!==0;
+ const edges=time?tt.map(t=>t*1000):ee;
+ const xtrans=time?x=>x:Math.log, first=xtrans(edges[0]),last=xtrans(edges[N]);
+ scaleX=x=>L+(B-L)*(xtrans(x)-first)/(last-first);
+ xx=edges.map(scaleX);
+ yy=all.map(m=>{
+   let y=[0];
+   for(let i=0;i<N;i++)y.push(view===0?y[i]+100*m.p[i]:view===2?m.p[i]/m.P/(tt[i+1]-tt[i]):1000*m.p[i]/((view===1?m.P:1)*(ee[i]-ee[i+1])));
+   return y;
+ });
+ const vals=selected.flatMap(k=>yy[k]);
+ const tr=density?Math.asinh:y=>y, inv=density?Math.sinh:y=>y;
+ const hi=tr(Math.max(...vals))*1.045,lo=tr(Math.min(...vals))*1.04;
+ const y=v=>H-(H-T)*(tr(v)-lo)/(hi-lo);
+ const text=(x,y,t,anchor='middle')=>'<text font-size="12.5" fill="#466170" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
+ const line=(a,b,c,d,col)=>'<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="'+col+'"/>';
+ const units=['累计途中损失 / 全体初生 (%)','条件能谱 (1/MeV)','条件时间谱 (1/s)','途中损失密度 (1/MeV)'];
+ let svg=text(2,19,units[view],'start');
+ let ticks=[0];
+ for(let i=1;i<=5;i++){let v=inv(lo+i*(hi-lo)/5);if(Math.abs(y(v)-y(0))>15)ticks.push(v)}
+ if(lo<0&&y(0)<H-16)ticks.push(inv(lo));
+ for(const v of ticks){
+   svg+=line(L,y(v),B,y(v),v===0?'#729093':'#e1eae8')+text(L-7,y(v)+4,v===0?'0':String(Number(v.toPrecision(3))),'end');
+ }
+ const n=w<510?3:6;
+ for(let i=0;i<=n;i++){
+   const z=first+(last-first)*i/n;
+   svg+=text(L+(B-L)*i/n,H+16,time?String(Number(z.toFixed(1))):String(Math.round(Math.exp(z))));
+ }
+ svg+=text((L+B)/2,h-2,time?'初生后的时间 (ms)':'从高到低的中面动能 (keV，对数轴)');
+ for(const k of selected){
+   let d='M'+L+' '+y(yy[k][density?1:0]);
+   for(let i=1;i<=N;i++) d+=density?' V'+y(yy[k][i])+' H'+xx[i]:' L'+xx[i]+' '+y(yy[k][i]);
+   svg+='<path fill="none" stroke="'+colors[k]+'" stroke-width="'+(k===0?2.8:2.1)+'" stroke-dasharray="'+['none','9 4','5 3 1 3','2 3'][k]+'" d="'+d+'"/>';
+ }
+ $('chart').setAttribute('viewBox','0 0 '+w+' '+h);
+ $('chart').innerHTML=svg+'<line id="marker" stroke="#274b56" stroke-dasharray="3 3" y1="'+T+'" y2="'+H+'"/>';
+ $('how').textContent=density?'纵轴按反双曲正弦压缩，标值为原值。拖动滑条逐格读数。':'沿时间累加，最右端为 P。滑条显示各格末端值。';
+ probe();
+}
+function probe(){
+ let i=+$('bin').value, pos=view===0?xx[i+1]:(xx[i]+xx[i+1])/2;
+ $('marker').setAttribute('x1',pos);$('marker').setAttribute('x2',pos);
+ $('probe').innerHTML='第 '+(i+1)+' 格　'+fmt(ee[i],2)+' → '+fmt(ee[i+1],2)+' keV　·　'+fmt(tt[i]*1000,4)+' → '+fmt(tt[i+1]*1000,4)+' ms<br>'+selected.map(k=>name(k)+' <b>'+Number(yy[k][i+1].toPrecision(5))+(view===0?'%':'')+'</b>').join('　　 ');
+}
+$('chart').onpointermove=$('chart').onpointerdown=e=>{
+ const at=e.clientX-$('chart').getBoundingClientRect().left;
+ let i=xx.findIndex(x=>x>=at);
+ $('bin').value=i<0?N-1:Math.max(0,i-1);probe();
+};
+$('bin').oninput=probe;
+$('options').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+  view=i;for(const btn of $('options').children)btn.classList.toggle('on',btn===b);plot()
+});
+function preset(x,r,to,raw=false){
+ $('xa').value=cfg.xa.indexOf(x);$('ratio').value=cfg.R.indexOf(r);$('to').value=cfg.R.indexOf(to);$('raw').checked=raw;
+ view=0;
+ for(const b of $('options').children)b.classList.toggle('on',b===$('options').firstElementChild);
+ refresh();
+}
+$('base').onclick=()=>preset(.1,5,50);$('high').onclick=()=>preset(.1,50,100);$('rise').onclick=()=>preset(.6,2,4,true);
+$('ratio').onchange=()=>{const r=cfg.R[+$('ratio').value];$('to').value=cfg.R.indexOf(Math.min(100,r*2));refresh()};
+$('xa').onchange=$('raw').onchange=refresh;
+$('to').onchange=compare;
+$('double').onclick=()=>{$('to').value=cfg.R.indexOf(cfg.R[ri]*2);compare()};
+$('export').onclick=()=>{
+ let rows=['xa,R,model,i,E_high_keV,E_low_keV,t_start_s,t_end_s,dP,J_per_keV,conditional_per_keV,conditional_per_s'];
+ all.forEach((m,k)=>m.p.forEach((v,i)=>rows.push([cfg.xa[xi],cfg.R[ri],cfg.models[k],i+1,ee[i],ee[i+1],tt[i],tt[i+1],v,v/(ee[i]-ee[i+1]),v/m.P/(ee[i]-ee[i+1]),v/m.P/(tt[i+1]-tt[i])].join(','))));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='DT_R'+cfg.R[ri]+'_xa'+cfg.xa[xi]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+preset(.1,5,50);window.onresize=plot;
+</script></html>

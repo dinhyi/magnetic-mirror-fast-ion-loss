@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Li 已经做到了哪一步？从图 6.7 看三种角度更新</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="reading.css" />
+<style>
+    body{overflow-wrap:break-word}
+    p:has(>math[display="block"]){overflow-x:auto}
+    math[display="block"]{width:max-content;margin:.55em auto;overflow:visible}
+    h2{font-size:1.32rem;margin-top:2.3em}
+    table{max-width:100%}
+    </style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Li 已经做到了哪一步？从图 6.7 看三种角度更新</h1>
+<p class="subtitle">对照 2025 年期刊论文、2026 年学位论文、提交当天的程序和两组百万粒子数据</p>
+</header>
+<p><strong>我的判断是继续做，把主线放在镜比收益与目标可达性上。</strong> Li 已经明确指出 2025 年论文遗漏几何修正，并用相同磁镜算例定量展示了慢化损失偏差。她也研究了保留速率扩散后，热化粒子如何重新进入损失锥。这些应当作为直接前作引用。</p>
+<p>读完全文后，最重要的辨析是<strong>在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow></math> 里删漂移，和在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>θ</mi></math> 里删漂移，会产生两个不同的随机过程</strong>。把它们放在同一套条件下，可以解释她报告的约 54% 和我们得到的约 44% 为什么都可能算对。再往下追，表格与程序中的电子密度也不同，影响到我们选用哪个例子说明工程意义。</p>
+<p><a href="https://theses-dissertations.princeton.edu/entities/publication/9a6df67a-165d-4373-ac7b-30a89e038db8">Li 馆藏记录</a> · <a href="https://github.com/gxcli/fp_montecarlocorrection/tree/331f512a1b3e014e27c6fd9beb9906c0cc0f1b20">Li 提交当天的代码与数据</a> · <a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=4">2025 年原文</a> · <a href="到端动能与镜比反求定理.html">我们的理论章节</a></p>
+<h2 id="她已经明确解决了哪些问题">1　她已经明确解决了哪些问题？</h2>
+<p>核对的是 Greta X. Li 的普林斯顿大学物理系本科毕业论文 <em>Monte Carlo Treatment of α Particle Collisional Dynamics in Magnetic Mirrors</em>。以下按正文页码，PDF 阅读器页码多 6 页。论文第 53 页的文献 [13] 正是 Mesa Dame、Ochs 和 Fisch 于 2025 年发表的 <em>Energy spectrum of lost alpha particles in magnetic mirror confinement</em>。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>正文位置</th>
+<th>她做了什么</th>
+<th>对我们的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 10–11 页，图 3.1、式 (3.1.8)</td>
+<td>方阱中的有限势垒损失锥，讨论提高 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> 或势垒使锥口缩小</td>
+<td>移动锥的物理设定和定性趋势已有前作</td>
+</tr>
+<tr>
+<td>第 24–35 页，特别是式 (5.2.4)、(5.2.11)，第 38 页式 (6.1.2)</td>
+<td>推导从 Fokker–Planck 到 Langevin 的几何漂移，分别研究速率和俯仰角，并直接讨论文献 [13]</td>
+<td>不能主张首次发现或首次纠正遗漏项</td>
+</tr>
+<tr>
+<td>第 38–42 页，图 6.1–6.4</td>
+<td>检验角分布的各向同性、速率的 Maxwell 分布和完整碰撞算子</td>
+<td>有无漂移的单粒子模拟已有直接示范</td>
+</tr>
+<tr>
+<td>第 43–46 页，图 6.5–6.7</td>
+<td>关闭速率扩散，对比逃逸速度与时间。图 6.5 转引原文的十万粒子算例，图 6.6–6.7 为她自己的百万粒子算例</td>
+<td>单点损失偏差已有定量结果。图 6.7 需要在相同坐标下重新解释</td>
+</tr>
+<tr>
+<td>第 46–50 页，图 6.8、讨论</td>
+<td>保留速率扩散，区分初期慢化损失与热化后重新入锥。讨论低速端分布和直接能量转换</td>
+<td>这一部分她覆盖得更广。我们的确定性慢化定理只覆盖闭锥之前</td>
+</tr>
+</tbody>
+</table>
+<p>“平行扩散”在此指沿速度矢量方向的扩散 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>D</mi><mrow><mi>x</mi><mi>x</mi></mrow></msup></math>。Li 在第 6.2.1 节关掉它，在第 6.2.2 节保留它。后一节报告在该样本及步数上限内两组都逃逸。它不能直接拿来否定前一节中确定性慢化越过顶点后不再损失的结论。</p>
+<h2 id="为什么同叫没有几何修正结果能差十个百分点">2　为什么同叫“没有几何修正”，结果能差十个百分点？</h2>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ξ</mi><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> 为把角扩散系数沿给定慢化轨道积分得到的散射时间。把三种过程都写成</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>ξ</mi><mo>=</mo><mi>−</mi><mi>c</mi><mspace width="0.167em"></mspace><mi>ξ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>+</mo><msqrt><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>ξ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>s</mi></msub><mi>.</mi></mrow></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math> 只是用来对照方程的系数。这里取同一扩散系数、同一移动边界和同一初始方向。</p>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math></th>
+<th style="text-align: right;">换回 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>θ</mi></math> 时的漂移</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Li 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ξ</mi></math> 中关掉几何漂移</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>−</mi><mrow><mi mathvariant="normal">cot</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow></math></td>
+</tr>
+<tr>
+<td>2025 年印刷式 (14) 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>θ</mi></math> 中加零均值高斯增量</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Li 的修正组及球面方程</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>+</mi><mrow><mi mathvariant="normal">cot</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow></math></td>
+</tr>
+</tbody>
+</table>
+<p>看中间一行就能明白。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>θ</mi><mo>=</mo><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>s</mi></msub></mrow></math>，对余弦使用 Itô 公式，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>θ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mi>−</mi><msqrt><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>ξ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>s</mi></msub><mo>−</mo><mi>ξ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mi>.</mi></mrow></math></p>
+<p>把布朗运动换成相反数不改变分布。余弦变换的二阶项留下了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>−</mi><mi>ξ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow></math>。Li 的无修正组将这一项也去掉了。正确球面扩散在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>θ</mi></math> 中还多出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>+</mi><mrow><mi mathvariant="normal">cot</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow></math>，换到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ξ</mi></math> 中又给出一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>−</mi><mi>ξ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow></math>。</p>
+<p>这可以核对到实现。<a href="https://github.com/gxcli/fp_montecarlocorrection/blob/331f512a1b3e014e27c6fd9beb9906c0cc0f1b20/collisions_vec.py#L94-L114">碰撞项第 94–114 行</a>的 A_mesa 将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ξ</mi></math> 漂移置零，A_nopar 则调用完整角漂移。两组均用 D_nopar。<a href="https://github.com/gxcli/fp_montecarlocorrection/blob/331f512a1b3e014e27c6fd9beb9906c0cc0f1b20/monte_carlo_vec.py#L49-L58">迭代程序第 49–58 行</a>在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ξ</mi></math> 上直接相加，并用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">|</mo><mi>ξ</mi><mo stretchy="false" form="prefix">|</mo></mrow></math> 判断双端损失，解决了论文式 (6.2.1) 只写出一侧的不确定性。</p>
+<p><strong>这里的比较对象始终是 2025 年第 4 页的印刷式 (14)。</strong> Li 把一组函数命名为 A_mesa，并不能证明 2025 年作者实际运行的程序用过该更新。原文解析式 (36) 另有谱近似，不在这三条随机方程之内。</p>
+<h2 id="图-6.7-的分母筛选和实际计数">3　图 6.7 的分母、筛选和实际计数</h2>
+<p>Li 取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mi>v</mi><mi>/</mi><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow></math> 的各向同性单能初生，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Φ</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mn>0.01</mn></mrow></math>，即 3.5 MeV 初生、35 keV 势垒。每组 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mn>10</mn><mn>6</mn></msup></math> 个方向均匀排在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></math>，归一化步长 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></math>。第 45 页正文概述为 54% 和 34%。第 51 页附录所列仓库现已更名，以下固定到 2026 年 4 月 27 日提交 331f512a。</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>数据来源</th>
+<th style="text-align: right;">无 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ξ</mi></math> 漂移</th>
+<th style="text-align: right;">正确球面漂移</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/gxcli/fp_montecarlocorrection/tree/331f512a1b3e014e27c6fd9beb9906c0cc0f1b20/loss_data/1000000">损失记录文件</a>的行数，含极早逃逸</td>
+<td style="text-align: right;">644,560</td>
+<td style="text-align: right;">454,392</td>
+</tr>
+<tr>
+<td>复用<a href="https://github.com/gxcli/fp_montecarlocorrection/blob/331f512a1b3e014e27c6fd9beb9906c0cc0f1b20/losscone.ipynb">作图程序</a>的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>≤</mo><mn>0.999</mn></mrow></math> 筛选</td>
+<td style="text-align: right;">538,245</td>
+<td style="text-align: right;">348,077</td>
+</tr>
+<tr>
+<td>图中计数占全部初生的比例</td>
+<td style="text-align: right;"><strong>53.8245%</strong></td>
+<td style="text-align: right;"><strong>34.8077%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>这里按论文的意图排除初生即损失者，但代码在第一步推进后才查逃逸，作图时再按速度剔除。两组最早保留的都在第 97 步。速度切分也会去掉一些实际发生在慢化途中的早期损失，和我们在初生时直接移除锥内粒子的定义有小差别。第 6.2.1 节讨论的概率密度还需按入选样本归一化，图 6.7 本身画的是计数。</p>
+<p>我对两组原始数组逐行核对，重新得到上述两个计数。复查时只读取固定版本文件中的数值字节，文件标识与该次提交一致。<a href="../data/p1/li_counts.csv">复核计数</a></p>
+<h2 id="把碰撞系数和筛选条件对齐">4　把碰撞系数和筛选条件对齐</h2>
+<h3 id="电子密度有一处不一致">电子密度有一处不一致</h3>
+<p>Li 第 29 页表 5.1 和 <a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=3">2025 年表 1</a> 都印为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>n</mi><mi>e</mi></msub><mo>=</mo><mn>1.03</mn><mo>×</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width="0.167em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow></math>。<a href="https://github.com/gxcli/fp_montecarlocorrection/blob/331f512a1b3e014e27c6fd9beb9906c0cc0f1b20/parameters.py#L31">提交版参数文件第 31 行</a>用的是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1.30</mn><mo>×</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width="0.167em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow></math>。按其余代码参数固定、只替换电子密度，得到两项可检查的量。</p>
+<table>
+<thead>
+<tr>
+<th>取值</th>
+<th style="text-align: right;">Li 记号下的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>Z</mi><mo>⟂</mo></msub></math></th>
+<th style="text-align: right;">从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow></math> 开始的首步速率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表 5.1 印刷密度</td>
+<td style="text-align: right;">0.03437086</td>
+<td style="text-align: right;">0.9999895311737872</td>
+</tr>
+<tr>
+<td>提交代码密度</td>
+<td style="text-align: right;">0.03055752</td>
+<td style="text-align: right;">0.9999896569940003</td>
+</tr>
+</tbody>
+</table>
+<p>表 5.1 下方写的 0.0306、两份数据文件的全部首步速率均支持代码密度。若按表中 D、T 和 α 密度要求电中性，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>n</mi><mi>D</mi></msub><mo>+</mo><msub><mi>n</mi><mi>T</mi></msub><mo>+</mo><mn>2</mn><msub><mi>n</mi><mi>α</mi></msub><mo>=</mo><mn>1.03</mn><mo>×</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width="0.167em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow></math>。复核她的数据用代码密度，比较自洽的物理输入则应恢复表中密度。这里不推断差异产生的原因。</p>
+<h3 id="在共同条件下只改角漂移">在共同条件下只改角漂移</h3>
+<p>用有限体积法求解连续吸收问题，始终关闭速率扩散。沿用 Li 的误差函数碰撞系数与代码密度，最后一列才加入速度筛选。表内各列均以全部初生数为分母。</p>
+<table>
+<thead>
+<tr>
+<th>角度更新</th>
+<th style="text-align: right;">连续方程的全部途中损失</th>
+<th style="text-align: right;">连续方程再筛 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>≤</mo><mn>0.999</mn></mrow></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Li 去掉 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ξ</mi></math> 漂移</td>
+<td style="text-align: right;">54.2137%</td>
+<td style="text-align: right;">54.0101%</td>
+</tr>
+<tr>
+<td>把式 (14) 的角度更新放进 Li 的慢化轨道</td>
+<td style="text-align: right;">44.6188%</td>
+<td style="text-align: right;">44.4158%</td>
+</tr>
+<tr>
+<td>完整球面</td>
+<td style="text-align: right;">35.2291%</td>
+<td style="text-align: right;">35.0269%</td>
+</tr>
+</tbody>
+</table>
+<p>筛选后，两端相对公开计数分别高 0.186 和 0.219 个百分点。这里没有逐条重放 Li 的随机路径。她的程序只查步末，连续吸收会计入更多步内碰撞，方向与这个差相容。有限步长、抽样和初生边界处理的贡献尚未分开。中间一行是我们补做的对照。</p>
+<p>若统一换成 2025 年表 1 的高能近似系数，取消作图筛选，三者依次为 <strong>53.3344%、44.2359%、35.2747%</strong>。因此把 Li 的 53.8245% 直接当作式 (14) 的结果，会把两种基准之间的差异误记为几何修正的大小。</p>
+<h2 id="从这次核对可以直接推出什么">5　从这次核对可以直接推出什么？</h2>
+<p>以下是本次对照得到的推论。Li 的论文未给出这组极限。</p>
+<p><strong>有限镜比下的排序。</strong> 令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi><mo>=</mo><mrow><mi mathvariant="normal">arcsin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">|</mo><mi>ξ</mi><mo stretchy="false" form="prefix">|</mo></mrow></math> 表示离赤道的角距离。折叠到同一半球后，在零点反射、到锥口吸收。三条方程的漂移分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>+</mi><mrow><mi mathvariant="normal">tan</mi><mo>&#8289;</mo></mrow><mi>α</mi><mo>,</mo><mn>0</mn><mo>,</mo><mi>−</mi><mrow><mi mathvariant="normal">tan</mi><mo>&#8289;</mo></mrow><mi>α</mi></mrow></math>，扩散振幅均为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>2</mn></msqrt></math>。用同一初值和布朗运动驱动，先停在闭锥前的任意时刻，漂移在被困区间内局部 Lipschitz。两过程之差的正部满足 Grönwall 估计，反射项不增大违序部分。再令时刻趋近闭锥，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>τ</mi><mn>0</mn></msub><mo>≤</mo><msub><mi>τ</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>τ</mi><mn>2</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>K</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>K</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>K</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></math></p>
+<p>这里下标表示 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math>，首次命中时间对未命中者记为无穷。顺序要求同一确定性慢化轨道和同一边界。它不比较 Li 第 6.2.2 节同时改变能量漂移的两组。</p>
+<p><strong>大镜比下的极限。</strong> 各向同性初生、极点首次命中即吸收时，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>S</mi><mrow><mn>0</mn><mo>,</mo><mi>∞</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>s</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>S</mi><mrow><mn>1</mn><mo>,</mo><mi>∞</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>S</mi><mrow><mn>2</mn><mo>,</mo><mi>∞</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>.</mi></mrow></math></p>
+<p>前两式可以一起证明。对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow></math>，取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>h</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>ξ</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mo>−</mo><mi>c</mi><mi>/</mi><mn>2</mn></mrow></msup></mrow></math>，对称权密度 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>w</mi><mo>=</mo><mn>1</mn><mi>/</mi><mi>h</mi></mrow></math>，生成元 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi mathvariant="script">ℒ</mi><mi>c</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>ξ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><msub><mi>∂</mi><mrow><mi>ξ</mi><mi>ξ</mi></mrow></msub><mo>−</mo><mi>c</mi><mi>ξ</mi><msub><mi>∂</mi><mi>ξ</mi></msub></mrow></math>。直接求导得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi mathvariant="script">ℒ</mi><mi>c</mi></msub><mi>h</mi><mo>=</mo><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mi>h</mi></mrow></math>。先停在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">|</mo><mi>ξ</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>ϵ</mi></mrow></math>，对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>e</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mi>s</mi></mrow></msup><mi>h</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>ξ</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></math> 用停时公式，再令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ϵ</mi><mo>↓</mo><mn>0</mn></mrow></math>。边界值趋零，故极点吸收半群将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>h</mi></math> 映到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mi>s</mi></mrow></msup><mi>h</mi></mrow></math>。相对于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>w</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>ξ</mi></mrow></math>，均匀初生密度正是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>h</mi><mi>/</mi><mn>2</mn></mrow></math>。由半群对称性，存活质量为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mi>s</mi></mrow></msup></math>。对称性可先在截断区间分部积分，再用非负函数单调取极限，避免要求常数函数属于平方可积空间。对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>=</mo><mn>2</mn></mrow></math>，球面过程不击中指定极点。移动锥的留存率夹在初始固定边界与极点吸收之间，故随 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> 增大取相同的极限。</p>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi><mo>=</mo><mi>E</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math> 是含初生即损失并已扣除势垒的到端动能占初生总动能的份额。用能量收支恒等式，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>K</mi><mrow><mi>c</mi><mo>,</mo><mi>∞</mi></mrow></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>−</mo><msub><mi>S</mi><mrow><mi>c</mi><mo>,</mo><mi>∞</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msup><mi>u</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mi>.</mi></mrow></math></p>
+<p>极限类型由角几何决定，具体数值还需要知道慢化和散射的相对速率。下表是我们对三套系数所做的独立积分。三者都取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>D</mi><mrow><mi>x</mi><mi>x</mi></mrow></msup><mo>=</mo><mn>0</mn></mrow></math>。</p>
+<table>
+<thead>
+<tr>
+<th>碰撞系数</th>
+<th style="text-align: right;">Li 去掉 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ξ</mi></math> 漂移</th>
+<th style="text-align: right;">平直 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>θ</mi></math></th>
+<th style="text-align: right;">球面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025 年表 1 的高能近似</td>
+<td style="text-align: right;">5.9382%</td>
+<td style="text-align: right;">3.1517%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Li 的函数形式，按表 5.1 密度重算</td>
+<td style="text-align: right;">5.9861%</td>
+<td style="text-align: right;">3.1814%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Li 的函数形式和代码密度</td>
+<td style="text-align: right;">5.3182%</td>
+<td style="text-align: right;">2.8175%</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>所以使用 Li 代码密度时，平直角度的下限低于 3%，足够大的镜比也能达到 3%。Li 本人的零漂移对照在这套系数下仍达不到。原来的 3% 严格判别对指定的 2025 年系数保持成立。<a href="到端动能与镜比反求定理.html">严格判别</a> · <a href="../data/p1/li_limits.csv">积分结果</a></p>
+<h2 id="我会换成什么开篇例子">6　我会换成什么开篇例子？</h2>
+<p>直接把镜比限制在 50，问能否把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math> 压到 5%。这是一组用于辨认模型差异的设定。保持 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mn>3.5</mn></mrow></math> MeV、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Φ</mi><mo>=</mo><mn>35</mn></mrow></math> keV，所有数都在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></math> 计算。</p>
+<table>
+<thead>
+<tr>
+<th>碰撞系数</th>
+<th style="text-align: right;">Li 去掉 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ξ</mi></math> 漂移</th>
+<th style="text-align: right;">平直 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>θ</mi></math></th>
+<th style="text-align: right;">完整球面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025 年表 1 的高能近似</td>
+<td style="text-align: right;">8.111%</td>
+<td style="text-align: right;">6.146%</td>
+<td style="text-align: right;"><strong>4.458%</strong></td>
+</tr>
+<tr>
+<td>Li 形式，表中密度</td>
+<td style="text-align: right;">8.161%</td>
+<td style="text-align: right;">6.182%</td>
+<td style="text-align: right;"><strong>4.478%</strong></td>
+</tr>
+<tr>
+<td>Li 形式，代码密度</td>
+<td style="text-align: right;">7.434%</td>
+<td style="text-align: right;">5.676%</td>
+<td style="text-align: right;"><strong>4.166%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>这三套计算都得出球面达标、另两种角度更新不达标。若还希望在正文给出三套输入都成立的极限分歧，2.5% 也是可用的数值例子。三套球面解在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>450</mn></mrow></math> 时的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math> 均已低于 2%，而两类有正下限的模型均高于 2.5%。这些是数值对照，严格的有理数界仍只用于先前的 3% 算例。</p>
+<p><strong>投稿组织。</strong> 用第一幅图讲清有限镜比下的 5% 判断。把 Li 作为最接近的前作，先统一坐标、碰撞系数和计数。接着解释式 (36) 的谱误差与移动投影问题，证明全时段展开和镜比反求规律，最后用独立路径与 Volterra 验证。Li 全文未见这些具体定理、式 (36) 逐项替换或镜比反求。可主张的范围仍需结合<a href="磁镜研究的前作与贡献边界.html">更广的前作</a>判断。这里统计的是快离子在确定性慢化阶段带到端部的动能，未计算闭锥后重新逃逸或全装置净功率。</p>
+<h3 id="复查入口">复查入口</h3>
+<p><a href="../code/checks/mirror_li_comparison.py">程序</a> · <a href="../data/p1/li_comparison.csv">双网格对照</a> · <a href="../data/p1/li_limits.csv">系数与极限</a> · <a href="../data/p1/li_counts.csv">作图计数</a></p>
+<p>在项目根目录使用<a href="../data/p1/README.md">此前的 Python 环境</a>，运行下面的命令。数值解用 2048×1024 和 4096×2048 两档，正文列出细档。积分用 16384 和 65536 等分。核对原始行数时，第二条命令的目录应含指定提交的两份百万粒子文件。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>B code<span class="op">/</span>checks<span class="op">/</span>mirror_li_comparison<span class="op">.</span><span class="fu">py</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>B code<span class="op">/</span>checks<span class="op">/</span>mirror_li_comparison<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>records <span class="st">&#39;fp_montecarlocorrection/loss_data/1000000&#39;</span></span></code></pre></div>
+<p><a href="README.md">研究目录</a> · <a href="Li论文的几何漂移与磁镜损失复核.md">推导源稿</a></p>
+</body>
+</html>

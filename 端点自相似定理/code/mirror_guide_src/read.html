@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>磁镜能留住多少 α 粒子？｜从损失锥到逃逸能谱</title>
+<style>@@CSS@@</style>
+</head>
+<body id="top">
+<header><div class="topline shell">
+<a class="brand" href="#top" aria-label="回到开头"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="8" cy="14" rx="4" ry="11"/><ellipse cx="32" cy="14" rx="4" ry="11"/><path d="M1 11 Q20 0 39 11 M1 17 Q20 28 39 17 M1 14H39"/></svg>磁镜物理<span>论文精读</span></a>
+<div class="tools"><button id="allProofs" aria-expanded="false">展开全部推导</button><button id="print">打印</button></div>
+</div><div id="progress"></div></header>
+<div class="shell">
+<div class="hero">
+<div><div class="kicker">等离子体物理　 /　 快离子约束</div>
+<h1>磁镜能留住多少<br><em>α 粒子</em>？</h1>
+<p>把镜比从 <b>5</b> 提高到 <b>50</b>，每一万个初生 α 粒子里，能多留住多少个？我们沿着这个问题读一篇 2025 年的论文，看看它的解析近似和数值模拟为什么可能一起高估损失。</p>
+</div>
+<figure class="cover"><svg viewBox="0 0 480 254" role="img" aria-label="轴对称磁镜示意。两端线圈附近磁力线收紧，中间磁场较弱。两条箭头线分别示意有些粒子折返，有些从右端逃逸。">
+<defs>
+<linearGradient id="coil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a15a30"/><stop offset=".22" stop-color="#f4c08b"/><stop offset=".48" stop-color="#b7673d"/><stop offset=".78" stop-color="#87482e"/><stop offset="1" stop-color="#d59768"/></linearGradient>
+<radialGradient id="cloud"><stop stop-color="#76d2c8" stop-opacity=".32"/><stop offset="1" stop-color="#6db9b2" stop-opacity="0"/></radialGradient>
+<path id="backCoil" d="M0 49C-30 49 -30 199 0 199"/>
+<path id="frontCoil" d="M0 49C30 49 30 199 0 199"/>
+<g id="back"><use href="#backCoil" x="-10"/><use href="#backCoil"/><use href="#backCoil" x="10"/></g>
+<g id="front"><use href="#frontCoil" x="-10"/><use href="#frontCoil"/><use href="#frontCoil" x="10"/></g>
+<g id="lines" fill="none" stroke="#609d9e" stroke-width="1.25">
+<path d="M4 39 Q37 87 82 87 C142 87 168 37 240 37 S338 87 398 87 Q443 87 476 39"/>
+<path d="M4 60 Q37 96 82 96 C142 96 168 59 240 59 S338 96 398 96 Q443 96 476 60"/>
+<path d="M4 81 Q37 105 82 105 C142 105 168 81 240 81 S338 105 398 105 Q443 105 476 81"/>
+<path d="M4 102 Q37 115 82 115 C142 115 168 102 240 102 S338 115 398 115 Q443 115 476 102"/></g>
+</defs>
+<ellipse cx="240" cy="124" rx="175" ry="88" fill="url(#cloud)"/>
+<g stroke="url(#coil)" stroke-width="9.4" fill="none"><use href="#back" x="82"/><use href="#back" x="398"/></g>
+<use href="#lines"/><use href="#lines" transform="translate(0 248) scale(1 -1)"/>
+<g stroke="#6d8688" stroke-width="1" fill="none" stroke-dasharray="4 4"><path d="M4 124H476 M240 26V219"/></g>
+<g fill="#406368" font-size="14" text-anchor="middle"><text x="240" y="18">中面 · 弱磁场</text><text x="82" y="231">镜喉</text><text x="398" y="231">镜喉</text></g>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.8">
+<path stroke="#00716f" d="M240 81 C297 81 342 103 352 91 Q361 79 313 70 L287 62 M297 60 L287 62 294 69"/>
+<path stroke="#bd531e" d="M240 146 C308 146 340 133 398 133 Q439 133 469 145 M462 138 L469 145 460 147"/>
+</g>
+<circle cx="240" cy="81" r="4.8" fill="#00716f"/><circle cx="240" cy="146" r="4.8" fill="#bd531e"/>
+<g stroke="url(#coil)" stroke-width="9.4" fill="none"><use href="#front" x="82"/><use href="#front" x="398"/></g>
+<g font-size="15" font-weight="600"><text x="310" y="51" fill="#006965">折返</text><text x="436" y="199" fill="#a34518">逃逸</text></g>
+</svg><figcaption>磁镜纵截面示意。箭头只表示运动方向，省略了绕磁力线的回旋。</figcaption></figure>
+</div>
+<div class="layout">
+<nav id="nav" aria-label="阅读目录"><div class="navtitle">阅读目录</div>
+<a href="#cone"><span>01</span>怎样才会逃逸</a><a href="#cohort"><span>02</span>一万个粒子的去向</a>
+<a href="#geometry"><span>03</span>角度更新少了什么</a><a href="#scan"><span>04</span>提高镜比的收益</a>
+<a href="#bound"><span>05</span>为何不可能到 30%</a><a href="#limit"><span>06</span>镜比非常大时</a>
+<a href="#tip"><span>07</span>损失锥闭合的一刻</a><a href="#sources"><span>08</span>数据和原文</a>
+</nav>
+<main>
+<div class="intro">
+<p>取论文中初生能量 3.5 MeV、势垒 35 keV 的例子。按它的解析公式算，镜比从 5 提高到 50，每一万个粒子中约能多留住 <strong>1,755 个</strong>。我把同一篇论文写下的球面扩散方程直接解了一遍，得到的数是 <strong>2,458 个</strong>。</p>
+<p>两边都认为提高镜比有用。为什么一边会比另一边多算出约 <b>703 个</b>？这个差别要从一个很容易忽略的细节说起。一个粒子的速度方向在球面上随机改变，写成俯仰角以后，它的变化还会是左右对称的吗？</p>
+<p class="source">我们读的是 Mesa Dame、Ochs 和 Fisch 的 <a href="@@ARTICLE@@" target="_blank" rel="noopener" lang="en">Energy spectrum of lost alpha particles in magnetic mirror confinement</a>，发表于 <i>Physics Letters A</i>（2025）。下文用他们的方程和参数复算。想看数学细节时，点开各节的推导即可。</p>
+</div>
+<section id="cone">
+<div class="num">01　/　损失锥</div>
+<h2>同样是 3.5 MeV，为什么有的能跑掉，有的会折返？</h2>
+<p>氘氚聚变产生的 α 粒子，初生动能大约都是 3.5 MeV。我们希望它们在等离子体里多待一会儿，把能量传给电子和离子。磁镜的两端磁场强，中央磁场弱。粒子往两端走时，有机会被磁场反射回来。</p>
+<p>先把碰撞放到一边。设粒子从中面出发，速度与磁场的夹角叫<strong>俯仰角</strong> $\theta$。沿磁场走的那部分动能是 $E\cos^2\theta$，绕磁力线转的那部分是 $E\sin^2\theta$。</p>
+<p>记镜喉磁场与中面磁场之比为 $R$，端部比中面高出的有效势能为 $\Phi$。当粒子走到镜喉，回旋动能要增大到原来的 $R$ 倍，它还要付出一份势能 $\Phi$。最后能留给平行运动的动能就只有</p>
+<div class="eqfocus">$$E_{\parallel,\mathrm{end}}=E-\Phi-RE\sin^2\theta.$$</div>
+<p>这个数大于零，粒子就有余力穿过镜喉。如果算出来是负数，说明粒子在到达之前已经折返了。因而，沿着磁场正向或者反向出发，最容易逃出去。</p>
+<figure class="demo" id="coneDemo">
+<div class="fhead"><h3>换一个方向，结果会怎样？</h3><button class="reset" id="coneReset">恢复初值</button></div>
+<div class="cgrid">
+<div><svg id="sphere" viewBox="0 0 348 310" role="img" aria-label="速度方向球的过轴截面，左右为沿磁场正反方向的两个逃逸球冠，箭头标出当前粒子的方向">
+<defs><radialGradient id="ball" cx=".36" cy=".28" r=".76"><stop stop-color="#f5fffb"/><stop offset="1" stop-color="#bdded8"/></radialGradient>
+<clipPath id="ballClip"><circle cx="174" cy="149" r="118"/></clipPath></defs>
+<circle cx="174" cy="149" r="118" fill="url(#ball)" stroke="#55948d" stroke-width="1.5"/>
+<g id="caps" clip-path="url(#ballClip)"></g>
+<g fill="none" stroke="#608d8e" stroke-opacity=".55" stroke-dasharray="4 3"><ellipse cx="174" cy="149" rx="118" ry="32"/><ellipse cx="174" cy="149" rx="29" ry="118"/><path d="M174 23V276"/></g>
+<path d="M20 149H329 M323 145 L329 149 323 153" stroke="#3e5a67" fill="none"/>
+<g class="svgtxt" font-size="13" text-anchor="middle"><text x="21" y="139">−B</text><text x="326" y="139">+B</text><text x="174" y="15">90°</text><text x="174" y="297">速度方向球</text></g>
+<g id="rays" stroke="#b9511e" fill="none" stroke-dasharray="5 4" stroke-width="1.3"></g>
+<path id="pitchArc" stroke="#213952" stroke-width="1.8" fill="none"/>
+<g id="velocity"><path d="M174 149H284" stroke="#182e43" stroke-width="3"/><path d="M278 143L292 149 278 155Z" fill="#182e43"/><circle cx="292" cy="149" r="4.5" stroke="#fff" stroke-width="1.5" fill="#172d40"/></g><circle cx="174" cy="149" r="3.8" fill="#182e43"/>
+</svg><div class="legend"><span class="key warm">逃逸方向</span><span class="key cool">俘获方向</span></div></div>
+<div class="fields">
+<label for="angle">俯仰角 θ <output id="ang"></output></label><input id="angle" type="range" min="0" max="180" step="1" value="20">
+<label for="energy">中面动能 E <output id="eng"></output></label><input id="energy" type="range" min="0" max="200" step="1" value="200">
+<div class="seg small" id="energies"><button data-val="200">初生</button><button data-val="30">约 70 keV</button><button data-val="0">闭锥</button></div>
+<label for="ratio">镜比 R <output id="rat"></output></label><input id="ratio" type="range" min="1.1" max="50" step=".1" value="5">
+<div id="verdict" role="status"></div>
+</div></div>
+<figcaption>势垒固定为 35 keV。试试把角度保持在 20°，从初生切换到约 70 keV。球的半径始终取 1，图上只画方向。动能滑块采用对数刻度。</figcaption>
+</figure>
+<p>图上两块橙色区域就是两个<strong>损失锥</strong>在方向球上切出的球冠。能量下降时，两块球冠一起缩小。粒子慢化到 $E=\Phi$ 后，连完全沿着磁力线飞的粒子也没有余力穿过镜喉。我们把这个时刻叫作<strong>闭锥</strong>。</p>
+<details><summary>推导一遍逃逸条件，顺便看清楚势垒的符号</summary>
+<p>在绝热近似下，磁矩 $E_\perp/B$ 守恒，因而 $E_{\perp,\mathrm{end}}=RE_\perp$。总能量守恒又告诉我们，镜喉处动能为 $E-\Phi$。两者相减就是上面的平行动能。</p>
+$$E_{\parallel,\mathrm{end}}=E_\parallel-(R-1)E_\perp-\Phi.$$
+<p>代入 $E_\parallel=mv_\parallel^2/2$ 和 $E_\perp=mv_\perp^2/2$，得到</p>
+$$v_\parallel^2-(R-1)v_\perp^2>2\Phi/m.$$
+<p>这里的 $\Phi$ 用能量单位表示，已经包含相应的电势能或离心势能。我们采用原文方阱模型，用中面和端部的差来判断能否穿过。</p></details>
+<h3>半角只算了一边，为什么公式里没有再乘一个 2？</h3>
+<p>每个损失锥的半角记作 $h$。把上面的平行动能设成零，就得到</p>
+$$\sin^2h=\frac{1-\Phi/E}{R},\qquad b(E)=\cos h.$$
+<p>初生粒子朝各个方向飞的机会相等。把方向投影到磁场轴上，$\mu=\cos\theta$ 在 $[-1,1]$ 上均匀分布。这样，数球冠里的粒子就变成了量线段的长度。</p>
+<figure class="ruleFig"><div class="rtitle">把上图的球面投影到磁场轴上</div><div id="rulerBox"><div id="ruler"><i></i></div><span id="boundL">−b</span><span id="boundR">b</span><span class="rzero">0</span></div>
+<div class="read3"><div>左端 <b id="leftPart"></b></div><div>俘获带 <b id="midPart"></b></div><div>右端 <b id="rightPart"></b></div></div>
+<figcaption id="bothCaps"></figcaption></figure>
+<p>每一端的区间长 $1-b$，全长是 2，所以每端的比例为 $(1-b)/2$。两端相加，正好得到 $1-b$。<strong>那个 2 已经乘过了。</strong></p>
+<p>这个算法只要求方向各向同性。初生时可以这么数。过了一段时间，一部分粒子已经逃逸，剩下的方向分布会变，单靠锥角就算不出还剩多少粒子了。</p>
+<details><summary>为什么均匀的是 cos θ？直接拿半角除以 180° 会怎样？</summary>
+<p>在单位球面上，$\theta$ 和 $\theta+d\theta$ 之间的细带，周长为 $2\pi\sin\theta$，宽度为 $d\theta$。所以这条带占球面积的比例为</p>
+$$\frac{2\pi\sin\theta\,d\theta}{4\pi}=\frac{|d\mu|}{2}.$$
+<p>靠近两极的纬圈很短。即便角度跨度相同，球面面积也小得多。比如初生时 $R=5$，半角约 26.4°，两端正确答案是 10.45%。按圆周弧长计算则会得到约 29.4%。这也是下文角扩散问题的几何根源。</p>
+</details>
+</section>
+<section id="cohort"><div class="num">02　/　粒子数与能量</div>
+<h2>从一万个初生粒子开始数</h2>
+<p>下面固定 $R=5$、$\Phi=35\,\mathrm{keV}$，让一万个 α 粒子在中面各向同性地出生。这里用的是我直接求解原文式 (10) 得到的比例。为方便想象，把期望人数取整。</p>
+<figure class="ledger">
+<h3>这批粒子慢化到闭锥时，去了哪里？</h3>
+<div class="stack" role="img" aria-label="初生逃逸10.45%，慢化途中逃逸35.27%，留到闭锥54.28%"><i style="width:10.4455%"></i><i style="width:35.2747%"></i><i style="width:54.2798%"></i></div>
+<div class="ledgerRow"><b>1,045 <small>个</small></b><div><strong>初生就逃逸</strong><br>速度方向一开始就落在两端的损失锥里，几乎还没来得及交出能量。</div></div>
+<div class="ledgerRow"><b>3,527 <small>个</small></b><div><strong>慢化途中逃逸</strong><br>出生时被俘获，后来因为碰撞改变了方向，第一次进入损失锥。</div></div>
+<div class="ledgerRow"><b>5,428 <small>个</small></b><div><strong>留到损失锥闭合</strong><br>一直没进入损失锥，最终慢化到 35 keV。我们就在这里停下计数。</div></div>
+</figure>
+<p>真正难算的是中间那 3,527 个。碰撞一方面使粒子减速，让逃逸的窗口越来越小，另一方面又改变它的方向，给它机会钻进这个窗口。<strong>粒子第一次进入损失锥时还剩多少能量？</strong>这就是原论文研究逃逸能谱的动机。</p>
+<p>假设一个粒子在 3 MeV 时逃掉，另一个在 0.1 MeV 时才逃掉。在粒子数上，两者的贡献一样。在能量上，前者带走的中面动能是后者的 30 倍。</p>
+<div class="take"><b>算到闭锥为止</b>
+<p>途中逃逸的粒子平均还剩约 <strong>0.829 MeV</strong>。它们占全部初生粒子的 35.27%，所以它们带走的中面动能占初生总动能的比例约为</p>
+$$35.27\%\times\frac{0.829}{3.5}\simeq8.35\%.$$
+<p>再加上出生时就逃掉的那一批，总共损失了 <b>45.72% 的粒子</b>，对应 <b>18.80% 的初生动能</b>。</p></div>
+<p>这里一直在中面计量，记录粒子首次入锥时还剩多少动能。若要计算端部能量回收，还要扣除爬过势垒所需的能量，处理粒子从中面飞到端部的过程。</p>
+<details><summary>从存活比例得到逃逸能谱，该对什么求导？</summary>
+<p>令 $S(E)$ 表示这批粒子慢化到 $E$ 时，仍被俘获的粒子占全部初生粒子的比例。由于能量沿时间下降，$S(E)$ 随能量增大而增大。初生后 $S(E_0)=b(E_0)$。</p>
+$$J(E)=\frac{dS}{dE},\qquad P=\int_\Phi^{E_0}J(E)\,dE.$$
+<p>$P$ 是途中损失比例。$J(E)$ 是每单位能量的途中损失份额，除以 $P$ 后才是原文式 (40) 到 (43) 所讨论的那类条件概率密度。用 $W$ 表示途中损失的中面动能占全部初生动能的比例。于是</p>
+$W=\int_\Phi^{E_0}\frac{E}{E_0}J(E)\,dE.$
+<p>用总损失动能除以途中损失的粒子数，就得到平均逃逸动能 $E_0 W/P$。</p>
+<p>后面说的 $P$ 和 $W$ 均排除初生即损失者。S、P、W 的分母都以全体初生粒子为准。</p></details></section>
+
+<section id="geometry"><div class="num">03　/　球面上的随机运动</div>
+<h2>俯仰角往两边变化的机会一样吗？</h2>
+<p>现在想象你在地球上靠近北极的地方，随机选一个方位走一小步。正好朝北走当然会更接近北极。但如果沿着正东的切线方向走一小段大圆弧，你也会比原来离北极远一点。把所有方向平均起来，<strong>距北极的角距离会有一个很小的向外偏移。</strong></p>
+<p>这个偏移是步长的二阶量。对扩散运动，每一步的典型长度正比于 $\sqrt{dt}$，二阶量恰好正比于 $dt$。一步步加起来，它就留下了一个有限的漂移项。</p>
+<figure class="geometryFig"><div><svg viewBox="0 0 300 202" role="img" aria-label="北极附近的切平面示意。横向走一步后，距极点从 r 变为根号下 r 平方加步长平方。">
+<circle cx="61" cy="152" r="102" stroke="#85b4b0" stroke-width="1.4" fill="#e1efea"/><circle cx="61" cy="152" r="150.08" fill="none" stroke="#8b9da3" stroke-dasharray="4 5"/>
+<path fill="none" stroke="#10444d" stroke-width="1.8" d="M61 152H163 M61 152L163 42"/><path fill="none" stroke="#ad4f1e" stroke-width="2.6" d="M163 152V42 M157 50L163 42 169 50"/>
+<path stroke="#709198" fill="none" d="M153 152V142H163"/>
+<g fill="#113d46"><circle cx="61" cy="152" r="4"/><circle cx="163" cy="152" r="4"/></g><circle cx="163" cy="42" r="4.5" fill="#ad4f1e"/>
+<g font-size="13" fill="#233f49"><text x="61" y="175" text-anchor="middle">极点</text><text x="163" y="175" text-anchor="middle">起点</text><text x="112" y="144" text-anchor="middle" font-style="italic">r</text><text x="178" y="101" fill="#96441c">横向走一步</text><text x="179" y="45">终点</text><text x="83" y="108" transform="rotate(-47 83 108)" style="paint-order:stroke;stroke:#fff;stroke-width:3px">距离增大</text></g>
+</svg></div><div><h3>看一个直角三角形就明白了</h3><p>在极点附近把球面局部摊平。距极点为 $r$，沿横向走一步 $\ell$ 后，新距离是 $\sqrt{r^2+\ell^2}$。</p>
+<p>无论横向往哪边走，距离都增加约 $\ell^2/(2r)$。越靠近极点，这个效应越显著。</p></div></figure>
+<p>这就解释了我读原论文时最早发现的问题。作者在<a href="@@ARTICLE@@#page=4">第 4 页式 (10)</a> 写下的角扩散方程是球面上的。把它写成单粒子的俯仰角更新，应该得到</p>
+<div class="eqfocus">$$d\theta=\nu\cot\theta\,dt+\sqrt{2\nu}\,dB_t.$$</div>
+<p>第一项是几何漂移，第二项是均值为零的随机扰动。$\nu$ 是角扩散率，$dB_t$ 是方差为 $dt$ 的布朗运动增量。北半球 $\cot\theta>0$，南半球 $\cot\theta<0$，两侧的漂移都指向赤道。它来自坐标变换，不需要引入新的物理力。</p>
+<p>同一页式 (14) 给出的标量角增量只留下了随机扰动。照这个式子更新，粒子会更容易到达两极附近的损失锥。我们可以证明，同样的初始分布、慢化过程和损失锥下，<strong>省略几何漂移后，累计损失的粒子数和中面动能都不会变小。</strong></p>
+<details><summary>从原方程看出 ν cot θ 是怎么来的</summary>
+<p>用 $f$ 表示按 $d\mu$ 计的密度。沿单能壳，把 $\mu=\cos\theta$ 代入原文的角算子，链式法则给出</p>
+$$\nu\partial_\mu[(1-\mu^2)\partial_\mu f]=\nu(f_{\theta\theta}+\cot\theta\,f_\theta).$$
+<p>左边的算子对 $d\mu$ 自伴。对任意试验函数，它也给出单粒子过程的生成元。右边的一阶导数系数是漂移，二阶导数系数是噪声方差率的一半。在角度坐标里，按 $d\theta$ 计的概率密度还要乘上 $\sin\theta$。</p>
+<p>一个很方便的程序自检是关掉损失锥，让方向从各向同性出发。球面扩散会一直保持 $\cos\theta$ 均匀。若给角度做零漂移扩散并在两极反射，长期趋于均匀的量就变成了 $\theta$。</p></details>
+<details><summary>为什么能保证累计损失的偏差方向？</summary>
+<p>把两个半球叠起来，用 $X=|\theta-\pi/2|$ 表示离赤道有多远。两种过程都在 0 反射，触到 $\pi/2-h(t)$ 就被吸收。让它们从同一位置出发，共用同一串随机数。</p>
+$$dX_1=-\nu\tan X_1\,dt+\sqrt{2\nu}\,dB_t+dL_1,$$
+$$dX_2=\sqrt{2\nu}\,dB_t+dL_2.$$
+<p>这里 $L_i$ 只在各自的 $X_i=0$ 时增加。相减后噪声消失。如果 $X_1>X_2$，那么 $X_1>0$，第一条轨道没有反射推力，第二条的反射只能缩小差距。再加上非正的漂移，差值的正部无法从零长出来。</p>
+<p>因此球面过程 $X_1$ 不会先入锥。粒子能量单调下降，较早入锥也意味着携带的动能较高。把所有配对取平均即得累计量的排序。这一结论不要求两个微分能谱在每一点都按同一顺序排列。</p>
+</details>
+<h3>那作者为什么看到了很好的数值符合？</h3>
+<p>论文还有第三个结果。作者用一组近似本征函数来解式 (10)，得到<a href="@@ARTICLE@@#page=6">式 (36)</a>。接着用粒子模拟来验证这组近似。我们可以分别把这三条路线算一遍。</p>
+<div class="routes">
+<div><span>式 (10)</span><div><b>直接解球面扩散方程</b><small>保留球面几何和移动边界</small></div><strong>35.27%</strong></div>
+<div><span>式 (14)</span><div><b>按印刷的角度更新式</b><small>取步长趋于零时的连续极限</small></div><strong>44.24%</strong></div>
+<div><span>式 (36)</span><div><b>按论文的解析近似</b><small>把瞬时本征值沿慢化轨迹积分</small></div><strong>43.02%</strong></div>
+</div>
+<p class="sub">同一个 $R=5$ 算例，右栏均为途中损失的粒子比例。</p>
+<p>后两行只差 1.22 个百分点，和第一行却差了约 8 到 9 个百分点。这解释了为什么两个近似可以彼此接近。这里核对的是论文印出的公式，作者程序具体怎样更新角度，我们还没有看到。</p>
+<p>还有一点很要紧。式 (36) 用近似的本征函数表示角分布，误差有另一重来源。修正粒子更新式，可以让数值检验回到球面方程上。要让解析预测也跟着改，还得单独研究本征值和移动边界。</p></section>
+<section id="scan"><div class="num">04　/　镜比扫描</div>
+<h2>把镜比从 5 提到 50，值不值得？</h2>
+<p>先只改镜比，其他条件保持不变。下面每个点都用原论文表 1 的碰撞系数重新计算过。切换到中面动能，你会看到曲线之间的距离也变了。</p>
+<figure class="demo" id="compare">
+<div class="fhead"><h3>慢化途中损失了多少？</h3><div class="seg" id="metric"><button data-val="P" aria-pressed="true">粒子数</button><button data-val="W" aria-pressed="false">中面动能</button></div></div>
+<div class="legend chartKeys"><span class="key solid">球面方程 (10)</span><span class="key dash">论文近似 (36)</span><label><input type="checkbox" id="flat"> 同时看角度更新式 (14)</label></div>
+<svg id="lineChart" role="img" aria-label="横轴为对数刻度镜比，纵轴为途中损失占全部初生量的比例"></svg>
+<div class="picker"><span>镜比 R</span><div class="seg radio" id="scanR"></div></div>
+<div class="scanResults" id="readout" aria-live="polite"></div>
+<figcaption>分母为全部初生粒子数或初生总动能，两者均未将初生即损失者计入分子。镜比轴为对数刻度，连线只指示趋势。</figcaption>
+</figure>
+<p>镜比从 5 到 50，论文近似给出的途中粒子损失从 43.02% 降至 34.92%，减少 <b>8.10 个百分点</b>。直接解球面方程则从 35.27% 降至 20.15%，用舍入前的数相减，减少 <b>15.13 个百分点</b>。</p>
+<h3>开头那 703 个粒子，现在能算清楚了</h3>
+<p>提高镜比，第一笔收益来自出生时损失锥变窄。两种算法在这一点上完全一样。分歧全部来自第二笔，也就是慢化途中的粒子。</p>
+<div class="tablewrap"><table><caption>每一万个初生粒子中，镜比从 5 增至 50 后多留住的粒子数</caption><thead><tr><th>多留住的原因</th><th>论文近似</th><th>球面方程</th></tr></thead><tbody>
+<tr><td>初生逃逸减少</td><td>945</td><td>945</td></tr>
+<tr><td>途中逃逸减少</td><td>810</td><td>1,513</td></tr>
+<tr class="sum"><td>合计</td><td>1,755</td><td>2,458</td></tr>
+</tbody></table></div>
+<p>如果你关心的是能量，论文近似算出的途中损失动能下降了 4.20 个百分点，球面方程算出下降了 4.68 个百分点。<strong>两种算法估计的途中粒子损失降幅相差近一倍，对能量降幅的估计却接近得多。</strong>多留下来的那部分粒子中，许多已经把大部分能量交给了等离子体。</p>
+<details><summary>换一组势垒，结论还在吗？</summary>
+<p>原文用 $x_a=\sqrt{\Phi/E_0}$ 表示势垒，所以 $x_a=0.1$ 对应初生能量的 1%。下面四组是另外计算的点，均只统计途中损失。其中 89.6 keV 取自原文第 12 节给出的设计算例 $x_a\simeq0.16,\ R\simeq6$。</p>
+<div class="tablewrap"><table id="other"><caption>其他势垒下的途中损失比例，单位为 %</caption><thead><tr><th>势垒<br>keV</th><th>镜比</th><th>粒子<br>式 (36)</th><th>粒子<br>式 (10)</th><th>动能<br>式 (36)</th><th>动能<br>式 (10)</th></tr></thead><tbody></tbody></table></div>
+<p>这些参数下，式 (36) 也给出了更高的损失率。第 3 节的比较证明针对式 (10) 和 (14)，没有预先规定式 (36) 的偏差方向。</p></details></section>
+<section id="bound"><div class="num">05　/　有限镜比的检验</div>
+<h2>不用数值解，能否判断 34.92% 有问题？</h2>
+<p>把镜比固定在 50。现在暂时忘掉我算出的 20.15%。只拿论文的方程和参数，能不能独立检查它的解析近似？</p>
+<p>可以。我们给每个方向赋一个数，衡量它离极点有多近。把两半球叠在一起，取 $u=|\cos\theta|$。赤道处 $u=0$，极点处 $u=1$。选取</p>
+$$H(u)=-\ln(1-u^2).$$
+<p>靠近极点时，$H$ 急剧增大。选这个函数还有一个很好的理由。用论文式 (10) 里的球面扩散算子作用在它上面，复杂的角度依赖恰好消掉了。</p>
+<div class="eqfocus">$$\frac{d}{du}\!\left[(1-u^2)H'(u)\right]=\frac{d}{du}(2u)=2.$$</div>
+<p>把 $\nu\,dt$ 当作一小段<strong>散射时间</strong>。这样一来，只要粒子还在扩散，每过一个单位的散射时间，$H$ 的平均增量就是 2。到粒子逃逸时就把它的 $H$ 记下来，停止更新。</p>
+<p>这给了我们两条限制。第一，闭锥前总共只有那么多散射时间，整批粒子能积累的 $H$ 有限。第二，每个逃逸者都得来到足够靠近极点的地方，至少达到初始锥边的 $H$。其余粒子也占一部分，因为不可能把它们全部堆在赤道上。</p>
+<figure class="demo" id="boundDemo">
+<div class="fhead"><h3>假设途中有多少粒子能逃掉？</h3><b id="trialP"></b></div>
+<label class="sr" for="trial">假设的途中损失百分比</label><input id="trial" type="range" min="0" max="40" value="34.92" step=".01">
+<div class="seg small" id="trialCases"><button data-val="20.15">数值解 20.15%</button><button data-val="30">试试 30%</button><button data-val="34.92">论文 34.92%</button></div>
+<div id="limits"><div class="barlabel">该比例至少需要的平均增量 <b id="need"></b></div><div class="track"><i id="minBar"></i></div>
+<div class="barlabel">散射最多能提供的平均增量 <b id="allow"></b></div><div class="track"><i id="maxBar"></i></div></div>
+<div id="boundVerdict" role="status"></div><figcaption>两条横条用同一尺度，以全部初生粒子为分母。通过上界检验只表示这个数尚未被排除。</figcaption>
+</figure>
+<p>把滑块推到 30%，所需的平均增量至少是 0.7420，散射能提供的增量最多约 0.7377。已经不够了。因此<strong>途中逃逸比例必须小于 30%</strong>。更精确地解这个不等式，上限约为 29.87%。</p>
+<p>这个上界不能告诉我们正确答案恰好是多少。不过它已经足以排除论文解析式给出的 34.92%。这个判断不依赖我解偏微分方程时用的网格。</p>
+<details><summary>一步步推出上界，看看为什么剩下的人也要计入</summary>
+<p>用 $s=\int_0^t\nu\,dt$ 表示已积累的散射时间，闭锥时为 $T$。以下将存活比例写成 $S(s)$，途中累计逃逸份额写成 $F(s)=b_0-S(s)$，其中 $b_0=b(E_0)$。令 $f(u,s)$ 是未逃逸者按 $du$ 计的密度，定义</p>
+$M(y)=\int_0^y H(u)\,du,$
+$M_s=\int_0^{b(s)}H(u)f(u,s)\,du.$
+<p><b>第一步。</b> 初始被俘获的粒子从 $[0,b_0]$ 上密度 1 出发。把每个粒子停在首次入锥时刻与 $s$ 两者中较早的那个时刻，利用刚才算出的常数 2，得到</p>
+$\begin{aligned}&M_s+\int_0^s H(b(v))\,dF(v)\\ &\qquad=M(b_0)+2\int_0^s S(v)\,dv.\end{aligned}$
+<p>等式左边依次为还在场内的粒子和已经逃逸的粒子所贡献的 $H$，右边为初始总量加上扩散带来的增量。这一步就是随机过程中的停时计算。先在 $s<T$ 时使用它，就避开了极点的奇性。</p>
+<p><b>第二步。</b> 不吸收任何粒子时，各向同性分布保持不变。每一步只把已经逃逸的轨道删去，剩下的子密度处处不超过 1。$H$ 又随 $u$ 增大，所以给定存活质量 $S$，让它从 0 到 $S$ 按密度 1 排满，得到最小可能的 $H$ 矩。于是 $M_s\ge M(S(s))$。</p>
+<p><b>第三步。</b> 损失锥越来越小，逃逸门槛 $H(b(v))\ge H(b_0)$。另一方面，$S(v)\le b_0$。把这些不等式代回去，取 $s\uparrow T$，令 $P=F(T)$，就得到图中两条横条的表达式。</p>
+$$D(P)=H(b_0)P-M(b_0)+M(b_0-P),$$
+$$D(P)\le 2b_0T.$$
+<p>左端随 $P$ 严格增加，因为 $D'(P)=H(b_0)-H(b_0-P)>0$ 对 $P>0$ 成立。再用</p>
+$\begin{aligned}M(y)={}&2y+(1-y)\ln(1-y)\\&-(1+y)\ln(1+y)\end{aligned}$
+<p>就能直接拿计算器验证。这个检查对任何给定镜比都成立，镜比较小时上界可能比较宽。</p></details>
+<details><summary>0.7377 从哪儿来？怎样避免数值积分误差影响判断？</summary>
+<p>对 $R=50$，$b_0=\sqrt{1-0.99/50}=0.9900505$。取原文表 1 的系数，令 $x=\sqrt{E/E_0}$，则</p>
+$$T=\int_{0.1}^{1}\frac{140.14+16.369x-0.5/x^2}{2x(233.33+3819.5x^3)}\,dx.$
+<p>算出 $T\approx0.37255169$，所以 $2b_0T\approx0.73769$。把积分分成 1,024 个等对数区间，用递增分子的左右端点夹住它，分母倒数的原函数是 $-\ln(233.33/x^3+3819.5)/(6\times233.33)$。用这个办法就能得到 $0.372<T<0.373$。</p>
+<p>即使把 $T$ 放宽到 0.373，上界右端也只有 0.73858，仍小于 $D(0.30)=0.74204$。下面第 6 节的公式还会给出 $P_{36}\ge b_0(1-e^{-T})>30.75\%$。所以哪怕不使用 34.92% 这个复算值，矛盾也存在。</p></details></section>
+<section id="limit"><div class="num">06　/　大镜比极限</div>
+<h2>假如镜比可以一直增大呢？</h2>
+<p>现在做一个思想实验。固定初生能量、势垒和碰撞系数，只让镜比 $R$ 越来越大。两个逃逸球冠会缩成两个点。对球面上随机运动的粒子，在有限时间内恰好碰到指定点的概率为零。所以途中损失应该趋于零。</p>
+<p>但把原文式 (36) 一直算下去，结果却会停在 <strong>31.10%</strong> 附近。为什么？</p>
+<p>作者把角分布拆成许多种衰减模式。可以把最低本征值理解为，经过足够长时间后，剩下的那种衰减最慢的模式，每单位散射时间衰减得有多快。作者给出的近似在损失锥缩小时是</p>
+$$\lambda_0\simeq\frac{\pi^2}{4(\arcsin b)^2}\;\longrightarrow\;1.$$
+<p>在真正的球面上，固定损失锥的最低本征值随镜比增大按 $2/\ln R$ 衰减到零。这一点在磁镜文献中早有讨论，例如 <a href="https://doi.org/10.1088/1741-4326/ac99ec">Egedal 等（2022）的图 2</a>。这就解释了原文近似在大镜比下仍然保留显著损失的原因。</p>
+<h3>损失锥还在移动，能得到什么结论？</h3>
+<p>把上一节的 $H$ 用在这条移动边界上，可以进一步推出整个慢化过程的结果。记 $g(E)=-dE/dt$ 为能量下降速率，$\nu(E)$ 为角扩散率。两者之比告诉我们，粒子每损失一个单位的动能，方向有多少机会发生改变。</p>
+<div class="eqfocus">
+$$P\sim\frac{2}{\ln R}\int_\Phi^{E_0}\frac{\nu(E)}{g(E)}\,dE,$$
+$$W\sim\frac{2}{\ln R}\int_\Phi^{E_0}\frac{E}{E_0}\frac{\nu(E)}{g(E)}\,dE.$$
+</div>
+<p>第二式只是给每次逃逸乘上当时还剩的能量比例。两个量都会趋于零，但只按对数规律下降。<strong>镜比从 10 增到 100，渐近首项只减半。</strong>这个例子用于理解对数的快慢，算有限镜比的具体数值还得看第 4 节。</p>
+<details><summary>为什么论文式 (36) 会留下一个 31.10% 的平台？</summary>
+<p>用 $s$ 表示已经积累的散射时间，闭锥时的总量记作 $T$。记 $A(s)=\arcsin b(s)$ 和 $I(s)=\int_0^s[\pi/(2A(v))]^2\,dv$。原论文对各向同性初生粒子的式 (36) 可以改写成</p>
+$$S_{36}(s)=b_0\sum_{j=1,3,5,\ldots}\frac{2A\cot A}{(j\pi/2)^2-A^2}e^{-j^2 I(s)}.$$
+<p>到闭锥时 $A\to\pi/2$。除了第一项以外，分子都趋于零而分母不为零。第一项中分子和分母同时趋于零，取极限得到系数 1。于是</p>
+$$P_{36}=b_0(1-e^{-I(T)}).$$
+<p>对任意镜比，$I(T)\ge T$。再令镜比增大，$b_0\to1$ 且 $I(T)\to T$，最终得到 $1-e^{-0.37255169}\approx31.10\%$。这是把已发表公式外推得到的结果。</p></details>
+<details><summary>用前面的停时公式证明整个累计损失曲线的首项</summary>
+<p>沿用第 5 节的记号，$s$ 为已积累的散射时间，$T$ 是闭锥时的总量，$F_R(s)$ 是截至 $s$ 的途中损失比例。设 $L=\ln R$，$T$ 有限，且 $g/\nu$ 在 $\Phi$ 附近连续，严格为正且有限。初态仍取各向同性。我们要证明下式对 $0\le s\le T$ 一致成立。</p>
+$$F_R(s)=\frac{2s}{L}+O\!\left(\frac{\ln L}{L^2}\right).$$
+<p>先注意到 $H(b(v))=L+\ell(v)$，其中 $\ell(v)=-\ln(1-\Phi/E(v))\ge0$。上一节的停时公式直接给出 $LF_R(s)\le M(1)+2T$。加上 $O(1/R)$ 的初生损失，总缺失质量 $p=1-S(s)$ 就是 $O(1/L)$。</p>
+<p>用密度不超过 1 的结论，把这部分缺失质量尽量放到最靠近极点的位置，可以估计</p>
+$\begin{aligned}0\le M(1)-M_s&\le\int_{1-p}^1-\ln(1-u)\,du\\&=p(1-\ln p).\end{aligned}$
+<p>因此停时等式里两个 $H$ 矩的差至多是 $O(\ln L/L)$。同时 $\int_0^s S(v)dv=s+O(1/L)$。当 $s\le T-1/L$，由于临近闭锥时 $E-\Phi$ 与 $T-s$ 同阶，$\ell=O(\ln L)$，故 $\int_0^s\ell\,dF_R=O(\ln L/L)$。代回等式，除以 $L$ 就得到了所需结果。</p>
+<p>最后一小段，利用 $\ell\ge0$ 保持同样的上界，再用累计损失单调性和 $T-1/L$ 处的值给出下界。这样就在整个时间区间得到了估计。乘上 $E(s)/E_0$ 后作分部积分，便是正文中的动能结论。</p></details>
+</section>
+
+<section id="tip"><div class="num">07　/　能谱的低能端</div>
+<h2>损失锥快闭合时，扩散还追得上吗？</h2>
+<p>上节让镜比不断变大。这一节我们固定镜比，跟着粒子慢化到最后一刻。原文<a href="@@ARTICLE@@#page=7">第 7 页</a>已经注意到，在闭锥前的很短一段，解析近似算出的剩余粒子数居然会稍有回升。既然每个粒子第一次入锥就被移走，存活数怎么可能回升？</p>
+<p>你可能会想，到了最后，锥角都快缩到零了，剩余的扩散应该也无关紧要了。这里最有意思的地方恰恰是，<strong>两种长度缩小得一样快。</strong></p>
+<p>令 $\Delta E=E-\Phi$。闭锥前剩余时间约为 $\Delta E/g(\Phi)$。在这段时间里，</p>
+<div class="scales"><div>损失锥半角$$h\sim\sqrt{\frac{\Delta E}{R\Phi}}$$</div><div>随机角位移的量级$$\sqrt{\frac{\nu(\Phi)\Delta E}{g(\Phi)}}$$</div></div>
+<p>把剩余能差缩小到原来的百分之一，两个角度尺度都缩小到十分之一。假如我们每次都按损失锥的尺寸放大来看，扩散和锥角变化会一直同时出现在画面里。这就是尝试寻找自相似解的理由。</p>
+<h3>指数描述了最后一段能谱有多陡</h3>
+<p>记 $J(E)$ 为每单位能量上的首次逃逸份额。局部方程给出了一个可以检验的猜想</p>
+$$J(E)\sim C(E-\Phi)^\gamma,\qquad E\downarrow\Phi.$$
+<p>系数 $C$ 记录了之前的慢化过程。指数 $\gamma$ 决定曲线靠近端点时的形状。下图把能差和谱高各自归一化，让我们只看形状。</p>
+<figure class="demo" id="tipDemo"><div class="picker"><span>镜比 R</span><div class="seg radio" id="tipR"></div></div>
+<div class="tipGrid"><svg id="shape" role="img" aria-label="不同指数对应的归一化幂律曲线，横轴是相对能差，纵轴是相对谱高。"></svg>
+<div class="tipVals" aria-live="polite"><span>局部方程预测的指数</span><b id="gamma"></b><p id="slopeText"></p><div id="half"></div></div></div>
+<figcaption>实线画的是候选幂律的形状，虚线为一次幂。数值斜率由完整球面方程算出，取相对能差从 10⁻⁵ 到 10⁻⁶ 的区间。</figcaption></figure>
+<p>比如 $R=5$ 时，局部理论给出 $\gamma\approx0.73437$。完整球面方程算出的对数斜率，能差从 $0.1\Phi$ 缩到 $0.01\Phi$ 时约为 0.711，再缩小十倍得到 0.733。越靠近闭锥，数值结果越接近预测。</p>
+<details><summary>指数从哪里来？为什么是合流超几何函数的零点？</summary>
+<p>令 $\sigma=T-s=\int_\Phi^E\nu/g\,dE'$ 表示剩余散射时间。在极点附近，$\cot\theta\sim1/\theta$，角算子的主部变成二维径向扩散。损失锥的位置满足</p>
+$$h^2\sim4a\sigma,\qquad a=\frac{g(\Phi)}{4R\Phi\nu(\Phi)}.$$
+<p>令 $z=\theta^2/(4\sigma)$，这样吸收边界在新坐标里趋于固定的 $z=a$。代入 $f\sim\sigma^p F(z)$，得到</p>
+$$zF''+(1-z)F'+pF=0,\quad F(a)=0.$$
+<p>舍去在远处指数增长的解，留下 Tricomi 合流超几何函数 $U(-p,1,z)$。锥边的通量要乘一个周长因子 $\sin h$，它的 $\sqrt{\sigma}$ 与角导数带来的 $1/\sqrt{\sigma}$ 抵消。因此通量的幂次也是 $p$。候选主指数取下面方程的最小正根。</p>
+$$U(-\gamma,1,a)=0.$$
+<p>有一个简单的检验。$U(-1,1,z)=z-1$，所以 $a=1$ 时 $\gamma=1$。对这组 35 keV 势垒参数，对应的镜比约为 2.584。小于这个镜比，候选谱在端点趋于平坦，较大镜比下斜率则发散。</p>
+<p>单靠局部方程还要补两步。主模的系数会不会恰好是零？密度收敛以后，锥边的导数是否也收敛？这两步在后续的<a href="磁镜端点定理.html">端点定理证明稿</a>中分别放在第 5 和第 7 节。那里还算出了首个修正项。</p></details>
+<details><summary>如果能量也发生随机扩散，幂律会保留下来吗？</summary>
+<p>此前每个粒子只会朝低能走。加入能量扩散后，粒子也可能短暂向高能走。设能量方差每单位时间增加 $2D_{EE}$。在剩余时间 $\Delta E/g$ 内，随机能量变化约为 $\sqrt{2D_{EE}\Delta E/g}$。当它和 $\Delta E$ 相当时，原来单向慢化的图像就得改。</p>
+<p>这给出一个过渡能宽的量级 $\delta=D_{EE}(\Phi)/g(\Phi)$。如果 $\delta\ll\Delta E\ll\Phi$，才有希望看到清楚的中间幂律。再靠近端点，对光滑、正定的能量和角度扩散，局部边界形如 $\Delta E\simeq R\Phi\theta^2$。极点附近的面积元与 $\theta\,d\theta$ 成正比，换成 $dE$ 后因子抵消。若单位面积通量趋于正的有限值，能谱就会趋于一个非零平台。</p>
+<p>我们在常系数模型中尝试过把两段解接起来。对论文 35 keV 的参数，按高能系数粗估 $\delta/\Phi$ 约为 0.43，未必有足够宽的能量范围展示纯幂律。这正是要把数学上的极限和实际可见的谱宽分开考察的原因。</p></details>
+<h3>为什么我把这个问题放在最后？</h3>
+<p>还是看那一万个粒子。$R=5$ 时，按球面方程，在 35 到 38.5 keV 之间才首次入锥的，平均只有约 <b>5.6 个</b>。如果只看 35 到 35.35 keV，就只剩约 <b>0.11 个</b>。</p>
+<p>因此，端点指数很适合检验一个理论有没有正确处理闭锥过程。若要解释开头相差的 703 个粒子，我们还得看整个慢化过程中方向是怎样扩散的。<strong>我认为最值得优先做的，是把任意镜比下的累计损失和能量损失算准，再用端点理论检验这套算法在最难的区域是否可靠。</strong></p></section>
+<section id="sources"><div class="num">08　/　对照阅读</div>
+<h2>哪些已有答案，哪些还值得研究？</h2>
+<p>2025 年这篇论文把初生损失、途中逃逸和最终留存分开，给出了损失能谱、逃逸时间分布以及稳态分布的解析近似。这套思路很有用。我们沿着它追问，近似在什么范围内能代表原来的方程。</p>
+<p>这里给出的比较证明和有限镜比上界可以逐步检查，表中的数字来自复算。完整球面方程的端点幂律已有单独的证明稿。加入能量扩散后，两段谱形如何衔接，仍有数学工作要做。固定损失锥的对数规律和镜比扫描有更早的研究基础。</p>
+<ol class="refs">
+<li><a href="@@ARTICLE@@">Mesa Dame、Ochs 与 Fisch（2025）</a>　先看<a href="@@ARTICLE@@#page=3">图 2 与式 (4)</a>的三种去向，再读<a href="@@ARTICLE@@#page=4">式 (10) 和 (14)</a>。最后对照<a href="@@ARTICLE@@#page=8">图 11–13</a>。图 11 的平均逃逸能量只针对途中损失者。</li>
+<li><a href="https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/fdm425.pdf#page=17">Santarius 与 Callen（1983）</a>　较早的方阱磁镜 α 粒子损失与能量沉积研究。式 (41) 后讨论了如何简化随能量移动的损失边界。</li>
+<li><a href="https://doi.org/10.1088/1741-4326/ac99ec">Egedal 等（2022）</a>　图 2 展示固定损失锥下最低本征值与镜比的关系。</li>
+<li><a href="https://arxiv.org/abs/1709.08923">Alili 与 Matsumoto 的首达问题研究</a>　若想继续看自相似解，可从 Bessel 过程第一次碰到平方根边界的问题读起。</li>
+</ol>
+<details><summary>复算细节、精度和数据列的含义</summary>
+<p>各向同性单能初生，原论文表 1 的氘氚参数，碰撞集中在中面，确定性慢化，首次越界即移除。直接数值解用角度有限体积法，同时用 $1-|\cos\theta|$ 的对数网格交叉检验。每组计算都采用了 240、480、960 三档角网格。九组算例在最细网格上，两种坐标的粒子损失相差不到 0.001 个百分点，途中损失动能相差不到 0.00006 个百分点。</p>
+<p>原文式 (36) 用 500 项，按作者给出的函数计算，不把闭锥前的回升截平。对应的能量矩保留了这一小段的负贡献。若按论文建议，将存活率限制在此前达到的最低值，$R=5$ 时的途中损失率反而会从 43.02% 增到 44.44%。</p>
+<p>早先算到 140 keV 时，球面方程给出的途中损失动能是 8.18%。正文的 8.35% 继续算到了 35 keV。下方可以导出九个参数点的最细网格结果。所有比例以 0 到 1 的小数表示，表头注明归一化基准。</p>
+</details>
+<div class="endtools"><button id="export">导出九组复算数据 ↓</button><a href="#top">回到开头 ↑</a></div>
+</section></main></div></div>
+<script>const records=@@DATA@@;
+@@JS@@</script>
+</body></html>

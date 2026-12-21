@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>定理 4、5 查重　从磁镜寿命到首次出射</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+<style>html { color: #1a3144; background: #f6f7f6; font-size: 17px; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; max-width: 970px; line-height: 1.88; margin: 0 auto; padding: 2.6rem 5vw 5rem; background: white; }
+header { border-top: 5px solid #006c70; border-bottom: 1px solid #bfcccb; padding: 2rem 0 1.4rem; margin-bottom: 2rem; }
+h1, h2 { color: #112e42; line-height: 1.5; }
+h1 { font-size: 1.58rem; margin-top: 3.2rem; border-top: 2px solid #006c70; padding-top: 1.2rem; }
+h1.title { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0; padding: 0; border: 0; }
+h2 { margin: 1.8rem 0 .6rem; font-size: 1.17rem; color: #006669; }
+.subtitle, .date { margin: .3rem 0; font-size: .94rem; color: #4b6372; }
+p { margin: .7rem 0 1rem; }
+strong { color: #112e42; }
+a { color: #00686b; text-decoration: underline; text-decoration-color: #85b7b6; text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:hover { color: #aa451a; }
+figure { margin: 1.2rem auto; }
+img { display: block; width: 100%; max-width: 910px; height: auto; margin: auto; }
+figcaption { font-size: .86rem; text-align: center; color: #486173; }
+table { border-collapse: collapse; width: 100%; line-height: 1.65; font-size: .91rem; margin: 1.2rem 0 1.5rem; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid #d8e1df; padding: .54rem .72rem; vertical-align: top; }
+th { background-color: #e2efee; color: #15434b; }
+tbody tr:nth-child(even) { background-color: #f6f9f9; }
+math { font-family: "Cambria Math", "STIX Two Math", math; }
+math[display="block"] { font-size: 1.1em; padding: .6em; overflow-x: auto; overflow-y: hidden; margin: .8em auto; }
+pre { padding: 1rem; background: #f0f5f5; overflow: auto; line-height: 1.5; font-size: .9rem; }
+@media (max-width: 760px) { html { font-size: 15px; } body { padding: 1rem; } table { display: block; overflow-x: auto; } td { min-width: 5em; } }
+@media print { body { max-width: none; padding: 0; font-size: 10.5pt; } figure, tr, math { break-inside: avoid; } h1, h2 { break-after: avoid; } }
+
+body{overflow-wrap:break-word}p:has(>math[display=block]){overflow-x:auto}math[display=block]{width:max-content;margin:.55em auto;overflow:visible}h3{font-size:1.04rem;margin-top:1.8rem}body>h2{padding-top:1.1rem;border-top:1px solid #cbdedf}</style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">定理 4、5 查重　从磁镜寿命到首次出射</h1>
+</header>
+<p>对照<a href="有限势垒磁镜中的快离子损失与镜比收益_中文底稿.html">中文底稿第 6 节与附录 D、E</a>。这里把文献原有的公式、从文献可直接推出的结果、底稿仍须独立证明的命题分开。以下结论限于核到的公开资料。</p>
+<p><strong>审稿判断。</strong> 定理 4 最有分量的部分是从实际端面穿越过程出发，证明有限慢化时段内的首次出射测度在联合极限下服从一个可以由旧理论预期的首项，并给出比该首项更强的分区误差界。定理 5 适合作为经典磁镜边界层的一项物理应用。它的局部幂次和系数都能从旧解恢复。</p>
+<h2 id="把-malyshkin-和-kulsrud-的式-6-逐项翻译过来">1　把 Malyshkin 和 Kulsrud 的式 (6) 逐项翻译过来</h2>
+<p><a href="https://arxiv.org/pdf/astro-ph/0006073#page=3">Malyshkin 和 Kulsrud，2001，第 2 节式 (1)–(6)</a> 研究两个薄磁镜之间以固定速率运动的电子。论文第 2 节已明确规定粒子要到达正确的端面并满足角条件才能离开，锥外到达则被反射。式 (2) 取准静态指数衰减模。式 (5) 列出三个极限，式 (6) 将三段特征时间相加，并以三组镜比的粒子模拟检验。图 2 附近的文字说明了初始暂态过后才形成单指数衰减。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>量</th>
+<th>该文记号</th>
+<th>中文底稿记号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磁镜比与全长</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><msub><mi>l</mi><mi>m</mi></msub></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>,</mo><mi>l</mi></mrow></semantics></math></td>
+</tr>
+<tr>
+<td>角扩散算子的系数</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mi mathvariant="normal">M</mi></msub><mi>/</mi><mn>2</mn></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi></semantics></math></td>
+</tr>
+<tr>
+<td>平均自由程</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>V</mi><mi>/</mi><msub><mi>ν</mi><mi mathvariant="normal">M</mi></msub></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>κ</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>，其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mi>ν</mi><mi>/</mi><mi>v</mi></mrow></semantics></math></td>
+</tr>
+<tr>
+<td>离开小锥所需的典型路程</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>=</mo><mi>λ</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>R</mi><mi>κ</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>，先取无势垒</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>长时衰减时间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>m</mi></msub></semantics></math></td>
+<td>固定散射时钟区间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">]</mo></mrow></semantics></math> 内首次出射累计概率 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mrow><mi>R</mi><mo>,</mo><mi>l</mi></mrow></msub></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mi mathvariant="normal">M</mi></msub><mo>=</mo><mn>2</mn><mi>ν</mi></mrow></semantics></math>，他们的<a href="https://arxiv.org/pdf/astro-ph/0006073#page=5">式 (6)</a> 原样换算为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>ν</mi><msub><mi>τ</mi><mi>m</mi></msub><mo>≃</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi><mo>+</mo><mn>4</mn><mi>R</mi><mi>l</mi><mi>κ</mi><mo>+</mo><mfrac><mn>12</mn><msup><mi>π</mi><mn>2</mn></msup></mfrac><mo stretchy="false" form="prefix">(</mo><mi>κ</mi><mi>l</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow></semantics></math></p>
+<p>所以分母中的对数、线性项及系数 4 都已有明确来源。第 2 节的双镜算例没有对称的慢化势垒。他们的<a href="https://arxiv.org/pdf/astro-ph/0006073#page=23">附录 C，式 (C1)</a> 还用能量与磁矩守恒算过弱电场造成的左右锥口差异。仅仅把势能写进锥边不足以构成创新。</p>
+<h3 id="如果审稿人顺手作一次代换">如果审稿人顺手作一次代换</h3>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mi>/</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。冻结能量，因 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><msub><mi>θ</mi><mi>b</mi></msub><mo>=</mo><mi>ζ</mi><mi>/</mi><mi>R</mi></mrow></semantics></math>，具有相同锥角的无势垒镜比就是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>R</mi><mi>/</mi><mi>ζ</mi></mrow></semantics></math>。再把特征时间的倒数逐时当作瞬时逃逸率，用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>s</mi><mo>=</mo><mi>ν</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow></semantics></math> 换时钟，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>2</mn><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mi>/</mi><mi>ζ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>4</mn><mi>R</mi><mi>l</mi><mi>κ</mi><mi>/</mi><mi>ζ</mi><mo>+</mo><mn>12</mn><mo stretchy="false" form="prefix">(</mo><mi>κ</mi><mi>l</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><msup><mi>π</mi><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow></semantics></math></p>
+<p>这个代换是<strong>此次比较构造的假说</strong>。原作者并没有声称变能粒子按它出射。底稿式 (27) 的积分核为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>4</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>2</mn><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi><mo>+</mo><mn>4</mn><mi>R</mi><mi>l</mi><mi>κ</mi><mi>/</mi><mi>ζ</mi></mrow></mfrac><mi>.</mi></mrow></semantics></math></p>
+<p>两式在常用的大镜比极限下有多接近？固定长度单位，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>R</mi><mi>l</mi></mrow></semantics></math>。由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi></semantics></math> 有正下界、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ζ</mi></semantics></math> 在闭锥处线性趋零，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mo stretchy="false" form="prefix">|</mo><msub><mi>h</mi><mn>4</mn></msub><mo>−</mo><msub><mi>h</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>≤</mo><mfrac><mi>C</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo>+</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mo stretchy="false" form="prefix">|</mo><mi mathvariant="normal">ln</mi><mi>ζ</mi><mo stretchy="false" form="prefix">|</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>+</mo><msup><mi>l</mi><mn>2</mn></msup><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></semantics></math></p>
+<p>若再乘上 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup><msub><mi>h</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>，引入的积分改变量为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo>+</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。只要 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>=</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>，这两项在式 (27) 的误差尺度上都可忽略。这覆盖固定镜长、短镜以及 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>l</mi><mo>≍</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></semantics></math> 的过渡区。结论对有界权重和任意终止时刻也成立。这里比较的是两条候选公式，尚未证明其中任何一条描述真实的端面过程。</p>
+<p><strong>因此，熟悉旧工作的审稿人完全可以猜到式 (27) 的首项。</strong> 若只展示首项和拟合曲线，创新性偏弱。</p>
+<h2 id="定理-4-真正增加了什么">2　定理 4 真正增加了什么？</h2>
+<h3 id="从有限时段的初值问题证明首项">2.1　从有限时段的初值问题证明首项</h3>
+<p>取空间均匀、角度各向同性的初生态，全长为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi></semantics></math>，薄端区，中央均匀，确定性慢化至 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi></semantics></math>。让粒子在所有端面都反射，记录每次可出射的机会。自由轨道在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>s</mi></mrow></semantics></math> 内可出射的次数期望恰为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>R</mi><mi>l</mi><mi>κ</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。该量包含同一粒子的重复穿越。</p>
+<p>底稿附录 D.1–D.4 以第一次合格穿越为起点，用强马尔可夫性把所有后续穿越单独列出。在同一方向上前进到距离 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>l</mi></mrow></semantics></math> 的截面时，若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>l</mi><mo>→</mo><mn>0</mn></mrow></semantics></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>n</mi><mi>l</mi><mo>→</mo><mi>∞</mi></mrow></semantics></math>，再次合格的概率首项是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>κ</mi><mi>R</mi><mi>n</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。对这一段的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi></semantics></math> 求和得到对数。还需控制粒子转向后返回同一端、初生锥内组、闭锥端点及其余各段。这些步骤给出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">sup</mi><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>T</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>w</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>G</mi><mrow><mi>R</mi><mo>,</mo><mi>l</mi></mrow></msub><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>w</mi><msub><mi>h</mi><mn>4</mn></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi><mo>+</mo><mi>R</mi><mi>l</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></p>
+<p>对每个固定连续 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi></semantics></math> 及任意正长度序列成立。没有假定粒子群每一刻都已调整到最低衰减模。它控制的是累计量与能量矩，未声称逐点谱密度的相对误差一致趋零。</p>
+<p><a href="https://arxiv.org/pdf/astro-ph/0006073#page=22">Malyshkin 和 Kulsrud 附录 B 末段</a> 特别值得引用。他们对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>≪</mo><msub><mi>l</mi><mi>m</mi></msub><mo>≲</mo><mi>λ</mi></mrow></semantics></math> 的情形给出定性弛豫论证和数值支持。对无势垒冻结问题取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>R</mi><mi>l</mi><mi>κ</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></semantics></math>，恰落在这一段。其式 (5) 中单用第二项与式 (6) 保留前两项，所给速率相差一倍。底稿关注的恰是两个贡献同阶时，如何在慢化初值问题里得到正确系数。</p>
+<h3 id="固定镜长时可以严格区分两个预测">2.2　固定镜长时，可以严格区分两个预测</h3>
+<p>下面是这次查重中从附录 D.2 进一步推出的比较。它也给出了对底稿式 (27) 自身的限制。</p>
+<p>固定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>&gt;</mo><mn>0</mn></mrow></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi></semantics></math>。写 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>u</mi><mo>−</mo><mi>d</mi></mrow></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>ζ</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>κ</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>l</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>w</mi><mi>A</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow></semantics></math>。合格穿越以后，有限路程内每个单向段只有有限个候选端面。附录 D.2 对后续合格穿越次数的估计为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>l</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>R</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>，第一次合格的概率也为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>l</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>R</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>C</mi><mi>l</mi></msub><mi>/</mi><mi>R</mi><mo>−</mo><msub><mi>K</mi><mrow><mi>R</mi><mo>,</mo><mi>l</mi></mrow></msub><mo>=</mo><msub><mi>O</mi><mi>l</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>R</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></semantics></math></p>
+<p>反过来把旧插值逐时当成风险率，设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi></mrow></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>w</mi><msub><mi>S</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi></mrow></msub><msub><mi>h</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow></semantics></math>。两边初始存活率都取 1，不另加出生即损失的原子。由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ζ</mi><mo stretchy="false" form="prefix">|</mo></mrow></semantics></math> 有界，可以一直展开到闭锥端点，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi></mrow></msub><mo>=</mo><mfrac><mi>A</mi><mi>R</mi></mfrac><mo>−</mo><mfrac><msup><mi>A</mi><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi mathvariant="normal">ln</mi><mi>R</mi><mo>−</mo><mi mathvariant="normal">ln</mi><mi>ζ</mi><mo>+</mo><mfrac><mrow><mn>12</mn><mo stretchy="false" form="prefix">(</mo><mi>κ</mi><mi>l</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><msup><mi>π</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>O</mi><mi>l</mi></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><msup><mi>R</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></semantics></math></p>
+<p>乘存活率只会在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup></semantics></math> 阶增加有界系数。所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>R</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><msup><mi>R</mi><mn>2</mn></msup><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></mfrac><mo stretchy="false" form="prefix">(</mo><msub><mi>K</mi><mrow><mi>R</mi><mo>,</mo><mi>l</mi></mrow></msub><mo>−</mo><msub><mi>K</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>ζ</mi><mn>2</mn></msup></mrow><mrow><mn>8</mn><msup><mi>κ</mi><mn>2</mn></msup><msup><mi>l</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow></menclose></semantics></math></p>
+<p>也就是说，直接代入会多预测一个负的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mi>R</mi><mn>2</mn></msup></mrow></semantics></math> 修正。把底稿自己的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>4</mn></msub></semantics></math> 直接当作精确公式也会犯同样的错误。<strong>排除这项靠的是固定长度下的重复穿越界，不能仅从式 (27) 的首阶余项推出。</strong> 这个结论约束把插值用作有限时间风险率的做法，不评价原论文真正的长时本征值次项。</p>
+<h3 id="很长的直段给出另一个清楚的分界">2.3　很长的直段给出另一个清楚的分界</h3>
+<p>仍保持同一有限慢化时段，在固定长度单位下令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>/</mi><mi>R</mi><mo>→</mo><mi>∞</mi></mrow></semantics></math>。旧插值中的空间扩散项使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi></mrow></msub></semantics></math> 的积分为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>l</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。底稿给出的首次出射份额量级是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。均匀初生使靠近端面的少数粒子有机会在群体形成最低空间模之前出去。如果粒子全部从中央出生，端面距离超过闭锥前最大路程时，出射概率甚至为零。均匀初生假设在此处有决定性作用。</p>
+<p>此外，附录 D.5 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>l</mi><mo>→</mo><mn>0</mn></mrow></semantics></math> 时给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>R</mi></msub><mo>−</mo><msub><mi>K</mi><mrow><mi>R</mi><mo>,</mo><mi>l</mi></mrow></msub><mo>=</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>，从而在这一区间保留镜比翻倍收益的系数。这比仅证明两个损失首项相同多走了一步。上述结论都依赖底稿中的证明，尚未经外部同行审查。</p>
+<h2 id="再往前追连过渡尺度也早有来源">3　再往前追，连过渡尺度也早有来源</h2>
+<p><strong>磁镜。</strong> <a href="https://info.fusion.ciemat.es/IAEA/IAEA_1984_VOL2.pdf#page=327">Kotel’nikov、Mirnov、Nagornyj 和 Ryutov，1984 年会议论文，第 309 页式 (1)–(2)</a> 已写出气体动力学约束的长度条件 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>≫</mo><msub><mi>λ</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi><mi>/</mi><mi>R</mi></mrow></semantics></math> 和寿命估计 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>l</mi><mi>/</mi><msub><mi>v</mi><mi>s</mi></msub></mrow></semantics></math>。这是热等离子体的整体估算，足以否定单独以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi><mi>/</mi><mi>R</mi></mrow></semantics></math> 临界长度为首次发现的说法。含静电势的约束过渡还见 <a href="https://doi.org/10.1088/0029-5515/20/8/007">Rognlien 和 Cutler，1980</a>。</p>
+<p><strong>恒星动力学。</strong> 恒星的角动量进入危险区后，还要到近心点才被移除。这与粒子入锥后仍需飞到端面有相同的局部数学结构。<a href="https://adsabs.harvard.edu/pdf/1978ApJ...226.1087C#page=10">Cohn 和 Kulsrud，1978，第 1095–1096 页式 (30)–(37)</a> 已研究按轨道相位吸收的边界层，通量分母包含对数和有限轨道周期的修正。<a href="https://arxiv.org/pdf/1301.3150#page=9">Vasiliev 和 Merritt，2013，第 9–10 页式 (43)–(53)</a> 将其写成稳态近似</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℱ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">c</mi></mrow></msub><mo>≃</mo><mfrac><mrow><mi mathvariant="script">𝒟</mi><mover><mi>N</mi><mo accent="true">¯</mo></mover></mrow><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi mathvariant="script">ℛ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">c</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>α</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>q</mi><mo>=</mo><mfrac><mrow><mi mathvariant="script">𝒟</mi><msub><mi>T</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow><msub><mi mathvariant="script">ℛ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">c</mi></mrow></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>α</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>∼</mo><mi>q</mi><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>→</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></semantics></math></p>
+<p>为看清对应关系，在磁镜中令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>ξ</mi><mn>2</mn></msup></mrow></semantics></math>，直接变换角生成元，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℒ</mi><mi>z</mi></msub><mo>=</mo><mn>4</mn><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>∂</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>−</mo><mn>6</mn><mi>z</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>∂</mi><mi>z</mi></msub><mo>≃</mo><mn>4</mn><msub><mi>∂</mi><mi>z</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><msub><mi>∂</mi><mi>z</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></semantics></math></p>
+<p>近极点时 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒟</mi><mo>=</mo><mn>4</mn></mrow></semantics></math>，锥口在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>b</mi></msub><mo>=</mo><mi>ζ</mi><mi>/</mi><mi>R</mi></mrow></semantics></math>，相邻端面间散射时间近似 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mi>l</mi></mrow></semantics></math>，于是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≃</mo><mn>4</mn><mi>κ</mi><mi>R</mi><mi>l</mi><mi>/</mi><mi>ζ</mi></mrow></semantics></math>。自由角分布在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi></semantics></math> 中的密度是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msqrt><mrow><mn>1</mn><mo>−</mo><mi>z</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>，近零为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></semantics></math>。局部匹配其式 (47a) 时，这个因子与 4 相乘给出分子 2。两文的全域测度不同，不能直接把恒星总数换成粒子总数。</p>
+<p>该文还明确区分单步足以越过锥宽的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∼</mo><mn>1</mn></mrow></semantics></math> 和整体通量改变的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∼</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi mathvariant="script">ℛ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">c</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>，并讨论固定锥的初始暂态。故这两个尺度的区别也只能作为物理解释。这里的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi></semantics></math> 是扩散强度参数，和底稿的初生锥内比例 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>R</mi></msub></semantics></math> 无关。</p>
+<p><strong>后续和邻近工作。</strong> <a href="https://arxiv.org/pdf/1808.07308#page=3">Effenberger 和 Petrosian，2018，§2–3</a> 已按端面条件模拟反射及逃逸，比较不同初始角分布下的逃逸时间，采用定速近似。<a href="https://doi.org/10.1063/5.0217648">Skovorodin 和 Beklemishev，2025，§II–V</a> 研究自洽双极势下的锥内填充与纵向离子通量。<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=3">Mesa Dame、Ochs 和 Fisch，2025</a> 已经讨论慢化快离子的逃逸能谱。文献中也早有把静态寿命逐时用于时变扩散的近似，例如 <a href="https://ntrs.nasa.gov/api/citations/19700006310/downloads/19700006310.pdf#page=23">Coroniti 和 Kennel，第 4 节</a>。这些工作分别覆盖了问题的若干组成部分。</p>
+<h2 id="定理-5-的常数能否从磁镜老文献直接算出来">4　定理 5 的常数能否从磁镜老文献直接算出来？</h2>
+<p>可以，甚至不必先引用金融数学的离散越界结果。</p>
+<p><a href="https://doi.org/10.1088/0029-5515/12/3/004">Baldwin、Cordey 和 Watson，1972，Nuclear Fusion 12，307–314</a> 的<a href="https://eurekamag.com/research/100/222/100222793.php">摘要</a> 已说明，损失锥附近的层宽按渡越时间与碰撞时间之比的平方根缩放，并给出喉口密度标度。该文全文本次未取得。以下方程核于 <a href="https://w3fusion.ph.utexas.edu/old-site/ifs/ifsreports/626_hazeltine.pdf#page=6">Catto 和 Hazeltine，IFS 626，式 (3)、(6)、(10)、(15)</a> 扫描版及 <a href="https://doi.org/10.1088/1741-4326/ad3bcc">Stoltzfus-Dueck 和 Brzozowski，2024，式 (28)–(32) 及附录 B</a>。两篇均直接指出与磁镜原解的关系。Cohn 和 Kulsrud 的式 (37) 也将这个系数追溯到磁镜研究。</p>
+<h3 id="从外推长度到出射一阶矩">从外推长度到出射一阶矩</h3>
+<p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></semantics></math> 表示进入锥内的距离，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></semantics></math> 表示一次飞行的相位。经典局部问题为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>x</mi><mo>&lt;</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>x</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow></semantics></math></p>
+<p>远离锥边，正侧衰减，负侧 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∼</mo><mi>A</mi><mo>+</mo><mi>B</mi><mi>x</mi></mrow></semantics></math>，其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>&lt;</mo><mn>0</mn></mrow></semantics></math>。旧解给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>/</mi><mi>B</mi><mo>=</mo><msub><mi>ζ</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mi>π</mi></msqrt></mrow></semantics></math>。这里的黎曼 zeta 函数与锥口参数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> 不同。</p>
+<p>下面是本次对照作的推导。记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow></semantics></math>，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow></semantics></math> 有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>A</mi><mo>+</mo><mi>B</mi><mi>x</mi></mrow></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></semantics></math> 有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>g</mi><mo>″</mo></msup><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。在正半轴分别对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>g</mi><mo>″</mo></msup></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msup><mi>g</mi><mo>″</mo></msup></mrow></semantics></math> 积分，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>−</mi><mi>B</mi><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mi>x</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>A</mi><mi>.</mi></mrow></semantics></math></p>
+<p>所以出射粒子的平均穿透深度就是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>A</mi><mi>/</mi><mi>B</mi><mo>=</mo><mn>0.823916</mn><mi>…</mi></mrow></semantics></math>。热方程 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mrow></semantics></math> 每单位时间的方差为 2，改用标准布朗运动单位就得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.823916</mn><mi>…</mi><mi>/</mi><msqrt><mn>2</mn></msqrt><mo>=</mo><mn>0.582597</mn><mi>…</mi></mrow></semantics></math>。</p>
+<p>一次端面飞行的局部时钟间隔为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mi>l</mi><mi>/</mi><msub><mi>b</mi><mi>s</mi></msub></mrow></semantics></math>。把平均穿透深度乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>κ</mi><mi>l</mi><mi>/</mi><msub><mi>b</mi><mi>s</mi></msub></mrow></msqrt></semantics></math> 还原为角度，再乘喉口平行动能对内向偏角的导数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>u</mi><mi>R</mi><msub><mi>b</mi><mi>s</mi></msub><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><msub><mi>θ</mi><mi>b</mi></msub></mrow></semantics></math>，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>c</mi><mn>0</mn></msub><msqrt><mi>l</mi></msqrt><mspace width="0.167em"></mspace><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msqrt><mrow><mn>2</mn><mi>R</mi><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>b</mi><mi>s</mi></msub><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mi>.</mi></mrow></semantics></math></p>
+<p>这正是底稿式 (29) 中乘在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>F</mi><mi>R</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> 前面的因子。这里证明的是<strong>旧稳态局部解足以给出同一个系数</strong>，没有证据表明原文同时写出了整批慢化离子的首次出射能量矩。</p>
+<h3 id="还剩下哪些工作">还剩下哪些工作？</h3>
+<p><a href="https://arxiv.org/pdf/0706.4042#page=10">Gobet 和 Menozzi，命题 2、定理 3</a> 已给出规则离散时钟下时变区域的越界联合极限。<a href="https://arxiv.org/pdf/1708.04356#page=10">Dieker 和 Lagos，命题 1 式 (19)</a> 给出均匀初始相位下的首正样本均值。底稿需要在真实端面产生的随机间隔下论证这一局部规律可以沿全程积分，处理速度反向、临近闭锥时正则性退化、均值收敛和初生组分离。初生锥内者的修正为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>，初生被困者提供 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>l</mi></msqrt></semantics></math> 项。</p>
+<p>一个实际用途是由已有的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>F</mi><mi>R</mi></msub></mrow></semantics></math> 直接预测喉口平行动能矩。<a href="https://iopscience.iop.org/article/10.1088/1741-4326/ac99ec/pdf#page=14">Egedal 等，2022，§5.3–5.4</a> 在计算喉口分布时另设一个很小的平行温度。我们的短距离结果在本模型中可独立给出一阶矩，尚不足以替代完整速度分布。</p>
+<h2 id="物理算例能支持多大的主张">5　物理算例能支持多大的主张？</h2>
+<p>对底稿 35 keV、全长 10 米、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></semantics></math> 的算例，以初生总动能为分母，按式 (22) 的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> 直接积分得到</p>
+<table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr>
+<th>计算方式</th>
+<th style="text-align: right;">到端动能份额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旧插值按瞬时能量代换，再取首阶积分 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>h</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow></semantics></math></td>
+<td style="text-align: right;">1.681%</td>
+</tr>
+<tr>
+<td>底稿式 (27) 的首阶积分</td>
+<td style="text-align: right;">1.718%</td>
+</tr>
+<tr>
+<td><a href="../data/flight/refined.csv">实际端面轨迹，细分等级 8</a></td>
+<td style="text-align: right;">4.441%</td>
+</tr>
+</tbody>
+</table>
+<p>第一行是本次构造的比较，不含指数存活因子，也不是原论文发表的 DT 预测。它与第二行采用同一种线性化，单独比较两个核。前两行彼此接近，却都离有限镜比轨迹结果很远。这个点支持控制使用范围的重要性，不能用来宣称式 (27) 已是高精度设计公式。</p>
+<p><strong>建议的论文定位。</strong> 已知定速磁镜和恒星损失锥理论给出了过渡形式。本文在空间均匀初生的方阱磁镜内，以首次合格端面穿越定义出射，推导确定性慢化至闭锥的全时段加权分布，识别何时可以使用既有过渡形式，并对固定镜长和短渡越分别控制误差。作为应用，再由首次入锥谱和经典边界层系数计算喉口平行动能。检索中未找到同时给出这些命题与余项的前作。</p>
+<p>核查范围包括英俄文磁镜与气体动力学约束、磁层粒子降水、恒星动力学损失锥、离散监测的扩散越界和二维小靶问题。未核到完整同题工作不构成优先权证明。</p>
+</body>
+</html>

@@ -1,0 +1,63 @@
+const {chromium}=require('playwright');
+const {pathToFileURL}=require('url'),path=require('path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..');
+require('node:fs').mkdirSync(path.join(root,'fig','排版检查'),{recursive:true});
+const preview=name=>path.join(root,'fig','排版检查','mirrorguide-'+name+'.png');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || undefined,headless:true});
+ try{
+ const page=await browser.newPage({viewport:{width:1360,height:860},acceptDownloads:true,offline:true});
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(pathToFileURL(path.join(root,'report','磁镜能留住多少α粒子.html')).href);
+ const $=q=>page.locator(q), get=async s=>$(s).innerText();
+ const snap=async (s,t)=>$(s).first().screenshot({path:preview(t),timeout:7000});
+ const layout=async width=>{
+   await page.setViewportSize({width,height:860});
+   await page.waitForTimeout(150);
+   let results=await page.evaluate(()=>({width:document.body.scrollWidth, height:document.body.scrollHeight,math:document.querySelectorAll('math').length,
+    overflow:[...document.querySelectorAll('p,.equation,.tablewrap,.fhead,.scales>div,svg,.routes>div,.demo,.picker,.ledger')].filter(e=>e.clientWidth>0&&e.scrollWidth-e.clientWidth>3).map(e=>[e.className,e.innerText?.slice(0,42),e.scrollWidth-e.clientWidth]).slice(0,16),nav:[...document.querySelectorAll('#nav a')].every(a=>document.querySelector(a.hash))}));
+   console.log(width,results); assert.equal(width,results.width);
+ };
+ await layout(1360);
+ await page.screenshot({path:preview('cover')});
+ for(const [s,t] of [['#coneDemo','cone'],['.geometryFig','geo'],['#compare','chart'],['#boundDemo','bound'],['#bandsDemo','bands'],['.eqfocus','math']])await snap(s,t);
+ assert.match(await get('#verdict'),/可以从右端/);
+ await $('#energies button:nth-child(2)').click();
+ assert.match(await get('#verdict'),/折返/);
+ await $('#energies button:last-child').click();
+ assert.match(await get('#verdict'),/已经闭合/);
+ await $('#coneReset').click();
+ await $('#angle').fill('160');assert.match(await get('#verdict'),/可以从左端/);
+ await $('#angle').fill('90');assert.match(await get('#verdict'),/折返/);
+ await $('#ratio').fill('50');assert.match(await get('#bothCaps'),/0.99%/);
+ await $('#coneReset').click();
+ await $('#scanR button:last-child').click();
+ assert.match(await get('#readout'),/20.15%/);
+ await $('#metric button:last-child').click();
+ assert.match(await get('#readout'),/3.67%/);
+ await $('#flat').check(); assert.match(await get('#readout'),/5.52%/);
+ await $('#trialCases button:first-child').click();assert.match(await get('#boundVerdict'),/没有超过/);
+ await $('#trialCases button:nth-child(2)').click();assert.match(await get('#boundVerdict'),/排除/);
+ assert.match(await get('#bandPlot'),/76.4%/);
+ await $('#bandR button:first-child').click();assert.match(await get('#bandPlot'),/5.68/);
+ await $('#bandR button:last-child').click();assert.match(await get('#bandPlot'),/37.8%/);
+ await $('#allProofs').click();
+ assert.equal(await $('details:not([open])').count(),0);
+ await snap('#limit details:nth-of-type(1)','proof');
+ await layout(1360);await layout(880);await layout(390);
+ await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(100);await page.screenshot({path:preview('mobile')});
+ await snap('#compare','mobilechart');await snap('#coneDemo','mobilecone');
+ await snap('#bandsDemo','mobilebands');await layout(330);await snap('#bound details:first-of-type','budgetproof');
+ await layout(1024);
+ await page.emulateMedia({media:'print'});
+ await page.waitForTimeout(120);await snap('#boundDemo','print');
+ await page.emulateMedia({media:'screen'});
+ await $('#allProofs').click();assert.equal(await $('details[open]').count(),0);
+ const dl=page.waitForEvent('download',{timeout:4000});await $('#export').click();const file=await dl;
+ let raw=require('fs').readFileSync(await file.path(),'utf8');
+ assert.equal(raw.trim().split('\n').length,10);
+ console.log('download',file.suggestedFilename(),'errors',errors);
+ assert.equal(errors.length,0);
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>磁镜能留住多少 α 粒子？｜从损失锥到逃逸能谱</title>
+<style>:root{--fg:#192f3b;--ink:#123440;--teal:#006e67;--rust:#ac4a1d;--muted:#526c72;--hair:#d4dedb;--pale:#ecf5f1;--paper:#fdfdf9;--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;--top:57px}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{background:var(--paper);font:17px/1.95 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--fg);margin:0;overflow-wrap:break-word}
+a{color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:#8db3aa}
+a:hover{color:var(--rust)}
+p{margin:.95em 0}
+strong,b{font-weight:650}
+strong{color:var(--teal)}
+button,input,output{font:inherit;font-variant-numeric:tabular-nums}
+button{color:var(--ink);cursor:pointer;border:0;background:transparent;line-height:1.45;padding:.5em .68em;white-space:nowrap;border-radius:5px}
+button:hover{color:var(--teal);background:#e7f0ec}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ad531d;outline-offset:3px}
+button[aria-pressed=true]{background:var(--teal);color:white}
+.shell{width:min(1136px,91%);margin:auto}
+header{position:sticky;top:0;z-index:8;background:#fdfdf9f7;border-bottom:1px solid var(--hair)}
+.topline,.tools,.brand,.picker,.seg,.endtools,.fhead,.barlabel,.legend,.read3{display:flex;align-items:center;gap:10px}
+.topline,.endtools,.fhead,.barlabel,.read3{justify-content:space-between}
+.topline{height:var(--top);font-size:14px}
+.brand{font-size:16px;letter-spacing:.07em;text-decoration:none;color:var(--ink);font-weight:bold}
+.brand svg{color:var(--teal);width:40px;flex:none}
+.brand{white-space:nowrap}
+.cover svg text{paint-order:stroke;stroke:#fdfdf9;stroke-width:4px;stroke-linejoin:round}
+.brand span{padding-left:16px;margin-left:5px;font-weight:400;font-size:14px;border-left:1px solid #bccac9;line-height:1.1;color:var(--muted)}
+#progress{height:2px;width:0;background:var(--teal);position:absolute;bottom:-1px}
+.hero{display:grid;grid-template-columns:1fr .94fr;gap:4%;align-items:center;padding:55px 0 45px;border-bottom:1px solid #afc5c1}
+.kicker,.num,.navtitle{font-size:14px;letter-spacing:.11em;color:var(--teal);font-weight:650}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.48;text-wrap:pretty}
+h1{font-size:clamp(42px,4.3vw,64px);letter-spacing:.005em;line-height:1.23;margin:.36em 0}
+em{color:var(--teal);font-style:normal}
+.hero p{font-size:18px;line-height:1.87;margin:0;max-width:29em}
+.hero b{color:var(--teal)}
+svg{display:block;max-width:100%;width:100%;overflow:visible;font-family:inherit}
+figure{margin:1.65em 0}
+.cover{margin:0}
+.cover figcaption{text-align:center;font-size:13px}
+figcaption,.sub,.source,.rtitle{font-size:14px;line-height:1.8;color:var(--muted)}
+figcaption{margin-top:1em}
+.svgtxt{fill:#415a64}
+.layout{display:grid;grid-template-columns:204px minmax(0,792px);gap:clamp(36px,6.1vw,100px);align-items:start;padding:38px 0 55px}
+nav{position:sticky;top:94px;display:flex;flex-direction:column;font-size:14px;line-height:1.6}
+.navtitle{margin:0 0 .9em 15px;font-size:13px}
+nav a{display:flex;gap:15px;padding:9px 0 9px 15px;border-left:2px solid #dce5e2;text-decoration:none;color:var(--muted)}
+nav a span{font-size:13px;font-family:Georgia,serif;color:#718983}
+nav a[aria-current]{color:var(--teal);font-weight:bold;border-color:var(--teal)}
+nav a:hover{background:var(--pale)}
+main{min-width:0}
+.intro p:first-child{font-size:1.18em;line-height:1.9;margin-top:0}
+.intro strong{white-space:nowrap}
+.source{border-left:3px solid #adcbc1;padding-left:15px}
+section{padding:2.65em 0 .3em;margin-top:2.1em;border-top:1px solid var(--hair)}
+h2{font-size:clamp(26px,2.3vw,34px);margin:.35em 0 .8em;letter-spacing:-.025em}
+h3{font-size:21px;margin:1.65em 0 .55em}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.07em}
+math[display=inline]{white-space:nowrap}
+.equation{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.8em 0;line-height:1.45;font-size:1.09em}
+.equation math{display:block math;margin:0 auto;width:max-content;min-width:0;padding:3px 6px}
+.eqfocus,.take{padding:8px 18px;background:var(--pale);color:var(--ink);margin:1.2rem 0;border-left:3px solid var(--teal)}
+.take{padding:20px 23px}
+.take p{margin:.45em 0}
+.take> b{color:var(--teal);font-size:1.05em}
+details{font-size:16px;padding:.3em 1em;margin:.9em 0;border:1px solid var(--hair);border-radius:8px;background:#fff}
+summary{position:relative;cursor:pointer;list-style:none;padding:9px 1.5em 9px 0;color:var(--teal);line-height:1.65;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:22px/1.25 system-ui;position:absolute;right:0;top:7px}
+details[open]>summary:after{content:"−"}
+details[open]>summary{border-bottom:1px solid var(--hair);padding-bottom:.8em}
+details[open]{padding-bottom:.75em}
+details .equation{font-size:1.02em}
+.demo,.ledger,.geometryFig,.ruleFig{padding:24px 26px;background:#fff;border:1px solid #cedcd7;border-radius:13px}
+.demo,.ledger,.ruleFig,.geometryFig,.scales,.routes,.tablewrap{font-variant-numeric:tabular-nums}
+.demo h3,.ledger h3,.geometryFig h3{font-size:19px;margin:0}
+.fhead{flex-wrap:wrap;margin-bottom:.8em}
+.fhead .reset{font-size:14px;color:var(--teal)}
+.legend{justify-content:center;font-size:14px;gap:18px;flex-wrap:wrap}
+.key:before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.47em;border-radius:50%;vertical-align:middle;background:#81bbb0}
+.key.warm:before{background:#ee975f}
+.cgrid,.geometryFig,.tipGrid,.scales{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:26px}
+.cgrid>:first-child{min-width:0}
+.fields label{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-top:.35em;line-height:1.65}
+output{font-weight:bold;color:var(--teal)}
+input{accent-color:var(--teal);cursor:pointer}
+input[type=range]{width:100%;margin:0;display:block;height:32px}
+.seg{font-size:14px;gap:4px;flex-wrap:wrap}
+.seg button{background:#eff3f1;padding:.46em .94em}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.seg button:hover:not([aria-pressed=true]){color:#043f40;background:#d9e8e1}
+.seg.small{margin:3px 0 12px;font-size:13px}
+#verdict,#boundVerdict{margin-top:10px;background:var(--pale);padding:.7em .88em;font-size:14px;line-height:1.7;border-radius:6px;color:#095752}
+#verdict.bad,#boundVerdict.bad{background:#fcf1e8;color:#923912}
+#verdict b{display:block;font-size:16px}
+#rulerBox{margin:45px 0 10px;position:relative;font-size:14px}
+#ruler{height:16px;background:#e4915e;position:relative;border-radius:2px;overflow:hidden}
+#ruler i{display:block;height:100%;margin:auto;background:#69aa9f}
+#rulerBox span{position:absolute;top:-33px;font-family:var(--serif);font-size:17px;transform:translateX(-50%)}
+#rulerBox .rzero{left:50%}
+.read3{font-size:14px;color:var(--muted);line-height:1.6;text-align:center}
+.read3 b{display:block;font-size:1.2em;color:var(--rust)}
+.read3>div:nth-child(2) b{color:var(--teal)}
+.ledger{--gold:#b47a29}
+.stack{display:flex;height:19px;margin:19px 0 10px;overflow:hidden;border-radius:3px}
+.stack i{background:var(--rust)}
+.stack i:nth-child(2){background:#d6a049}
+.stack i:last-child{background:var(--teal)}
+.ledgerRow{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:center;font-size:15px;line-height:1.78;padding:14px 0;border-bottom:1px solid #dfe6e2}
+.ledgerRow:last-child{padding-bottom:0;border:0}
+.ledgerRow>b{font:600 28px/1.3 var(--serif);color:var(--rust)}
+.ledgerRow>b small{font:15px "Microsoft YaHei",sans-serif}
+.ledgerRow:nth-child(4)>b{color:#906012}
+.ledgerRow:last-child>b{color:var(--teal)}
+.ledgerRow strong{color:var(--ink);font-size:16px}
+.geometryFig{grid-template-columns:.9fr 1.1fr;font-size:16px;gap:24px}
+.geometryFig svg{overflow:hidden;border-radius:6px}
+.geometryFig p{margin:.55em 0 0;line-height:1.78}
+.routes>div{display:grid;grid-template-columns:85px 1fr auto;gap:12px;align-items:center;padding:15px 12px;border-bottom:1px solid var(--hair);line-height:1.65;font-size:16px}
+.routes>div:first-child{background:var(--pale)}
+.routes span,.routes small{font-size:14px;color:var(--muted);display:block}
+.routes strong{font-size:20px;color:var(--ink)}
+.routes>div:first-child strong{color:var(--teal)}
+.chartKeys{justify-content:flex-start;font-size:14px;line-height:1.65}
+.key.solid:before,.key.dash:before{width:22px;height:0;border-radius:0;border-top:3px solid var(--teal);background:none}
+.key.dash:before{border-top:3px dashed var(--rust)}
+.chartKeys label{cursor:pointer}
+.chartKeys label:has(input:checked){color:#6c598e}
+.picker{gap:15px;font-size:15px;flex-wrap:wrap}
+#scanR,#tipR{flex:1;flex-wrap:nowrap;max-width:350px}
+.radio button{flex:1}
+#readout{border-top:1px solid var(--hair);margin-top:16px;padding-top:13px;font-size:15px;line-height:1.8}
+#readout b{color:var(--teal)}
+#readout .de{color:var(--rust)}
+#readout .flat{color:#6f5798}
+.tablewrap{overflow:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:right;line-height:1.65}
+caption{text-align:left;color:var(--muted);font-size:14px;padding-bottom:10px}
+td,th{padding:10px;border-bottom:1px solid var(--hair);white-space:nowrap}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:600;background:#eff3f1}
+.sum td{font-weight:700;color:var(--teal)}
+#trialP{color:var(--ink);font-size:22px}
+#limits{margin:20px 0}
+.barlabel{line-height:1.5;font-size:15px;margin:14px 0 6px}
+.track{height:13px;background:#edf1ef;overflow:hidden;border-radius:3px}
+.track i{display:block;height:100%;background:var(--teal)}
+.track #minBar{background:#495f74}
+.track #minBar.bad{background:#c5602c}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scales{gap:1px;background:var(--hair);text-align:center;color:var(--ink);font-size:16px}
+.scales>div{background:var(--pale);padding:16px 5px 0;height:100%}
+.tipGrid{grid-template-columns:1.16fr 1fr;gap:25px;margin-top:15px}
+.tipVals{font-size:15px;line-height:1.7}
+.tipVals span{color:var(--muted)}
+#gamma{font:600 33px/1.4 var(--serif);display:block;color:var(--teal)}
+.tipVals p{margin:.4em 0 1em}
+#half{border-top:1px solid var(--hair);padding-top:12px}
+.refs{font-size:16px;padding-left:1.5em}
+.refs li{padding-left:6px;margin-bottom:12px}
+.endtools{font-size:15px;margin-top:26px;padding-top:1.2em;border-top:1px solid var(--hair)}
+#export{color:white;background:var(--teal);padding:.62em .95em}
+@media(max-width:1020px){
+.layout{grid-template-columns:1fr;gap:14px;padding-top:15px;max-width:790px;margin:auto}
+nav{position:relative;top:0;display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:15px;gap:4px}
+nav a{font-size:13px;gap:6px;padding:5px 0;border:0}
+.navtitle{display:none}
+.hero{padding:35px 0}
+.hero p{font-size:16px}
+}
+@media(max-width:750px){
+.shell{width:calc(100% - 36px)}
+.hero{grid-template-columns:1fr;gap:18px;padding:26px 0 18px}
+.hero p{max-width:100%;font-size:16px}
+.cover{width:min(100%,425px);margin:auto}
+.cover figcaption{font-size:12px;margin-top:0}
+nav{grid-template-columns:1fr 1fr}
+nav a{font-size:14px}
+body{font-size:16px;line-height:1.86}
+h1{font-size:40px}
+h2{font-size:25px}
+h3{font-size:19px}
+.brand{font-size:14px;gap:6px}
+.brand span{display:none}
+.brand svg{width:31px}
+.tools{gap:0;font-size:13px}
+.tools button{padding:.55em}
+section{padding-top:2em}
+.intro p:first-child{font-size:17px}
+.demo,.ledger,.geometryFig,.ruleFig{padding:17px 15px}
+.cgrid,.geometryFig,.tipGrid{grid-template-columns:1fr;gap:14px}
+#sphere,.geometryFig svg{max-width:330px;margin:auto}
+.geometryFig svg{max-width:270px}
+.fields{margin-top:5px}
+.ledgerRow{grid-template-columns:79px 1fr;gap:10px;font-size:14px}
+.ledgerRow>b{font-size:21px}
+.ledgerRow>b small{font-size:12px}
+.routes>div{grid-template-columns:auto 1fr;gap:5px 10px;padding:12px 9px;font-size:15px}
+.routes>div>div{grid-column:1/3;grid-row:2}
+.routes strong{justify-self:end;font-size:17px}
+.fhead .reset{padding:4px 0}
+.demo h3{font-size:17px}
+details{font-size:15px;padding:3px 12px}
+.equation{font-size:1em}
+details .equation{font-size:.98em}
+.eqfocus,.take{padding:9px 12px}
+.legend{gap:5px 15px;font-size:13px}
+.picker{gap:8px;font-size:14px}
+.seg button{padding:.5em .7em}
+.seg.radio button{padding:.48em .45em;min-width:34px}
+.seg.small button{font-size:12px}
+td,th{font-size:14px;padding:8px 6px}
+.barlabel{font-size:14px}
+.scales{font-size:14px}
+#other td,#other th{font-size:12px;padding:7px 3px}
+}
+@media(max-width:370px){.shell{width:calc(100% - 24px)}.brand{letter-spacing:0}.seg.small button{padding:.6em .44em}nav a{font-size:13px}.tools button{font-size:12px}.seg.radio{font-size:13px}.seg.radio button{min-width:28px}}
+@media print{
+@page{margin:17mm 16mm}
+body{background:white;font:11pt/1.68 "Microsoft YaHei",sans-serif;color:#132731;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.shell,main,.layout{display:block;width:100%;max-width:100%;padding:0}
+header,nav,.tools,.endtools,.reset,input[type=range],.seg button:not([aria-pressed=true]),.chartKeys label{display:none}
+h1{font-size:30pt}h2{font-size:18pt}h3{font-size:14pt}
+.hero{grid-template-columns:1fr .95fr;padding:0 0 1em;gap:15px}
+.hero p,.geometryFig p,details,.refs,.intro p:first-child{font-size:10.5pt}
+.cgrid,.geometryFig,.tipGrid{grid-template-columns:1fr 1fr;gap:16px}
+figure,.routes,.equation,.eqfocus,.tablewrap,.take,.scales,.ledgerRow{break-inside:avoid}
+h2,h3,summary,.num{break-after:avoid}
+section{margin:1.4em 0 0;padding:1.3em 0 0}
+details{border:0;padding:0 0 0 1em;border-left:2px solid var(--hair)}
+summary:after{display:none}
+.equation{overflow:visible;font-size:10.5pt}
+a{text-decoration:none}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="topline shell">
+<a class="brand" href="#top" aria-label="回到开头"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="8" cy="14" rx="4" ry="11"/><ellipse cx="32" cy="14" rx="4" ry="11"/><path d="M1 11 Q20 0 39 11 M1 17 Q20 28 39 17 M1 14H39"/></svg>磁镜物理<span>论文精读</span></a>
+<div class="tools"><button id="allProofs" aria-expanded="false">展开全部推导</button><button id="print">打印</button></div>
+</div><div id="progress"></div></header>
+<div class="shell">
+<div class="hero">
+<div><div class="kicker">等离子体物理　 /　 快离子约束</div>
+<h1>磁镜能留住多少<br><em>α 粒子</em>？</h1>
+<p>把镜比从 <b>5</b> 提高到 <b>50</b>，每一万个初生 α 粒子里，能多留住多少个？我们沿着这个问题读一篇 2025 年的论文，看看它的解析近似和数值模拟为什么可能一起高估损失。</p>
+</div>
+<figure class="cover"><svg viewBox="0 0 480 254" role="img" aria-label="轴对称磁镜示意。两端线圈附近磁力线收紧，中间磁场较弱。两条箭头线分别示意有些粒子折返，有些从右端逃逸。">
+<defs>
+<linearGradient id="coil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a15a30"/><stop offset=".22" stop-color="#f4c08b"/><stop offset=".48" stop-color="#b7673d"/><stop offset=".78" stop-color="#87482e"/><stop offset="1" stop-color="#d59768"/></linearGradient>
+<radialGradient id="cloud"><stop stop-color="#76d2c8" stop-opacity=".32"/><stop offset="1" stop-color="#6db9b2" stop-opacity="0"/></radialGradient>
+<path id="backCoil" d="M0 49C-30 49 -30 199 0 199"/>
+<path id="frontCoil" d="M0 49C30 49 30 199 0 199"/>
+<g id="back"><use href="#backCoil" x="-10"/><use href="#backCoil"/><use href="#backCoil" x="10"/></g>
+<g id="front"><use href="#frontCoil" x="-10"/><use href="#frontCoil"/><use href="#frontCoil" x="10"/></g>
+<g id="lines" fill="none" stroke="#609d9e" stroke-width="1.25">
+<path d="M4 39 Q37 87 82 87 C142 87 168 37 240 37 S338 87 398 87 Q443 87 476 39"/>
+<path d="M4 60 Q37 96 82 96 C142 96 168 59 240 59 S338 96 398 96 Q443 96 476 60"/>
+<path d="M4 81 Q37 105 82 105 C142 105 168 81 240 81 S338 105 398 105 Q443 105 476 81"/>
+<path d="M4 102 Q37 115 82 115 C142 115 168 102 240 102 S338 115 398 115 Q443 115 476 102"/></g>
+</defs>
+<ellipse cx="240" cy="124" rx="175" ry="88" fill="url(#cloud)"/>
+<g stroke="url(#coil)" stroke-width="9.4" fill="none"><use href="#back" x="82"/><use href="#back" x="398"/></g>
+<use href="#lines"/><use href="#lines" transform="translate(0 248) scale(1 -1)"/>
+<g stroke="#6d8688" stroke-width="1" fill="none" stroke-dasharray="4 4"><path d="M4 124H476 M240 26V219"/></g>
+<g fill="#406368" font-size="14" text-anchor="middle"><text x="240" y="18">中面 · 弱磁场</text><text x="82" y="231">镜喉</text><text x="398" y="231">镜喉</text></g>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.8">
+<path stroke="#00716f" d="M240 81 C297 81 342 103 352 91 Q361 79 313 70 L287 62 M297 60 L287 62 294 69"/>
+<path stroke="#bd531e" d="M240 146 C308 146 340 133 398 133 Q439 133 469 145 M462 138 L469 145 460 147"/>
+</g>
+<circle cx="240" cy="81" r="4.8" fill="#00716f"/><circle cx="240" cy="146" r="4.8" fill="#bd531e"/>
+<g stroke="url(#coil)" stroke-width="9.4" fill="none"><use href="#front" x="82"/><use href="#front" x="398"/></g>
+<g font-size="15" font-weight="600"><text x="310" y="51" fill="#006965">折返</text><text x="436" y="199" fill="#a34518">逃逸</text></g>
+</svg><figcaption>磁镜纵截面示意。箭头只表示运动方向，省略了绕磁力线的回旋。</figcaption></figure>
+</div>
+<div class="layout">
+<nav id="nav" aria-label="阅读目录"><div class="navtitle">阅读目录</div>
+<a href="#cone"><span>01</span>怎样才会逃逸</a><a href="#cohort"><span>02</span>一万个粒子的去向</a>
+<a href="#geometry"><span>03</span>角度更新少了什么</a><a href="#scan"><span>04</span>提高镜比的收益</a>
+<a href="#bound"><span>05</span>为何不可能到 30%</a><a href="#limit"><span>06</span>镜比非常大时</a>
+<a href="#tip"><span>07</span>损失锥闭合的一刻</a><a href="#sources"><span>08</span>数据和原文</a>
+</nav>
+<main>
+<div class="intro">
+<p>取论文中初生能量 3.5 MeV、势垒 35 keV 的例子。按它的解析公式算，镜比从 5 提高到 50，每一万个粒子中约能多留住 <strong>1,755 个</strong>。我把同一篇论文写下的球面扩散方程直接解了一遍，得到的数是 <strong>2,458 个</strong>。</p>
+<p>两边都认为提高镜比有用。为什么一边会比另一边多算出约 <b>703 个</b>？这个差别要从一个很容易忽略的细节说起。一个粒子的速度方向在球面上随机改变，写成俯仰角以后，它的变化还会是左右对称的吗？</p>
+<p class="source">我们读的是 Mesa Dame、Ochs 和 Fisch 的 <a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf" target="_blank" rel="noopener" lang="en">Energy spectrum of lost alpha particles in magnetic mirror confinement</a>，发表于 <i>Physics Letters A</i>（2025）。下文用他们的方程和参数复算。想看数学细节时，点开各节的推导即可。</p>
+</div>
+<section id="cone">
+<div class="num">01　/　损失锥</div>
+<h2>同样是 3.5 MeV，为什么有的能跑掉，有的会折返？</h2>
+<p>氘氚聚变产生的 α 粒子，初生动能大约都是 3.5 MeV。我们希望它们在等离子体里多待一会儿，把能量传给电子和离子。磁镜的两端磁场强，中央磁场弱。粒子往两端走时，有机会被磁场反射回来。</p>
+<p>先把碰撞放到一边。设粒子从中面出发，速度与磁场的夹角叫<strong>俯仰角</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>θ</mi></math>。沿磁场走的那部分动能是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>θ</mi></mrow></math>，绕磁力线转的那部分是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>θ</mi></mrow></math>。</p>
+<p>记镜喉磁场与中面磁场之比为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math>，端部比中面高出的有效势能为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">Φ</mi></math>。当粒子走到镜喉，回旋动能要增大到原来的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> 倍，它还要付出一份势能 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">Φ</mi></math>。最后能留给平行运动的动能就只有</p>
+<div class="eqfocus"><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mrow><mo>∥</mo><mo>,</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>=</mo><mi>E</mi><mo>−</mo><mi mathvariant="normal">Φ</mi><mo>−</mo><mi>R</mi><mi>E</mi><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>θ</mi><mi>.</mi></mrow></math></div></div>
+<p>这个数大于零，粒子就有余力穿过镜喉。如果算出来是负数，说明粒子在到达之前已经折返了。因而，沿着磁场正向或者反向出发，最容易逃出去。</p>
+<figure class="demo" id="coneDemo">
+<div class="fhead"><h3>换一个方向，结果会怎样？</h3><button class="reset" id="coneReset">恢复初值</button></div>
+<div class="cgrid">
+<div><svg id="sphere" viewBox="0 0 348 310" role="img" aria-label="速度方向球的过轴截面，左右为沿磁场正反方向的两个逃逸球冠，箭头标出当前粒子的方向">
+<defs><radialGradient id="ball" cx=".36" cy=".28" r=".76"><stop stop-color="#f5fffb"/><stop offset="1" stop-color="#bdded8"/></radialGradient>
+<clipPath id="ballClip"><circle cx="174" cy="149" r="118"/></clipPath></defs>
+<circle cx="174" cy="149" r="118" fill="url(#ball)" stroke="#55948d" stroke-width="1.5"/>
+<g id="caps" clip-path="url(#ballClip)"></g>
+<g fill="none" stroke="#608d8e" stroke-opacity=".55" stroke-dasharray="4 3"><ellipse cx="174" cy="149" rx="118" ry="32"/><ellipse cx="174" cy="149" rx="29" ry="118"/><path d="M174 23V276"/></g>
+<path d="M20 149H329 M323 145 L329 149 323 153" stroke="#3e5a67" fill="none"/>
+<g class="svgtxt" font-size="13" text-anchor="middle"><text x="21" y="139">−B</text><text x="326" y="139">+B</text><text x="174" y="15">90°</text><text x="174" y="297">速度方向球</text></g>
+<g id="rays" stroke="#b9511e" fill="none" stroke-dasharray="5 4" stroke-width="1.3"></g>
+<path id="pitchArc" stroke="#213952" stroke-width="1.8" fill="none"/>
+<g id="velocity"><path d="M174 149H284" stroke="#182e43" stroke-width="3"/><path d="M278 143L292 149 278 155Z" fill="#182e43"/><circle cx="292" cy="149" r="4.5" stroke="#fff" stroke-width="1.5" fill="#172d40"/></g><circle cx="174" cy="149" r="3.8" fill="#182e43"/>
+</svg><div class="legend"><span class="key warm">逃逸方向</span><span class="key cool">俘获方向</span></div></div>
+<div class="fields">
+<label for="angle">俯仰角 θ <output id="ang"></output></label><input id="angle" type="range" min="0" max="180" step="1" value="20">
+<label for="energy">中面动能 E <output id="eng"></output></label><input id="energy" type="range" min="0" max="200" step="1" value="200">
+<div class="seg small" id="energies"><button data-val="200">初生</button><button data-val="30">约 70 keV</button><button data-val="0">闭锥</button></div>
+<label for="ratio">镜比 R <output id="rat"></output></label><input id="ratio" type="range" min="1.1" max="50" step=".1" value="5">
+<div id="verdict" role="status"></div>
+</div></div>
+<figcaption>势垒固定为 35 keV。试试把角度保持在 20°，从初生切换到约 70 keV。球的半径始终取 1，图上只画方向。动能滑块采用对数刻度。</figcaption>
+</figure>
+<p>图上两块橙色区域就是两个<strong>损失锥</strong>在方向球上切出的球冠。能量下降时，两块球冠一起缩小。粒子慢化到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>=</mo><mi mathvariant="normal">Φ</mi></mrow></math> 后，连完全沿着磁力线飞的粒子也没有余力穿过镜喉。我们把这个时刻叫作<strong>闭锥</strong>。</p>
+<details><summary>推导一遍逃逸条件，顺便看清楚势垒的符号</summary>
+<p>在绝热近似下，磁矩 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mo>⟂</mo></msub><mi>/</mi><mi>B</mi></mrow></math> 守恒，因而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mrow><mo>⟂</mo><mo>,</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>=</mo><mi>R</mi><msub><mi>E</mi><mo>⟂</mo></msub></mrow></math>。总能量守恒又告诉我们，镜喉处动能为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>−</mo><mi mathvariant="normal">Φ</mi></mrow></math>。两者相减就是上面的平行动能。</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mrow><mo>∥</mo><mo>,</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>=</mo><msub><mi>E</mi><mo>∥</mo></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>E</mi><mo>⟂</mo></msub><mo>−</mo><mi mathvariant="normal">Φ</mi><mi>.</mi></mrow></math></div>
+<p>代入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mo>∥</mo></msub><mo>=</mo><mi>m</mi><msubsup><mi>v</mi><mo>∥</mo><mn>2</mn></msubsup><mi>/</mi><mn>2</mn></mrow></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mo>⟂</mo></msub><mo>=</mo><mi>m</mi><msubsup><mi>v</mi><mo>⟂</mo><mn>2</mn></msubsup><mi>/</mi><mn>2</mn></mrow></math>，得到</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>v</mi><mo>∥</mo><mn>2</mn></msubsup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msubsup><mi>v</mi><mo>⟂</mo><mn>2</mn></msubsup><mo>&gt;</mo><mn>2</mn><mi mathvariant="normal">Φ</mi><mi>/</mi><mi>m</mi><mi>.</mi></mrow></math></div>
+<p>这里的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">Φ</mi></math> 用能量单位表示，已经包含相应的电势能或离心势能。我们采用原文方阱模型，用中面和端部的差来判断能否穿过。</p></details>
+<h3>半角只算了一边，为什么公式里没有再乘一个 2？</h3>
+<p>每个损失锥的半角记作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>h</mi></math>。把上面的平行动能设成零，就得到</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>h</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mi>/</mi><mi>E</mi></mrow><mi>R</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>h</mi><mi>.</mi></mrow></math></div>
+<p>初生粒子朝各个方向飞的机会相等。把方向投影到磁场轴上，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>μ</mi><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow></math> 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></math> 上均匀分布。这样，数球冠里的粒子就变成了量线段的长度。</p>
+<figure class="ruleFig"><div class="rtitle">把上图的球面投影到磁场轴上</div><div id="rulerBox"><div id="ruler"><i></i></div><span id="boundL">−b</span><span id="boundR">b</span><span class="rzero">0</span></div>
+<div class="read3"><div>左端 <b id="leftPart"></b></div><div>俘获带 <b id="midPart"></b></div><div>右端 <b id="rightPart"></b></div></div>
+<figcaption id="bothCaps"></figcaption></figure>
+<p>每一端的区间长 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>−</mo><mi>b</mi></mrow></math>，全长是 2，所以每端的比例为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow></math>。两端相加，正好得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>−</mo><mi>b</mi></mrow></math>。<strong>那个 2 已经乘过了。</strong></p>
+<p>这个算法只要求方向各向同性。初生时可以这么数。过了一段时间，一部分粒子已经逃逸，剩下的方向分布会变，单靠锥角就算不出还剩多少粒子了。</p>
+<details><summary>为什么均匀的是 cos θ？直接拿半角除以 180° 会怎样？</summary>
+<p>在单位球面上，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>θ</mi></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>θ</mi><mo>+</mo><mi>d</mi><mi>θ</mi></mrow></math> 之间的细带，周长为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>π</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow></math>，宽度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>θ</mi></mrow></math>。所以这条带占球面积的比例为</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>2</mn><mi>π</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi></mrow><mrow><mn>4</mn><mi>π</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>d</mi><mi>μ</mi><mo stretchy="false" form="prefix">|</mo></mrow><mn>2</mn></mfrac><mi>.</mi></mrow></math></div>
+<p>靠近两极的纬圈很短。即便角度跨度相同，球面面积也小得多。比如初生时 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math>，半角约 26.4°，两端正确答案是 10.45%。按圆周弧长计算则会得到约 29.4%。这也是下文角扩散问题的几何根源。</p>
+</details>
+</section>
+<section id="cohort"><div class="num">02　/　粒子数与能量</div>
+<h2>从一万个初生粒子开始数</h2>
+<p>下面固定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Φ</mi><mo>=</mo><mn>35</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow></mrow></math>，让一万个 α 粒子在中面各向同性地出生。这里用的是我直接求解原文式 (10) 得到的比例。为方便想象，把期望人数取整。</p>
+<figure class="ledger">
+<h3>这批粒子慢化到闭锥时，去了哪里？</h3>
+<div class="stack" role="img" aria-label="初生逃逸10.45%，慢化途中逃逸35.27%，留到闭锥54.28%"><i style="width:10.4455%"></i><i style="width:35.2747%"></i><i style="width:54.2798%"></i></div>
+<div class="ledgerRow"><b>1,045 <small>个</small></b><div><strong>初生就逃逸</strong><br>速度方向一开始就落在两端的损失锥里，几乎还没来得及交出能量。</div></div>
+<div class="ledgerRow"><b>3,527 <small>个</small></b><div><strong>慢化途中逃逸</strong><br>出生时被俘获，后来因为碰撞改变了方向，第一次进入损失锥。</div></div>
+<div class="ledgerRow"><b>5,428 <small>个</small></b><div><strong>留到损失锥闭合</strong><br>一直没进入损失锥，最终慢化到 35 keV。我们就在这里停下计数。</div></div>
+</figure>
+<p>真正难算的是中间那 3,527 个。碰撞一方面使粒子减速，让逃逸的窗口越来越小，另一方面又改变它的方向，给它机会钻进这个窗口。<strong>粒子第一次进入损失锥时还剩多少能量？</strong>这就是原论文研究逃逸能谱的动机。</p>
+<p>假设一个粒子在 3 MeV 时逃掉，另一个在 0.1 MeV 时才逃掉。在粒子数上，两者的贡献一样。在能量上，前者带走的中面动能是后者的 30 倍。</p>
+<div class="take"><b>算到闭锥为止</b>
+<p>途中逃逸的粒子平均还剩约 <strong>0.829 MeV</strong>。它们占全部初生粒子的 35.27%，所以它们带走的中面动能占初生总动能的比例约为</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>35.27</mn><mi>%</mi><mo>×</mo><mfrac><mn>0.829</mn><mn>3.5</mn></mfrac><mo>≃</mo><mn>8.35</mn><mi>%</mi><mi>.</mi></mrow></math></div>
+<p>再加上出生时就逃掉的那一批，总共损失了 <b>45.72% 的粒子</b>，对应 <b>18.80% 的初生动能</b>。</p></div>
+<p>这里一直在中面计量，记录粒子首次入锥时还剩多少动能。若要计算端部能量回收，还要扣除爬过势垒所需的能量，处理粒子从中面飞到端部的过程。</p>
+<details><summary>从存活比例得到逃逸能谱，该对什么求导？</summary>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 表示这批粒子慢化到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>E</mi></math> 时，仍被俘获的粒子占全部初生粒子的比例。由于能量沿时间下降，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 随能量增大而增大。初生后 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></math>。</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>S</mi></mrow><mrow><mi>d</mi><mi>E</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo>=</mo><msubsup><mo>∫</mo><mi mathvariant="normal">Φ</mi><msub><mi>E</mi><mn>0</mn></msub></msubsup><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>E</mi><mi>.</mi></mrow></math></div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 是途中损失比例。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 是每单位能量的途中损失份额，除以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 后才是原文式 (40) 到 (43) 所讨论的那类条件概率密度。用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 表示途中损失的中面动能占全部初生动能的比例。于是</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo>=</mo><msubsup><mo>∫</mo><mi mathvariant="normal">Φ</mi><msub><mi>E</mi><mn>0</mn></msub></msubsup><mfrac><mi>E</mi><msub><mi>E</mi><mn>0</mn></msub></mfrac><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>E</mi><mi>.</mi></mrow></math>
+<p>用总损失动能除以途中损失的粒子数，就得到平均逃逸动能 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mn>0</mn></msub><mi>W</mi><mi>/</mi><mi>P</mi></mrow></math>。</p>
+<p>后面说的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> 均排除初生即损失者。S、P、W 的分母都以全体初生粒子为准。</p></details></section>
+
+<section id="geometry"><div class="num">03　/　球面上的随机运动</div>
+<h2>俯仰角往两边变化的机会一样吗？</h2>
+<p>现在想象你在地球上靠近北极的地方，随机选一个方位走一小步。正好朝北走当然会更接近北极。但如果沿着正东的切线方向走一小段大圆弧，你也会比原来离北极远一点。把所有方向平均起来，<strong>距北极的角距离会有一个很小的向外偏移。</strong></p>
+<p>这个偏移是步长的二阶量。对扩散运动，每一步的典型长度正比于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mrow><mi>d</mi><mi>t</mi></mrow></msqrt></math>，二阶量恰好正比于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>t</mi></mrow></math>。一步步加起来，它就留下了一个有限的漂移项。</p>
+<figure class="geometryFig"><div><svg viewBox="0 0 300 202" role="img" aria-label="北极附近的切平面示意。横向走一步后，距极点从 r 变为根号下 r 平方加步长平方。">
+<circle cx="61" cy="152" r="102" stroke="#85b4b0" stroke-width="1.4" fill="#e1efea"/><circle cx="61" cy="152" r="150.08" fill="none" stroke="#8b9da3" stroke-dasharray="4 5"/>
+<path fill="none" stroke="#10444d" stroke-width="1.8" d="M61 152H163 M61 152L163 42"/><path fill="none" stroke="#ad4f1e" stroke-width="2.6" d="M163 152V42 M157 50L163 42 169 50"/>
+<path stroke="#709198" fill="none" d="M153 152V142H163"/>
+<g fill="#113d46"><circle cx="61" cy="152" r="4"/><circle cx="163" cy="152" r="4"/></g><circle cx="163" cy="42" r="4.5" fill="#ad4f1e"/>
+<g font-size="13" fill="#233f49"><text x="61" y="175" text-anchor="middle">极点</text><text x="163" y="175" text-anchor="middle">起点</text><text x="112" y="144" text-anchor="middle" font-style="italic">r</text><text x="178" y="101" fill="#96441c">横向走一步</text><text x="179" y="45">终点</text><text x="83" y="108" transform="rotate(-47 83 108)" style="paint-order:stroke;stroke:#fff;stroke-width:3px">距离增大</text></g>
+</svg></div><div><h3>看一个直角三角形就明白了</h3><p>在极点附近把球面局部摊平。距极点为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math>，沿横向走一步 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℓ</mi></math> 后，新距离是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mn>2</mn></msup></mrow></msqrt></math>。</p>
+<p>无论横向往哪边走，距离都增加约 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>ℓ</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。越靠近极点，这个效应越显著。</p></div></figure>
+<p>这就解释了我读原论文时最早发现的问题。作者在<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=4">第 4 页式 (10)</a> 写下的角扩散方程是球面上的。把它写成单粒子的俯仰角更新，应该得到</p>
+<div class="eqfocus"><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>θ</mi><mo>=</mo><mi>ν</mi><mrow><mi mathvariant="normal">cot</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msqrt><mrow><mn>2</mn><mi>ν</mi></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mi>.</mi></mrow></math></div></div>
+<p>第一项是几何漂移，第二项是均值为零的随机扰动。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ν</mi></math> 是角扩散率，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub></mrow></math> 是方差为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>t</mi></mrow></math> 的布朗运动增量。北半球 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">cot</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>&gt;</mo><mn>0</mn></mrow></math>，南半球 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">cot</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>&lt;</mo><mn>0</mn></mrow></math>，两侧的漂移都指向赤道。它来自坐标变换，不需要引入新的物理力。</p>
+<p>同一页式 (14) 给出的标量角增量只留下了随机扰动。照这个式子更新，粒子会更容易到达两极附近的损失锥。我们可以证明，同样的初始分布、慢化过程和损失锥下，<strong>省略几何漂移后，累计损失的粒子数和中面动能都不会变小。</strong></p>
+<details><summary>从原方程看出 ν cot θ 是怎么来的</summary>
+<p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math> 表示按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>μ</mi></mrow></math> 计的密度。沿单能壳，把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>μ</mi><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow></math> 代入原文的角算子，链式法则给出</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ν</mi><msub><mi>∂</mi><mi>μ</mi></msub><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>μ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><msub><mi>∂</mi><mi>μ</mi></msub><mi>f</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>ν</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mrow><mi>θ</mi><mi>θ</mi></mrow></msub><mo>+</mo><mrow><mi mathvariant="normal">cot</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mspace width="0.167em"></mspace><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></math></div>
+<p>左边的算子对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>μ</mi></mrow></math> 自伴。对任意试验函数，它也给出单粒子过程的生成元。右边的一阶导数系数是漂移，二阶导数系数是噪声方差率的一半。在角度坐标里，按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>θ</mi></mrow></math> 计的概率密度还要乘上 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow></math>。</p>
+<p>一个很方便的程序自检是关掉损失锥，让方向从各向同性出发。球面扩散会一直保持 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow></math> 均匀。若给角度做零漂移扩散并在两极反射，长期趋于均匀的量就变成了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>θ</mi></math>。</p></details>
+<details><summary>为什么能保证累计损失的偏差方向？</summary>
+<p>把两个半球叠起来，用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>X</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>θ</mi><mo>−</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="prefix">|</mo></mrow></math> 表示离赤道有多远。两种过程都在 0 反射，触到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mi>/</mi><mn>2</mn><mo>−</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 就被吸收。让它们从同一位置出发，共用同一串随机数。</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><msub><mi>X</mi><mn>1</mn></msub><mo>=</mo><mi>−</mi><mi>ν</mi><mrow><mi mathvariant="normal">tan</mi><mo>&#8289;</mo></mrow><msub><mi>X</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msqrt><mrow><mn>2</mn><mi>ν</mi></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mo>+</mo><mi>d</mi><msub><mi>L</mi><mn>1</mn></msub><mo>,</mo></mrow></math></div>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><msub><mi>X</mi><mn>2</mn></msub><mo>=</mo><msqrt><mrow><mn>2</mn><mi>ν</mi></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mo>+</mo><mi>d</mi><msub><mi>L</mi><mn>2</mn></msub><mi>.</mi></mrow></math></div>
+<p>这里 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>L</mi><mi>i</mi></msub></math> 只在各自的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow></math> 时增加。相减后噪声消失。如果 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>&gt;</mo><msub><mi>X</mi><mn>2</mn></msub></mrow></math>，那么 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>&gt;</mo><mn>0</mn></mrow></math>，第一条轨道没有反射推力，第二条的反射只能缩小差距。再加上非正的漂移，差值的正部无法从零长出来。</p>
+<p>因此球面过程 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>X</mi><mn>1</mn></msub></math> 不会先入锥。粒子能量单调下降，较早入锥也意味着携带的动能较高。把所有配对取平均即得累计量的排序。这一结论不要求两个微分能谱在每一点都按同一顺序排列。</p>
+</details>
+<h3>那作者为什么看到了很好的数值符合？</h3>
+<p>论文还有第三个结果。作者用一组近似本征函数来解式 (10)，得到<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=6">式 (36)</a>。接着用粒子模拟来验证这组近似。我们可以分别把这三条路线算一遍。</p>
+<div class="routes">
+<div><span>式 (10)</span><div><b>直接解球面扩散方程</b><small>保留球面几何和移动边界</small></div><strong>35.27%</strong></div>
+<div><span>式 (14)</span><div><b>按印刷的角度更新式</b><small>取步长趋于零时的连续极限</small></div><strong>44.24%</strong></div>
+<div><span>式 (36)</span><div><b>按论文的解析近似</b><small>把瞬时本征值沿慢化轨迹积分</small></div><strong>43.02%</strong></div>
+</div>
+<p class="sub">同一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math> 算例，右栏均为途中损失的粒子比例。</p>
+<p>后两行只差 1.22 个百分点，和第一行却差了约 8 到 9 个百分点。这解释了为什么两个近似可以彼此接近。这里核对的是论文印出的公式，作者程序具体怎样更新角度，我们还没有看到。</p>
+<p>还有一点很要紧。式 (36) 用近似的本征函数表示角分布，误差有另一重来源。修正粒子更新式，可以让数值检验回到球面方程上。要让解析预测也跟着改，还得单独研究本征值和移动边界。</p></section>
+<section id="scan"><div class="num">04　/　镜比扫描</div>
+<h2>把镜比从 5 提到 50，值不值得？</h2>
+<p>先只改镜比，其他条件保持不变。下面每个点都用原论文表 1 的碰撞系数重新计算过。切换到中面动能，你会看到曲线之间的距离也变了。</p>
+<figure class="demo" id="compare">
+<div class="fhead"><h3>慢化途中损失了多少？</h3><div class="seg" id="metric"><button data-val="P" aria-pressed="true">粒子数</button><button data-val="W" aria-pressed="false">中面动能</button></div></div>
+<div class="legend chartKeys"><span class="key solid">球面方程 (10)</span><span class="key dash">论文近似 (36)</span><label><input type="checkbox" id="flat"> 同时看角度更新式 (14)</label></div>
+<svg id="lineChart" role="img" aria-label="横轴为对数刻度镜比，纵轴为途中损失占全部初生量的比例"></svg>
+<div class="picker"><span>镜比 R</span><div class="seg radio" id="scanR"></div></div>
+<div class="scanResults" id="readout" aria-live="polite"></div>
+<figcaption>分母为全部初生粒子数或初生总动能，两者均未将初生即损失者计入分子。镜比轴为对数刻度，连线只指示趋势。</figcaption>
+</figure>
+<p>镜比从 5 到 50，论文近似给出的途中粒子损失从 43.02% 降至 34.92%，减少 <b>8.10 个百分点</b>。直接解球面方程则从 35.27% 降至 20.15%，用舍入前的数相减，减少 <b>15.13 个百分点</b>。</p>
+<h3>开头那 703 个粒子，现在能算清楚了</h3>
+<p>提高镜比，第一笔收益来自出生时损失锥变窄。两种算法在这一点上完全一样。分歧全部来自第二笔，也就是慢化途中的粒子。</p>
+<div class="tablewrap"><table><caption>每一万个初生粒子中，镜比从 5 增至 50 后多留住的粒子数</caption><thead><tr><th>多留住的原因</th><th>论文近似</th><th>球面方程</th></tr></thead><tbody>
+<tr><td>初生逃逸减少</td><td>945</td><td>945</td></tr>
+<tr><td>途中逃逸减少</td><td>810</td><td>1,513</td></tr>
+<tr class="sum"><td>合计</td><td>1,755</td><td>2,458</td></tr>
+</tbody></table></div>
+<p>如果你关心的是能量，论文近似算出的途中损失动能下降了 4.20 个百分点，球面方程算出下降了 4.68 个百分点。<strong>两种算法估计的途中粒子损失降幅相差近一倍，对能量降幅的估计却接近得多。</strong>多留下来的那部分粒子中，许多已经把大部分能量交给了等离子体。</p>
+<details><summary>换一组势垒，结论还在吗？</summary>
+<p>原文用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><msqrt><mrow><mi mathvariant="normal">Φ</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub></mrow></msqrt></mrow></math> 表示势垒，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0.1</mn></mrow></math> 对应初生能量的 1%。下面四组是另外计算的点，均只统计途中损失。其中 89.6 keV 取自原文第 12 节给出的设计算例 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>a</mi></msub><mo>≃</mo><mn>0.16</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>R</mi><mo>≃</mo><mn>6</mn></mrow></math>。</p>
+<div class="tablewrap"><table id="other"><caption>其他势垒下的途中损失比例，单位为 %</caption><thead><tr><th>势垒<br>keV</th><th>镜比</th><th>粒子<br>式 (36)</th><th>粒子<br>式 (10)</th><th>动能<br>式 (36)</th><th>动能<br>式 (10)</th></tr></thead><tbody></tbody></table></div>
+<p>这些参数下，式 (36) 也给出了更高的损失率。第 3 节的比较证明针对式 (10) 和 (14)，没有预先规定式 (36) 的偏差方向。</p></details></section>
+<section id="bound"><div class="num">05　/　有限镜比的检验</div>
+<h2>不用数值解，能否判断 34.92% 有问题？</h2>
+<p>把镜比固定在 50。现在暂时忘掉我算出的 20.15%。只拿论文的方程和参数，能不能独立检查它的解析近似？</p>
+<p>可以。我们给每个方向赋一个数，衡量它离极点有多近。把两半球叠在一起，取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo stretchy="false" form="prefix">|</mo></mrow></math>。赤道处 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi><mo>=</mo><mn>0</mn></mrow></math>，极点处 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi><mo>=</mo><mn>1</mn></mrow></math>。选取</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></math></div>
+<p>靠近极点时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math> 急剧增大。选这个函数还有一个很好的理由。用论文式 (10) 里的球面扩散算子作用在它上面，复杂的角度依赖恰好消掉了。</p>
+<div class="eqfocus"><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>u</mi></mrow></mfrac><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><msup><mi>H</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>u</mi></mrow></mfrac><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>.</mi></mrow></math></div></div>
+<p>把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ν</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow></math> 当作一小段<strong>散射时间</strong>。这样一来，只要粒子还在扩散，每过一个单位的散射时间，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math> 的平均增量就是 2。到粒子逃逸时就把它的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math> 记下来，停止更新。</p>
+<p>这给了我们两条限制。第一，闭锥前总共只有那么多散射时间，整批粒子能积累的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math> 有限。第二，每个逃逸者都得来到足够靠近极点的地方，至少达到初始锥边的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math>。其余粒子也占一部分，因为不可能把它们全部堆在赤道上。</p>
+<figure class="demo" id="boundDemo">
+<div class="fhead"><h3>假设途中有多少粒子能逃掉？</h3><b id="trialP"></b></div>
+<label class="sr" for="trial">假设的途中损失百分比</label><input id="trial" type="range" min="0" max="40" value="34.92" step=".01">
+<div class="seg small" id="trialCases"><button data-val="20.15">数值解 20.15%</button><button data-val="30">试试 30%</button><button data-val="34.92">论文 34.92%</button></div>
+<div id="limits"><div class="barlabel">该比例至少需要的平均增量 <b id="need"></b></div><div class="track"><i id="minBar"></i></div>
+<div class="barlabel">散射最多能提供的平均增量 <b id="allow"></b></div><div class="track"><i id="maxBar"></i></div></div>
+<div id="boundVerdict" role="status"></div><figcaption>两条横条用同一尺度，以全部初生粒子为分母。通过上界检验只表示这个数尚未被排除。</figcaption>
+</figure>
+<p>把滑块推到 30%，所需的平均增量至少是 0.7420，散射能提供的增量最多约 0.7377。已经不够了。因此<strong>途中逃逸比例必须小于 30%</strong>。更精确地解这个不等式，上限约为 29.87%。</p>
+<p>这个上界不能告诉我们正确答案恰好是多少。不过它已经足以排除论文解析式给出的 34.92%。这个判断不依赖我解偏微分方程时用的网格。</p>
+<details><summary>一步步推出上界，看看为什么剩下的人也要计入</summary>
+<p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>ν</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow></math> 表示已积累的散射时间，闭锥时为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math>。以下将存活比例写成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，途中累计逃逸份额写成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><mo>−</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>b</mi><mn>0</mn></msub><mo>=</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></math>。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 是未逃逸者按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>u</mi></mrow></math> 计的密度，定义</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>y</mi></msubsup><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>,</mo></mrow></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>M</mi><mi>s</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mi>.</mi></mrow></math>
+<p><b>第一步。</b> 初始被俘获的粒子从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><msub><mi>b</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">]</mo></mrow></math> 上密度 1 出发。把每个粒子停在首次入锥时刻与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> 两者中较早的那个时刻，利用刚才算出的常数 2，得到</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><msub><mi>M</mi><mi>s</mi></msub><mo>+</mo><msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mspace width="2.0em"></mspace><mo>=</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi><mi>.</mi></mtd></mtr></mtable></math>
+<p>等式左边依次为还在场内的粒子和已经逃逸的粒子所贡献的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math>，右边为初始总量加上扩散带来的增量。这一步就是随机过程中的停时计算。先在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi><mo>&lt;</mo><mi>T</mi></mrow></math> 时使用它，就避开了极点的奇性。</p>
+<p><b>第二步。</b> 不吸收任何粒子时，各向同性分布保持不变。每一步只把已经逃逸的轨道删去，剩下的子密度处处不超过 1。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math> 又随 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> 增大，所以给定存活质量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>S</mi></math>，让它从 0 到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>S</mi></math> 按密度 1 排满，得到最小可能的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math> 矩。于是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>M</mi><mi>s</mi></msub><mo>≥</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow></math>。</p>
+<p><b>第三步。</b> 损失锥越来越小，逃逸门槛 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></math>。另一方面，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>b</mi><mn>0</mn></msub></mrow></math>。把这些不等式代回去，取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi><mo>↑</mo><mi>T</mi></mrow></math>，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，就得到图中两条横条的表达式。</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>P</mi><mo>−</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow></math></div>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>2</mn><msub><mi>b</mi><mn>0</mn></msub><mi>T</mi><mi>.</mi></mrow></math></div>
+<p>左端随 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> 严格增加，因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>D</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow></math> 对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>&gt;</mo><mn>0</mn></mrow></math> 成立。再用</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mn>2</mn><mi>y</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable></math>
+<p>就能直接拿计算器验证。这个检查对任何给定镜比都成立，镜比较小时上界可能比较宽。</p></details>
+<details><summary>0.7377 从哪儿来？怎样避免数值积分误差影响判断？</summary>
+<p>对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>50</mn></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>b</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mn>0.99</mn><mi>/</mi><mn>50</mn></mrow></msqrt><mo>=</mo><mn>0.9900505</mn></mrow></math>。取原文表 1 的系数，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><msqrt><mrow><mi>E</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub></mrow></msqrt></mrow></math>，则</p>
+$<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0.1</mn><mn>1</mn></msubsup><mfrac><mrow><mn>140.14</mn><mo>+</mo><mn>16.369</mn><mi>x</mi><mo>−</mo><mn>0.5</mn><mi>/</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mn>233.33</mn><mo>+</mo><mn>3819.5</mn><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow></math>
+<p>算出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>≈</mo><mn>0.37255169</mn></mrow></math>，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><msub><mi>b</mi><mn>0</mn></msub><mi>T</mi><mo>≈</mo><mn>0.73769</mn></mrow></math>。把积分分成 1,024 个等对数区间，用递增分子的左右端点夹住它，分母倒数的原函数是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>−</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>233.33</mn><mi>/</mi><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3819.5</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>×</mo><mn>233.33</mn><mo stretchy="false" form="postfix">)</mo></mrow></math>。用这个办法就能得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.372</mn><mo>&lt;</mo><mi>T</mi><mo>&lt;</mo><mn>0.373</mn></mrow></math>。</p>
+<p>即使把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math> 放宽到 0.373，上界右端也只有 0.73858，仍小于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mn>0.30</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.74204</mn></mrow></math>。下面第 6 节的公式还会给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>P</mi><mn>36</mn></msub><mo>≥</mo><msub><mi>b</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>T</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>30.75</mn><mi>%</mi></mrow></math>。所以哪怕不使用 34.92% 这个复算值，矛盾也存在。</p></details></section>
+<section id="limit"><div class="num">06　/　大镜比极限</div>
+<h2>假如镜比可以一直增大呢？</h2>
+<p>现在做一个思想实验。固定初生能量、势垒和碰撞系数，只让镜比 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> 越来越大。两个逃逸球冠会缩成两个点。对球面上随机运动的粒子，在有限时间内恰好碰到指定点的概率为零。所以途中损失应该趋于零。</p>
+<p>但把原文式 (36) 一直算下去，结果却会停在 <strong>31.10%</strong> 附近。为什么？</p>
+<p>作者把角分布拆成许多种衰减模式。可以把最低本征值理解为，经过足够长时间后，剩下的那种衰减最慢的模式，每单位散射时间衰减得有多快。作者给出的近似在损失锥缩小时是</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo>≃</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mrow><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">arcsin</mi><mo>&#8289;</mo></mrow><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mspace width="0.278em"></mspace><mo>→</mo><mspace width="0.278em"></mspace><mn>1</mn><mi>.</mi></mrow></math></div>
+<p>在真正的球面上，固定损失锥的最低本征值随镜比增大按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>/</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></math> 衰减到零。这一点在磁镜文献中早有讨论，例如 <a href="https://doi.org/10.1088/1741-4326/ac99ec">Egedal 等（2022）的图 2</a>。这就解释了原文近似在大镜比下仍然保留显著损失的原因。</p>
+<h3>损失锥还在移动，能得到什么结论？</h3>
+<p>把上一节的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math> 用在这条移动边界上，可以进一步推出整个慢化过程的结果。记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>d</mi><mi>E</mi><mi>/</mi><mi>d</mi><mi>t</mi></mrow></math> 为能量下降速率，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ν</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 为角扩散率。两者之比告诉我们，粒子每损失一个单位的动能，方向有多少机会发生改变。</p>
+<div class="eqfocus">
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>∼</mo><mfrac><mn>2</mn><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></mfrac><msubsup><mo>∫</mo><mi mathvariant="normal">Φ</mi><msub><mi>E</mi><mn>0</mn></msub></msubsup><mfrac><mrow><mi>ν</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>E</mi><mo>,</mo></mrow></math></div>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo>∼</mo><mfrac><mn>2</mn><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></mfrac><msubsup><mo>∫</mo><mi mathvariant="normal">Φ</mi><msub><mi>E</mi><mn>0</mn></msub></msubsup><mfrac><mi>E</mi><msub><mi>E</mi><mn>0</mn></msub></mfrac><mfrac><mrow><mi>ν</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>E</mi><mi>.</mi></mrow></math></div>
+</div>
+<p>第二式只是给每次逃逸乘上当时还剩的能量比例。两个量都会趋于零，但只按对数规律下降。<strong>镜比从 10 增到 100，渐近首项只减半。</strong>这个例子用于理解对数的快慢，算有限镜比的具体数值还得看第 4 节。</p>
+<details><summary>为什么论文式 (36) 会留下一个 31.10% 的平台？</summary>
+<p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> 表示已经积累的散射时间，闭锥时的总量记作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math>。记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">arcsin</mi><mo>&#8289;</mo></mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup><mo stretchy="false" form="prefix">[</mo><mi>π</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi></mrow></math>。原论文对各向同性初生粒子的式 (36) 可以改写成</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>S</mi><mn>36</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><munder><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mi>…</mi></mrow></munder><mfrac><mrow><mn>2</mn><mi>A</mi><mrow><mi mathvariant="normal">cot</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mi>π</mi><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><msup><mi>A</mi><mn>2</mn></msup></mrow></mfrac><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>j</mi><mn>2</mn></msup><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mi>.</mi></mrow></math></div>
+<p>到闭锥时 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>→</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow></math>。除了第一项以外，分子都趋于零而分母不为零。第一项中分子和分母同时趋于零，取极限得到系数 1。于是</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>P</mi><mn>36</mn></msub><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></math></div>
+<p>对任意镜比，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>T</mi></mrow></math>。再令镜比增大，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>b</mi><mn>0</mn></msub><mo>→</mo><mn>1</mn></mrow></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mi>T</mi></mrow></math>，最终得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>0.37255169</mn></mrow></msup><mo>≈</mo><mn>31.10</mn><mi>%</mi></mrow></math>。这是把已发表公式外推得到的结果。</p></details>
+<details><summary>用前面的停时公式证明整个累计损失曲线的首项</summary>
+<p>沿用第 5 节的记号，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> 为已积累的散射时间，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math> 是闭锥时的总量，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>F</mi><mi>R</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 是截至 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> 的途中损失比例。设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>R</mi></mrow></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math> 有限，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>g</mi><mi>/</mi><mi>ν</mi></mrow></math> 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">Φ</mi></math> 附近连续，严格为正且有限。初态仍取各向同性。我们要证明下式对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mi>T</mi></mrow></math> 一致成立。</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>F</mi><mi>R</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>s</mi></mrow><mi>L</mi></mfrac><mo>+</mo><mi>O</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>L</mi></mrow><msup><mi>L</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></math></div>
+<p>先注意到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>L</mi><mo>+</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mi>/</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow></math>。上一节的停时公式直接给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><msub><mi>F</mi><mi>R</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>2</mn><mi>T</mi></mrow></math>。加上 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 的初生损失，总缺失质量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 就是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。</p>
+<p>用密度不超过 1 的结论，把这部分缺失质量尽量放到最靠近极点的位置，可以估计</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>0</mn><mo>≤</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>M</mi><mi>s</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><msubsup><mo>∫</mo><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow><mn>1</mn></msubsup><mo>−</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable></math>
+<p>因此停时等式里两个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math> 矩的差至多是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>L</mi><mi>/</mi><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。同时 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>v</mi><mo>=</mo><mi>s</mi><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi><mo>≤</mo><mi>T</mi><mo>−</mo><mn>1</mn><mi>/</mi><mi>L</mi></mrow></math>，由于临近闭锥时 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>−</mo><mi mathvariant="normal">Φ</mi></mrow></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>−</mo><mi>s</mi></mrow></math> 同阶，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℓ</mi><mo>=</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup><mi>ℓ</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>F</mi><mi>R</mi></msub><mo>=</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>L</mi><mi>/</mi><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。代回等式，除以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi></math> 就得到了所需结果。</p>
+<p>最后一小段，利用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℓ</mi><mo>≥</mo><mn>0</mn></mrow></math> 保持同样的上界，再用累计损失单调性和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>−</mo><mn>1</mn><mi>/</mi><mi>L</mi></mrow></math> 处的值给出下界。这样就在整个时间区间得到了估计。乘上 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub></mrow></math> 后作分部积分，便是正文中的动能结论。</p></details>
+</section>
+
+<section id="tip"><div class="num">07　/　能谱的低能端</div>
+<h2>损失锥快闭合时，扩散还追得上吗？</h2>
+<p>上节让镜比不断变大。这一节我们固定镜比，跟着粒子慢化到最后一刻。原文<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=7">第 7 页</a>已经注意到，在闭锥前的很短一段，解析近似算出的剩余粒子数居然会稍有回升。既然每个粒子第一次入锥就被移走，存活数怎么可能回升？</p>
+<p>你可能会想，到了最后，锥角都快缩到零了，剩余的扩散应该也无关紧要了。这里最有意思的地方恰恰是，<strong>两种长度缩小得一样快。</strong></p>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>E</mi><mo>=</mo><mi>E</mi><mo>−</mo><mi mathvariant="normal">Φ</mi></mrow></math>。闭锥前剩余时间约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>E</mi><mi>/</mi><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。在这段时间里，</p>
+<div class="scales"><div>损失锥半角<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>h</mi><mo>∼</mo><msqrt><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>E</mi></mrow><mrow><mi>R</mi><mi mathvariant="normal">Φ</mi></mrow></mfrac></msqrt></mrow></math></div></div><div>随机角位移的量级<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mfrac><mrow><mi>ν</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Δ</mi><mi>E</mi></mrow><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></msqrt></math></div></div></div>
+<p>把剩余能差缩小到原来的百分之一，两个角度尺度都缩小到十分之一。假如我们每次都按损失锥的尺寸放大来看，扩散和锥角变化会一直同时出现在画面里。这就是尝试寻找自相似解的理由。</p>
+<h3>指数描述了最后一段能谱有多陡</h3>
+<p>记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></math> 为每单位能量上的首次逃逸份额。局部方程给出了一个可以检验的猜想</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>∼</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>−</mo><mi mathvariant="normal">Φ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>γ</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>E</mi><mo>↓</mo><mi mathvariant="normal">Φ</mi><mi>.</mi></mrow></math></div>
+<p>系数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math> 记录了之前的慢化过程。指数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>γ</mi></math> 决定曲线靠近端点时的形状。下图把能差和谱高各自归一化，让我们只看形状。</p>
+<figure class="demo" id="tipDemo"><div class="picker"><span>镜比 R</span><div class="seg radio" id="tipR"></div></div>
+<div class="tipGrid"><svg id="shape" role="img" aria-label="不同指数对应的归一化幂律曲线，横轴是相对能差，纵轴是相对谱高。"></svg>
+<div class="tipVals" aria-live="polite"><span>局部方程预测的指数</span><b id="gamma"></b><p id="slopeText"></p><div id="half"></div></div></div>
+<figcaption>实线画的是候选幂律的形状，虚线为一次幂。数值斜率由完整球面方程算出，取相对能差从 10⁻⁵ 到 10⁻⁶ 的区间。</figcaption></figure>
+<p>比如 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math> 时，局部理论给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>γ</mi><mo>≈</mo><mn>0.73437</mn></mrow></math>。完整球面方程算出的对数斜率，能差从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.1</mn><mi mathvariant="normal">Φ</mi></mrow></math> 缩到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.01</mn><mi mathvariant="normal">Φ</mi></mrow></math> 时约为 0.711，再缩小十倍得到 0.733。越靠近闭锥，数值结果越接近预测。</p>
+<details><summary>指数从哪里来？为什么是合流超几何函数的零点？</summary>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>σ</mi><mo>=</mo><mi>T</mi><mo>−</mo><mi>s</mi><mo>=</mo><msubsup><mo>∫</mo><mi mathvariant="normal">Φ</mi><mi>E</mi></msubsup><mi>ν</mi><mi>/</mi><mi>g</mi><mspace width="0.167em"></mspace><mi>d</mi><msup><mi>E</mi><mo>′</mo></msup></mrow></math> 表示剩余散射时间。在极点附近，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">cot</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>∼</mo><mn>1</mn><mi>/</mi><mi>θ</mi></mrow></math>，角算子的主部变成二维径向扩散。损失锥的位置满足</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>h</mi><mn>2</mn></msup><mo>∼</mo><mn>4</mn><mi>a</mi><mi>σ</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>=</mo><mfrac><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>4</mn><mi>R</mi><mi mathvariant="normal">Φ</mi><mi>ν</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow></math></div>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>z</mi><mo>=</mo><msup><mi>θ</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>σ</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，这样吸收边界在新坐标里趋于固定的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>z</mi><mo>=</mo><mi>a</mi></mrow></math>。代入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>f</mi><mo>∼</mo><msup><mi>σ</mi><mi>p</mi></msup><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>，得到</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>z</mi><msup><mi>F</mi><mo>″</mo></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>F</mi><mo>′</mo></msup><mo>+</mo><mi>p</mi><mi>F</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow></math></div>
+<p>舍去在远处指数增长的解，留下 Tricomi 合流超几何函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>p</mi><mo>,</mo><mn>1</mn><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。锥边的通量要乘一个周长因子 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>h</mi></mrow></math>，它的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>σ</mi></msqrt></math> 与角导数带来的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi>/</mi><msqrt><mi>σ</mi></msqrt></mrow></math> 抵消。因此通量的幂次也是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>。候选主指数取下面方程的最小正根。</p>
+<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>γ</mi><mo>,</mo><mn>1</mn><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow></math></div>
+<p>有一个简单的检验。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>z</mi><mo>−</mo><mn>1</mn></mrow></math>，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow></math> 时 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>γ</mi><mo>=</mo><mn>1</mn></mrow></math>。对这组 35 keV 势垒参数，对应的镜比约为 2.584。小于这个镜比，候选谱在端点趋于平坦，较大镜比下斜率则发散。</p>
+<p>单靠局部方程还要补两步。主模的系数会不会恰好是零？密度收敛以后，锥边的导数是否也收敛？这两步在后续的<a href="磁镜端点定理.html">端点定理证明稿</a>中分别放在第 5 和第 7 节。那里还算出了首个修正项。</p></details>
+<details><summary>如果能量也发生随机扩散，幂律会保留下来吗？</summary>
+<p>此前每个粒子只会朝低能走。加入能量扩散后，粒子也可能短暂向高能走。设能量方差每单位时间增加 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><msub><mi>D</mi><mrow><mi>E</mi><mi>E</mi></mrow></msub></mrow></math>。在剩余时间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>E</mi><mi>/</mi><mi>g</mi></mrow></math> 内，随机能量变化约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mrow><mn>2</mn><msub><mi>D</mi><mrow><mi>E</mi><mi>E</mi></mrow></msub><mi mathvariant="normal">Δ</mi><mi>E</mi><mi>/</mi><mi>g</mi></mrow></msqrt></math>。当它和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>E</mi></mrow></math> 相当时，原来单向慢化的图像就得改。</p>
+<p>这给出一个过渡能宽的量级 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>δ</mi><mo>=</mo><msub><mi>D</mi><mrow><mi>E</mi><mi>E</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>。如果 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>δ</mi><mo>≪</mo><mi mathvariant="normal">Δ</mi><mi>E</mi><mo>≪</mo><mi mathvariant="normal">Φ</mi></mrow></math>，才有希望看到清楚的中间幂律。再靠近端点，对光滑、正定的能量和角度扩散，局部边界形如 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>E</mi><mo>≃</mo><mi>R</mi><mi mathvariant="normal">Φ</mi><msup><mi>θ</mi><mn>2</mn></msup></mrow></math>。极点附近的面积元与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>θ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi></mrow></math> 成正比，换成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi>E</mi></mrow></math> 后因子抵消。若单位面积通量趋于正的有限值，能谱就会趋于一个非零平台。</p>
+<p>我们在常系数模型中尝试过把两段解接起来。对论文 35 keV 的参数，按高能系数粗估 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>δ</mi><mi>/</mi><mi mathvariant="normal">Φ</mi></mrow></math> 约为 0.43，未必有足够宽的能量范围展示纯幂律。这正是要把数学上的极限和实际可见的谱宽分开考察的原因。</p></details>
+<h3>为什么我把这个问题放在最后？</h3>
+<p>还是看那一万个粒子。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math> 时，按球面方程，在 35 到 38.5 keV 之间才首次入锥的，平均只有约 <b>5.6 个</b>。如果只看 35 到 35.35 keV，就只剩约 <b>0.11 个</b>。</p>
+<p>因此，端点指数很适合检验一个理论有没有正确处理闭锥过程。若要解释开头相差的 703 个粒子，我们还得看整个慢化过程中方向是怎样扩散的。<strong>我认为最值得优先做的，是把任意镜比下的累计损失和能量损失算准，再用端点理论检验这套算法在最难的区域是否可靠。</strong></p></section>
+<section id="sources"><div class="num">08　/　对照阅读</div>
+<h2>哪些已有答案，哪些还值得研究？</h2>
+<p>2025 年这篇论文把初生损失、途中逃逸和最终留存分开，给出了损失能谱、逃逸时间分布以及稳态分布的解析近似。这套思路很有用。我们沿着它追问，近似在什么范围内能代表原来的方程。</p>
+<p>这里给出的比较证明和有限镜比上界可以逐步检查，表中的数字来自复算。完整球面方程的端点幂律已有单独的证明稿。加入能量扩散后，两段谱形如何衔接，仍有数学工作要做。固定损失锥的对数规律和镜比扫描有更早的研究基础。</p>
+<ol class="refs">
+<li><a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf">Mesa Dame、Ochs 与 Fisch（2025）</a>　先看<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=3">图 2 与式 (4)</a>的三种去向，再读<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=4">式 (10) 和 (14)</a>。最后对照<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=8">图 11–13</a>。图 11 的平均逃逸能量只针对途中损失者。</li>
+<li><a href="https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/fdm425.pdf#page=17">Santarius 与 Callen（1983）</a>　较早的方阱磁镜 α 粒子损失与能量沉积研究。式 (41) 后讨论了如何简化随能量移动的损失边界。</li>
+<li><a href="https://doi.org/10.1088/1741-4326/ac99ec">Egedal 等（2022）</a>　图 2 展示固定损失锥下最低本征值与镜比的关系。</li>
+<li><a href="https://arxiv.org/abs/1709.08923">Alili 与 Matsumoto 的首达问题研究</a>　若想继续看自相似解，可从 Bessel 过程第一次碰到平方根边界的问题读起。</li>
+</ol>
+<details><summary>复算细节、精度和数据列的含义</summary>
+<p>各向同性单能初生，原论文表 1 的氘氚参数，碰撞集中在中面，确定性慢化，首次越界即移除。直接数值解用角度有限体积法，同时用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo stretchy="false" form="prefix">|</mo></mrow></math> 的对数网格交叉检验。每组计算都采用了 240、480、960 三档角网格。九组算例在最细网格上，两种坐标的粒子损失相差不到 0.001 个百分点，途中损失动能相差不到 0.00006 个百分点。</p>
+<p>原文式 (36) 用 500 项，按作者给出的函数计算，不把闭锥前的回升截平。对应的能量矩保留了这一小段的负贡献。若按论文建议，将存活率限制在此前达到的最低值，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow></math> 时的途中损失率反而会从 43.02% 增到 44.44%。</p>
+<p>早先算到 140 keV 时，球面方程给出的途中损失动能是 8.18%。正文的 8.35% 继续算到了 35 keV。下方可以导出九个参数点的最细网格结果。所有比例以 0 到 1 的小数表示，表头注明归一化基准。</p>
+</details>
+<div class="endtools"><button id="export">导出九组复算数据 ↓</button><a href="#top">回到开头 ↑</a></div>
+</section></main></div></div>
+<script>const records=[{"xa":0.1,"R":2.0,"n":960.0,"T":0.37255169470908334,"prompt":0.28936647982240526,"P_DE":0.4738138971013679,"P_sphere":0.42690562972431173,"P_flat":0.4683857629104236,"P_log_mu":0.4269004659474508,"W_DE":0.1284286257191185,"W_sphere":0.11785361641603054,"W_flat":0.1254504753443385,"W_log_mu":0.11785404710072034,"DE_rebound":0.012680372913121685,"a":1.2919890517112695,"gamma":1.1404670075657537,"P_gap_1e_1":0.00015943446786450294,"P_gap_1e_2":1.2122425070462814e-06,"P_gap_1e_3":8.802011830692894e-09,"P_gap_1e_4":6.37062596854616e-11,"P_gap_1e_5":4.609300323378e-13,"P_gap_1e_6":3.3109015189491844e-15,"slope_1e_1_to_1e_2":1.1071923054215285,"slope_1e_2_to_1e_3":1.1382081517456135,"slope_1e_3_to_1e_4":1.140337897488072,"slope_1e_4_to_1e_5":1.1405151415067722,"slope_1e_5_to_1e_6":1.140552276982552},{"xa":0.1,"R":5.0,"n":960.0,"T":0.37255169470908334,"prompt":0.10445547291047552,"P_DE":0.43018914711893325,"P_sphere":0.35274740780494507,"P_flat":0.4423590466376478,"P_log_mu":0.35274100384658946,"W_DE":0.09714653431342246,"W_sphere":0.08351782229094129,"W_flat":0.09621832535981423,"W_log_mu":0.0835182586469494,"DE_rebound":0.014178584607607514,"a":0.5167956206845078,"gamma":0.7343668308882965,"P_gap_1e_1":0.0005616265226271697,"P_gap_1e_2":1.0685731763478705e-05,"P_gap_1e_3":1.9730313257798773e-07,"P_gap_1e_4":3.6373139116893422e-09,"P_gap_1e_5":6.702741825143347e-11,"P_gap_1e_6":1.2131941258652798e-12,"slope_1e_1_to_1e_2":0.7106636233225712,"slope_1e_2_to_1e_3":0.7331288456257292,"slope_1e_3_to_1e_4":0.7343249621617876,"slope_1e_4_to_1e_5":0.7343814339577417,"slope_1e_5_to_1e_6":0.7343880775506673},{"xa":0.1,"R":10.0,"n":960.0,"T":0.37255169470908334,"prompt":0.05078980199325711,"P_DE":0.39645066378600957,"P_sphere":0.2959520566946775,"P_flat":0.4118933600698029,"P_log_mu":0.2959459750936736,"W_DE":0.07958063067364973,"W_sphere":0.06427654483783385,"W_flat":0.07929884900042317,"W_log_mu":0.06427683589748301,"DE_rebound":0.010159160380034837,"a":0.2583978103422539,"gamma":0.5540805550474842,"P_gap_1e_1":0.0008701411385641741,"P_gap_1e_2":2.495854620311329e-05,"P_gap_1e_3":6.978067300220291e-07,"P_gap_1e_4":1.9483205527734553e-08,"P_gap_1e_5":5.435539446297566e-10,"P_gap_1e_6":1.47636280123908e-11,"slope_1e_1_to_1e_2":0.5329157346106543,"slope_1e_2_to_1e_3":0.5529634687308049,"slope_1e_3_to_1e_4":0.5540428319356674,"slope_1e_4_to_1e_5":0.5540877612315405,"slope_1e_5_to_1e_6":0.5540898799753551},{"xa":0.1,"R":20.0,"n":960.0,"T":0.37255169470908334,"prompt":0.025064104671491783,"P_DE":0.37153158457377644,"P_sphere":0.24912545433871913,"P_flat":0.3859986214552126,"P_log_mu":0.24911973001085075,"W_DE":0.06673698995981014,"W_sphere":0.05000771672428872,"W_flat":0.06673292816299081,"W_log_mu":0.050007831560763494,"DE_rebound":0.006307054050337824,"a":0.12919890517112695,"gamma":0.4341929207802208,"P_gap_1e_1":0.001119082400735754,"P_gap_1e_2":4.224131156944955e-05,"P_gap_1e_3":1.5566402302135869e-06,"P_gap_1e_4":5.7279869449678134e-08,"P_gap_1e_5":2.104937278738877e-09,"P_gap_1e_6":7.470472156933023e-11,"slope_1e_1_to_1e_2":0.4137482441142468,"slope_1e_2_to_1e_3":0.4329765962626255,"slope_1e_3_to_1e_4":0.43413507035762144,"slope_1e_4_to_1e_5":0.43419479937653316,"slope_1e_5_to_1e_6":0.43419746937161463},{"xa":0.1,"R":50.0,"n":960.0,"T":0.37255169470908334,"prompt":0.009949496237691924,"P_DE":0.34923121164140347,"P_sphere":0.2014524038415998,"P_flat":0.3604083510134781,"P_log_mu":0.20144682108221879,"W_DE":0.05510137977379681,"W_sphere":0.03673984499687377,"W_flat":0.05521280529931116,"W_log_mu":0.03673972649374835,"DE_rebound":0.0029598097376085652,"a":0.051679562068450785,"gamma":0.3301616299869481,"P_gap_1e_1":0.001333580826043443,"P_gap_1e_2":6.394707038623097e-05,"P_gap_1e_3":2.995139926062407e-06,"P_gap_1e_4":1.4004296367365497e-07,"P_gap_1e_5":6.534235031544823e-09,"P_gap_1e_6":2.9186750916567536e-10,"slope_1e_1_to_1e_2":0.3096478975968817,"slope_1e_2_to_1e_3":0.32873146407694476,"slope_1e_3_to_1e_4":0.3300684366693667,"slope_1e_4_to_1e_5":0.33015762671700477,"slope_1e_5_to_1e_6":0.33016331755659145},{"xa":0.16,"R":6.0,"n":960.0,"T":0.26588178194636014,"prompt":0.08479510490819597,"P_DE":0.314169105541962,"P_sphere":0.24884608196429692,"P_flat":0.32712066845731647,"P_log_mu":0.2488395685939805,"W_DE":0.08661771979305244,"W_sphere":0.07227521168636009,"W_flat":0.0852022937289445,"W_log_mu":0.07227549420622925,"DE_rebound":0.013622403560030305,"a":0.3367404273554421,"gamma":0.6140890883382314,"P_gap_1e_1":0.001098561738925691,"P_gap_1e_2":2.8238886132954577e-05,"P_gap_1e_3":6.901433965751225e-07,"P_gap_1e_4":1.6789435535261132e-08,"P_gap_1e_5":4.0804251680199637e-10,"P_gap_1e_6":9.686600074791174e-12,"slope_1e_1_to_1e_2":0.5742846189259825,"slope_1e_2_to_1e_3":0.6104884674641307,"slope_1e_3_to_1e_4":0.6137689253763083,"slope_1e_4_to_1e_5":0.6140674895865139,"slope_1e_5_to_1e_6":0.6140979892965008},{"xa":0.3,"R":2.0,"n":960.0,"T":0.11612793842794922,"prompt":0.2617588469883301,"P_DE":0.16978923613202657,"P_sphere":0.13983555015170923,"P_flat":0.1587248454336576,"P_log_mu":0.13982587928601675,"W_DE":0.09346987728509837,"W_sphere":0.07378961042867804,"W_flat":0.07960747871981055,"W_log_mu":0.07378908143342866,"DE_rebound":0.027368806265911982,"a":1.205979252324434,"gamma":1.100131461729343,"P_gap_1e_1":0.0003147731848284781,"P_gap_1e_2":2.8179879778222664e-06,"P_gap_1e_3":2.2661424638710266e-08,"P_gap_1e_4":1.8016640941945592e-10,"P_gap_1e_5":1.4305820890285707e-12,"P_gap_1e_6":1.126866230698718e-14,"slope_1e_1_to_1e_2":1.023637464552237,"slope_1e_2_to_1e_3":1.0920460079399819,"slope_1e_3_to_1e_4":1.099344662382972,"slope_1e_4_to_1e_5":1.1001030268636391,"slope_1e_5_to_1e_6":1.100198659253917},{"xa":0.3,"R":5.0,"n":960.0,"T":0.11612793842794922,"prompt":0.09556647563239895,"P_DE":0.14891741457868657,"P_sphere":0.12530138978907024,"P_flat":0.15917162456193346,"P_log_mu":0.12529604139917538,"W_DE":0.07107902005525757,"W_sphere":0.05812747189827994,"W_flat":0.0675358527125055,"W_log_mu":0.058127393974752084,"DE_rebound":0.0181462657415572,"a":0.48239170092977357,"gamma":0.7127634107705993,"P_gap_1e_1":0.000893145319807141,"P_gap_1e_2":1.8954919815442293e-05,"P_gap_1e_3":3.707141003555883e-07,"P_gap_1e_4":7.189066979077623e-09,"P_gap_1e_5":1.3924361170877428e-10,"P_gap_1e_6":2.6464415615305595e-12,"slope_1e_1_to_1e_2":0.650164337185666,"slope_1e_2_to_1e_3":0.706297161881666,"slope_1e_3_to_1e_4":0.7121228663965069,"slope_1e_4_to_1e_5":0.7127121492887323,"slope_1e_5_to_1e_6":0.7127757619516517},{"xa":0.3,"R":50.0,"n":960.0,"T":0.11612793842794922,"prompt":0.00914178612679406,"P_DE":0.12189770235060227,"P_sphere":0.07390647577666498,"P_flat":0.13173168076333042,"P_log_mu":0.07390441798737724,"W_DE":0.041229581239284996,"W_sphere":0.027770913932396835,"W_flat":0.04205096436931732,"W_log_mu":0.027770690176204704,"DE_rebound":0.0026522434812502604,"a":0.04823917009297735,"gamma":0.3240550997951255,"P_gap_1e_1":0.0018122017880411862,"P_gap_1e_2":9.214186589910474e-05,"P_gap_1e_3":4.400304021868652e-06,"P_gap_1e_4":2.0877971245062074e-07,"P_gap_1e_5":9.879404327696585e-09,"P_gap_1e_6":4.4725657495537284e-10,"slope_1e_1_to_1e_2":0.2707558096202962,"slope_1e_2_to_1e_3":0.31863116918250967,"slope_1e_3_to_1e_4":0.3235181218294856,"slope_1e_4_to_1e_5":0.3240031203794662,"slope_1e_5_to_1e_6":0.32405157768162063}];
+'use strict';
+const get = id=>document.getElementById(id);
+const all = query=>[...document.querySelectorAll(query)];
+const text = (id, value)=>{get(id).textContent=value};
+const pct=(value,digits=2)=> (100*value).toFixed(digits)+'%';
+const f = (v,d=2)=>Number(v).toFixed(d);
+const scan = records.filter(r=>r.xa===0.1);
+const teal='#006e67', rust='#ac4a1d', purple='#6f5798';
+function pick(id,value){
+  get(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.val===String(value))));
+}
+function buttons(id, change){
+  get(id).addEventListener('click',ev=>{
+    const b=ev.target.closest('button');
+    if(!b)return;
+    pick(id,b.dataset.val);
+    change(b.dataset.val);
+  });
+}
+function cone(){
+  const theta=+get('angle').value, k=+get('energy').value;
+  const E=35*Math.pow(10,k/100), R=+get('ratio').value;
+  const rad=Math.PI/180, h=Math.asin(Math.sqrt(Math.max(0,(1-35/E)/R)));
+  const b=Math.cos(h), one=(1-b)/2, threshold=h/rad;
+  const excess=E-35-R*E*Math.sin(theta*rad)**2;
+  const left=174-118*b, right=174+118*b, dh=118*Math.sin(h);
+  get('caps').innerHTML='<rect x="52" y="29" width="'+(left-52)+'" height="240" fill="#f0a366"/>'+
+    '<rect x="'+right+'" y="29" width="123" height="240" fill="#f0a366"/>';
+  get('rays').innerHTML=h>1e-8?[left,right].map(x=>'<path d="M'+x+' '+(149-dh)+' L174 149 '+x+' '+(149+dh)+'Z"/>').join(''):'';
+  get('velocity').setAttribute('transform','rotate('+(-theta)+' 174 149)');
+  get('pitchArc').setAttribute('d','M213 149 A39 39 0 0 0 '+(174+39*Math.cos(theta*rad))+' '+(149-39*Math.sin(theta*rad)));
+  text('ang',theta+'°');text('eng',f(E,E>999?0:1)+' keV');text('rat',f(R,1));
+  const eq=Math.abs(excess)<1e-8;
+  const status=k===0?'损失锥已经闭合':eq?'恰好落在边界上':excess>0?'可以从'+(theta<90?'右端':'左端')+'逃逸':'途中折返';
+  get('verdict').classList.toggle('bad',excess>1e-8);
+  const reason=k===0?'即使沿着磁场飞，动能也只够抵消势垒。':
+    '半角 '+f(threshold,2)+'°。'+(eq?'平行动能恰好用尽。':excess>0?'穿过镜喉后还剩 '+f(excess,1)+' keV 平行动能。':'要穿过镜喉，还差 '+f(-excess,1)+' keV。');
+  get('verdict').innerHTML='<b>'+status+'</b>'+reason;
+  get('ruler').firstElementChild.style.width=pct(b,6);
+  get('boundL').style.left=pct(one,6);get('boundR').style.left=pct(1-one,6);
+  text('leftPart',pct(one));text('rightPart',pct(one));text('midPart',pct(b));
+  text('bothCaps','上图条件下，若方向各向同性，两端合计 '+pct(2*one)+'。各项单独四舍五入。');
+  pick('energies',k);
+}
+['angle','energy','ratio'].forEach(id=>get(id).addEventListener('input',cone));
+buttons('energies',v=>{get('energy').value=v;cone()});
+get('coneReset').onclick=()=>{get('angle').value=20;get('energy').value=200;get('ratio').value=5;cone()};
+cone();
+
+function label(x,y,content,anchor='middle',color='#516770',size=13){
+  return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'" fill="'+color+'">'+content+'</text>';
+}
+function line(x,y,x2,y2,color='#dce5e2',style=''){
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" '+style+'/>';
+}
+function poly(values, color, dash='',stroke=2.55){
+  return '<polyline points="'+values.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+stroke+'" stroke-dasharray="'+dash+'" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+function dot(x,y,key,c,r){
+  if(key==='DE')return '<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" fill="'+c+'" stroke="white" stroke-width="1.2"/>';
+  if(key==='flat')return '<path d="M'+x+' '+(y-r-1)+'l'+(r+1)+' '+(r+1)+' '+(-r-1)+' '+(r+1)+' '+(-r-1)+' '+(-r-1)+'Z" fill="'+c+'" stroke="white" stroke-width=".8"/>';
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.3"/>';
+}
+let metric='P', selected=5, tipRatio=5;
+['scanR','tipR'].forEach(id=>{
+  get(id).innerHTML=scan.map(d=>'<button data-val="'+d.R+'">'+d.R+'</button>').join('');
+  pick(id,5);
+});
+function chart(){
+  const el=get('lineChart'), w=Math.max(220,el.clientWidth), H=w<470?249:298;
+  const low=metric==='P'?0.15:0, high=metric==='P'?.50:.15, flat=get('flat').checked;
+  const dx=40, end=w-18, yBottom=H-39, Y=v=>yBottom-(yBottom-24)*(v-low)/(high-low);
+  const X=n=>dx+(end-dx)*Math.log(n/2)/Math.log(25);
+  el.setAttribute('viewBox','0 0 '+w+' '+H);
+  let svg='<title>途中损失占初生'+(metric==='P'?'粒子总数':'总动能')+'的比例</title>';
+  for(let t=Math.round(low*100);t<=high*100+.01;t+=metric==='P'?5:3){
+    const y=Y(t/100);
+    svg+=line(dx,y,end,y)+label(dx-7,y+4,t+'%','end','#516770',12);
+  }
+  svg+=line(X(selected),23,X(selected),yBottom,'#6f8888','stroke-dasharray="4 4"');
+  for (const d of scan) svg+=label(X(d.R),yBottom+23,d.R,'middle',selected===d.R?teal:'#53616c',selected===d.R?16:13);
+  const keys=[['sphere',teal,''],['DE',rust,'7 5']];
+  if(flat)keys.push(['flat',purple,'1.5 5']);
+  keys.forEach(([key,c,dash])=>{
+    const points=scan.map(d=>[X(d.R),Y(d[metric+'_'+key])]);
+    svg+=poly(points,c,dash);
+    points.forEach(([x,y],i)=>{svg+=dot(x,y,key,c,scan[i].R===selected?6:4.2)});
+  });
+  scan.forEach((d,i)=>{
+    const x=X(d.R), left=i?(x+X(scan[i-1].R))/2:0, right=i<4?(x+X(scan[i+1].R))/2:w;
+    const hint=keys.map(([key])=>(key==='sphere'?'球面方程':key==='DE'?'论文近似':'角度更新')+' '+pct(d[metric+'_'+key])).join('，');
+    svg+='<rect x="'+left+'" y="14" width="'+(right-left)+'" height="'+(H-14)+'" fill="transparent" style="cursor:pointer" data-r="'+d.R+'"><title>镜比 '+d.R+'，'+hint+'</title></rect>';
+  });
+  el.innerHTML=svg;
+  const d=scan.find(d=>d.R===selected), p=d[metric+'_sphere'], q=d[metric+'_DE'];
+  get('readout').innerHTML='镜比 '+d.R+' 时，球面方程 <b>'+pct(p)+'</b>，论文近似 <b class="de">'+pct(q)+'</b>'+(flat?'，角度更新 <b class="flat">'+pct(d[metric+'_flat'])+'</b>':'')+'。<br>论文近似比球面方程高 <strong>'+f((q-p)*100)+' 个百分点</strong>，相对于球面结果高 '+pct(q/p-1,1)+'。';
+  pick('scanR',selected);
+}
+get('lineChart').addEventListener('click',e=>{
+  const target=e.target.closest('[data-r]'); if(target){selected=+target.dataset.r;chart()}
+});
+buttons('scanR',v=>{selected=+v;chart()});
+buttons('metric',v=>{metric=v;chart()});
+get('flat').onchange=chart;
+
+const proofRow=scan.find(r=>r.R===50);
+const b0=1-proofRow.prompt, H0=-Math.log1p(-b0*b0), budget=2*b0*proofRow.T;
+function M(y){return 2*y+(1-y)*Math.log1p(-y)-(1+y)*Math.log1p(y)}
+function bound(){
+  const p=+get('trial').value/100, D=Math.max(0,H0*p-M(b0)+M(b0-p)), bad=D>budget;
+  text('trialP',pct(p));text('need',f(D,5));text('allow',f(budget,5));
+  get('minBar').style.width=pct(D/1.12);get('maxBar').style.width=pct(budget/1.12);
+  for(const id of ['minBar','boundVerdict'])get(id).classList.toggle('bad',bad);
+  text('boundVerdict',bad?'排除这个数。即使做最有利的分配，仍然差 '+f(D-budget,5)+'。':'没有超过上界。还需要求解球面方程才能确定实际比例。');
+  pick('trialCases',+get('trial').value);
+}
+buttons('trialCases',v=>{get('trial').value=v;bound()});
+get('trial').oninput=bound;bound();
+function shape(){
+  const d=scan.find(r=>r.R===tipRatio), g=d.gamma;
+  const el=get('shape'), w=Math.max(200,el.clientWidth), h=222;
+  el.setAttribute('viewBox','0 0 '+w+' '+h);
+  const X=x=>32+(w-46)*x,Y=y=>h-43-(h-77)*y;
+  let svg=label(4,15,'相对谱高','start')+label(w-2,h-1,'相对能差','end');
+  [0,.5,1].forEach(x=>{
+    svg+=line(32,Y(x),w-14,Y(x))+label(25,Y(x)+4,x,'end','#526c72',12);
+    svg+=label(X(x),h-24,x,'middle','#526c72',12);
+  });
+  svg+=line(32,Y(1),32,Y(0));
+  svg+=poly([[X(0),Y(0)],[X(1),Y(1)]],'#839099','5 5',1.7);
+  const curve=Array.from({length:150},(_,i)=>{const x=(i/149)**4;return [X(x),Y(x**g)]});
+  svg+=poly(curve,teal);
+  el.innerHTML=svg;
+  text('gamma',f(g,5));
+  text('slopeText','数值斜率 '+f(d.slope_1e_5_to_1e_6,5)+'。'+(g>1?'靠近零点时，切线逐渐变平。':'靠近零点时，曲线越来越陡，谱高仍然趋于零。'));
+  text('half','若幂律成立，紧靠端点的能窗宽度减半，窗口里的粒子数将约为原来的 '+pct(Math.pow(.5,1+g),1)+'。');
+  pick('tipR',tipRatio);
+}
+buttons('tipR',v=>{tipRatio=+v;shape()});
+get('other').querySelector('tbody').innerHTML=records.filter(d=>d.xa!==.1).map(d=>'<tr><td>'+ +(3500*d.xa*d.xa).toFixed(1)+'</td><td>'+d.R+'</td>'+['P_DE','P_sphere','W_DE','W_sphere'].map(k=>'<td>'+f(d[k]*100)+'</td>').join('')+'</tr>').join('');
+function fitMath(){
+  document.querySelectorAll('.equation').forEach(box=>{
+    if (!box.clientWidth) return;
+    const formula=box.querySelector('math');
+    formula.style.fontSize='';
+    const width=formula.getBoundingClientRect().width;
+    if (width > box.clientWidth) {
+      const size=parseFloat(getComputedStyle(formula).fontSize);
+      formula.style.fontSize=Math.max(13,size*(box.clientWidth-6)/width)+'px';
+    }
+  });
+}
+chart();shape();fitMath();
+if('ResizeObserver' in window){
+  let old=0;
+  new ResizeObserver(entries=>{const w=entries[0].contentRect.width;if(w!==old){old=w;chart();shape();fitMath()}}).observe(document.querySelector('main'));
+}else window.addEventListener('resize',()=>{chart();shape()});
+
+const sections=all('main section'), links=all('#nav a'), proofs=all('details');
+function track(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  get('progress').style.width=pct(Math.max(0,Math.min(1,scrollY/Math.max(1,h))),2);
+  let active=sections.filter(s=>s.getBoundingClientRect().top<=150).length-1;
+  if(scrollY>=h-5)active=sections.length-1;
+  links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+function proofButtons(){
+  const isOpen=proofs.every(d=>d.open);
+  get('allProofs').setAttribute('aria-expanded',String(isOpen));
+  text('allProofs',isOpen?'收起全部推导':'展开全部推导');
+  track();
+}
+proofs.forEach(d=>d.ontoggle=()=>{proofButtons();if(d.open)requestAnimationFrame(fitMath)});
+get('allProofs').onclick=()=>{
+  const open=proofs.some(d=>!d.open);
+  const section=sections.filter(s=>s.getBoundingClientRect().top<=120).pop();
+  const y=section?.getBoundingClientRect().top;
+  proofs.forEach(d=>d.open=open);
+  if(section)scrollBy(0,section.getBoundingClientRect().top-y);
+  proofButtons();
+};
+window.addEventListener('scroll',track,{passive:true});track();
+get('print').onclick=()=>window.print();
+window.addEventListener('beforeprint',()=>{chart();shape()});
+window.addEventListener('afterprint',()=>{chart();shape()});
+get('export').onclick=()=>{
+  const head=['势垒_keV','镜比','初生即损失占全部初生粒子','途中粒子比例_球面式10','途中粒子比例_角度式14','途中粒子比例_近似式36','途中动能占初生总动能_球面式10','途中动能占初生总动能_角度式14','途中动能占初生总动能_近似式36','候选指数','球面方程端点数值斜率','相对能差1e-7至0.1内损失占全部初生粒子'];
+  const values=records.map(d=>[+(3500*d.xa*d.xa).toFixed(1),d.R,d.prompt,d.P_sphere,d.P_flat,d.P_DE,d.W_sphere,d.W_flat,d.W_DE,d.gamma,d.slope_1e_5_to_1e_6,d.P_gap_1e_1]);
+  const csv=[head,...values].map(row=>row.join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='磁镜九组复算数据.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2500);
+};
+</script>
+</body></html>

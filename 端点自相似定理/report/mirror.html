@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>当磁镜损失锥逐渐闭合</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">html { color: #1a3144; background: #f6f7f6; font-size: 17px; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; max-width: 970px; line-height: 1.88; margin: 0 auto; padding: 2.6rem 5vw 5rem; background: white; }
+header { border-top: 5px solid #006c70; border-bottom: 1px solid #bfcccb; padding: 2rem 0 1.4rem; margin-bottom: 2rem; }
+h1, h2 { color: #112e42; line-height: 1.5; }
+h1 { font-size: 1.58rem; margin-top: 3.2rem; border-top: 2px solid #006c70; padding-top: 1.2rem; }
+h1.title { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0; padding: 0; border: 0; }
+h2 { margin: 1.8rem 0 .6rem; font-size: 1.17rem; color: #006669; }
+.subtitle, .date { margin: .3rem 0; font-size: .94rem; color: #4b6372; }
+p { margin: .7rem 0 1rem; }
+strong { color: #112e42; }
+a { color: #00686b; text-decoration: underline; text-decoration-color: #85b7b6; text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:hover { color: #aa451a; }
+figure { margin: 1.2rem auto; }
+img { display: block; width: 100%; max-width: 910px; height: auto; margin: auto; }
+figcaption { font-size: .86rem; text-align: center; color: #486173; }
+table { border-collapse: collapse; width: 100%; line-height: 1.65; font-size: .91rem; margin: 1.2rem 0 1.5rem; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid #d8e1df; padding: .54rem .72rem; vertical-align: top; }
+th { background-color: #e2efee; color: #15434b; }
+tbody tr:nth-child(even) { background-color: #f6f9f9; }
+math { font-family: "Cambria Math", "STIX Two Math", math; }
+math[display="block"] { font-size: 1.1em; padding: .6em; overflow-x: auto; overflow-y: hidden; margin: .8em auto; }
+pre { padding: 1rem; background: #f0f5f5; overflow: auto; line-height: 1.5; font-size: .9rem; }
+@media (max-width: 760px) { html { font-size: 15px; } body { padding: 1rem; } table { display: block; overflow-x: auto; } td { min-width: 5em; } }
+@media print { body { max-width: none; padding: 0; font-size: 10.5pt; } figure, tr, math { break-inside: avoid; } h1, h2 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">当磁镜损失锥逐渐闭合</h1>
+<p class="subtitle">快离子的首次逃逸、球面几何与损失谱的端点</p>
+<p class="date">2026 年 12 月 13 日</p>
+</header>
+<p><strong>核心问题</strong>　一个初始被俘获的离子在碰撞中逐渐慢化，速度方向也不断改变。它能在逃逸通道关闭前进入损失锥吗？如果能，它第一次进入损失锥时还剩多少动能？</p>
+<p>下文区分可直接证明的结论、计算检验和待证明的渐近猜想。式号
+(3)、(10)、(14) 均指 <a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf">Mesa
+Dame、Ochs 和 Fisch，Physics Letters A
+552，130631（2025）</a>。该文已经计算了慢化损失谱，讨论了近端的近似失效。本文只核对其印刷公式，不推断作者实际程序的实现。</p>
+<h1 id="如何给每个粒子记账">1　如何给每个粒子记账</h1>
+<p>轴对称方阱磁镜的中面磁场为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>m</mi></msub><annotation encoding="application/x-tex">B_m</annotation></semantics></math>，端部磁场为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>e</mi></msub><annotation encoding="application/x-tex">B_e</annotation></semantics></math>，镜比
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><msub><mi>B</mi><mi>e</mi></msub><mi>/</mi><msub><mi>B</mi><mi>m</mi></msub><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R=B_e/B_m&gt;1</annotation></semantics></math>。设端部与中面的有效势能差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Phi&gt;0</annotation></semantics></math>，可以包含离心和双极电势的贡献。把中面动能记为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>，俯仰角记为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\mu=\cos\theta</annotation></semantics></math>。这里
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+指俯仰角余弦，磁矩另记为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℳ</mi><annotation encoding="application/x-tex">\mathcal M</annotation></semantics></math>。</p>
+<p>假定在两次碰撞之间能量和第一绝热不变量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℳ</mi><mo>=</mo><msub><mi>E</mi><mo>⟂</mo></msub><mi>/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">\mathcal M=E_\perp/B</annotation></semantics></math>
+守恒。端部平行动能应为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mo>∥</mo><mo>,</mo><mi>e</mi></mrow></msub><mo>=</mo><mi>E</mi><mo>−</mo><mi mathvariant="normal">Φ</mi><mo>−</mo><mi>R</mi><mi>E</mi><msup><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ E_{\parallel,e}=E-\Phi-RE\sin^2\theta .
+</annotation></semantics></math></p>
+<p>若右端为负，粒子到不了端部。若右端为正，粒子方向在某一极的损失锥内。对于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>&gt;</mo><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">E&gt;\Phi</annotation></semantics></math>，两锥的半角为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>，俘获带为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>h</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mi>/</mi><mi>E</mi></mrow><mi>R</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>μ</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>h</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \sin^2 h=\frac{1-\Phi/E}{R},\qquad |\mu|&lt;b(E)=\cos h .
+</annotation></semantics></math></p>
+<p>因此在中面速度空间，逃逸条件等价于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>v</mi><mo>∥</mo><mn>2</mn></msubsup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msubsup><mi>v</mi><mo>⟂</mo><mn>2</mn></msubsup><mo>&gt;</mo><mn>2</mn><mi mathvariant="normal">Φ</mi><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">v_\parallel^2-(R-1)v_\perp^2&gt;2\Phi/m</annotation></semantics></math>。固定能量的粒子位于一个球面上，球面的两块极冠对应逃逸。对各向同性分布，初生即损失的比例为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1-b(E_0)</annotation></semantics></math>。经过散射与选择性损失后，剩余粒子的分布一般不再各向同性，不能继续用立体角比例代替损失概率。若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Phi=0</annotation></semantics></math>，锥角固定，下面的闭锥机制不再适用。参见<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=2">原文第
+2–3 节</a>。</p>
+<p>先假设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>E</mi><mi>/</mi><mi>d</mi><mi>t</mi><mo>=</mo><mi>−</mi><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dE/dt=-g(E)&lt;0</annotation></semantics></math>，忽略能量扩散，首次入锥即移除。初始总数归一为
+1。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(E)</annotation></semantics></math>
+是粒子群慢化到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+时仍未越界的比例。由于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+随时间减少，损失密度为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>S</mi></mrow><mrow><mi>d</mi><mi>E</mi></mrow></mfrac><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>1</mn></msub><mo>,</mo><msub><mi>E</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mi mathvariant="normal">Φ</mi><mo>&lt;</mo><msub><mi>E</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>E</mi><mn>2</mn></msub><mo>≤</mo><msub><mi>E</mi><mn>0</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ J(E)=\frac{dS}{dE}\ge0,\qquad
+ P_{\mathrm{slow}}(E_1,E_2)=S(E_2)-S(E_1),\quad \Phi&lt;E_1&lt;E_2\le E_0 .
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(E_0)</annotation></semantics></math>
+从初生即损失之后开始计。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+的积分等于慢化途中损失的份额，除以该份额才是条件概率密度。越界时的中面动能和端部动能有势能差。真实的到达时间、端部能谱及能量沉积还涉及有限飞行时间、回散射和场分布。</p>
+<h1 id="为什么少一项会系统性地高估逃逸">2　为什么少一项会系统性地高估逃逸</h1>
+<p>按<a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=4">原文第
+4 页式 (10)–(14)</a>，沿单能壳，按
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>μ</mi></mrow><annotation encoding="application/x-tex">d\mu</annotation></semantics></math>
+计的未损失粒子密度为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>。角向方程为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>f</mi><mo>=</mo><mi>ν</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>∂</mi><mi>μ</mi></msub><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>μ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><msub><mi>∂</mi><mi>μ</mi></msub><mi>f</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>ν</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mrow><mi>θ</mi><mi>θ</mi></mrow></msub><mo>+</mo><mrow><mi mathvariant="normal">cot</mi><mo>⁡</mo></mrow><mi>θ</mi><mspace width="0.167em"></mspace><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \partial_t f=\nu(E)\partial_\mu[(1-\mu^2)\partial_\mu f]
+ =\nu(E)(f_{\theta\theta}+\cot\theta\,f_\theta).
+</annotation></semantics></math></p>
+<p>右边是球面上的轴对称 Laplace 算子。投影到角度时按
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">d\theta</annotation></semantics></math>
+的密度为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">f\sin\theta</annotation></semantics></math>。正确的
+Itô 过程满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>θ</mi><mo>=</mo><mi>ν</mi><mrow><mi mathvariant="normal">cot</mi><mo>⁡</mo></mrow><mi>θ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msqrt><mrow><mn>2</mn><mi>ν</mi></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">d\theta=\nu\cot\theta\,dt+\sqrt{2\nu}\,dW</annotation></semantics></math>。直接累加式
+(14) 的标量零均值角增量只保留后一项。<a href="https://arxiv.org/pdf/1603.00524#page=3">Komarov 等，式
+(3)–(4)</a> 也展示了这一坐标变换。各向同性下
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+均匀、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+不均匀，是最简便的自检。</p>
+<h2 id="命题一-存活率与累计损失动能的排序">命题一　存活率与累计损失动能的排序</h2>
+<p>假定两模型有相同的初态、相同的确定性慢化历程、相同的正散射率与吸收边界，分别用球面扩散和零漂移平直角扩散。则到锥闭合为止，任何时刻都有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>≥</mo><msub><mi>S</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>W</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>≤</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ S_{\mathrm{sph}}\ge S_{\mathrm{flat}},\qquad
+ W_{\mathrm{sph}}\le W_{\mathrm{flat}} .
+</annotation></semantics></math></p>
+<p>这里
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+是该时刻前已首次越界的粒子在越界瞬间的中面动能之和，按初始总动能归一。</p>
+<p><strong>证明。</strong>
+把两个半球折到一起，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>θ</mi><mo>−</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">X=|\theta-\pi/2|</annotation></semantics></math>
+为离赤道的角距离。令两过程共用同一条布朗路径，从同一个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+出发。记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>s</mi></msub><mo>,</mo><msub><mi>L</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">L_s,L_f</annotation></semantics></math>
+是只在各自
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">X=0</annotation></semantics></math>
+时增加的反射调节项。两条反射扩散满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><msub><mi>X</mi><mi>s</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><mi>ν</mi><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><msub><mi>X</mi><mi>s</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msqrt><mrow><mn>2</mn><mi>ν</mi></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>W</mi><mo>+</mo><mi>d</mi><msub><mi>L</mi><mi>s</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><msub><mi>X</mi><mi>f</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msqrt><mrow><mn>2</mn><mi>ν</mi></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>W</mi><mo>+</mo><mi>d</mi><msub><mi>L</mi><mi>f</mi></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+ dX_s &amp;=-\nu\tan X_s\,dt+\sqrt{2\nu}\,dW+dL_s,\\
+ dX_f &amp;=\sqrt{2\nu}\,dW+dL_f .
+\end{aligned}
+</annotation></semantics></math></p>
+<p>在首次触及
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo>−</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(t)=\pi/2-h(t)</annotation></semantics></math>
+前，两者差值的随机项相消。若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>s</mi></msub><mo>&gt;</mo><msub><mi>X</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">X_s&gt;X_f</annotation></semantics></math>，则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>s</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">X_s&gt;0</annotation></semantics></math>，所以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>L</mi><mi>s</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dL_s=0</annotation></semantics></math>，而
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>d</mi><msub><mi>L</mi><mi>f</mi></msub><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-dL_f\le0</annotation></semantics></math>，剩余漂移也非正。对连续有限变差差值的正部积分，得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>s</mi></msub><mo>−</mo><msub><mi>X</mi><mi>f</mi></msub><msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(X_s-X_f)_+=0</annotation></semantics></math>。在任意严格早于闭合的时间区间上，边界远离极点，随后取极限即可。</p>
+<p>于是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>s</mi></msub><mo>≥</mo><msub><mi>τ</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">\tau_s\ge\tau_f</annotation></semantics></math>，未逃逸的首达时刻记作无穷。对已在球面模型逃逸的粒子，其配对粒子在平直模型中至迟同一时刻逃逸，而
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E(t)</annotation></semantics></math>
+单调下降，所以后者越界时的能量不低。取期望即得两项排序。<strong>这不保证两个微分谱在每个能量点都按同一顺序排列。</strong>
+有能量扩散时，越界的能量排序也不能由先后顺序推出。</p>
+<h2 id="原文参数下差多少">原文参数下差多少</h2>
+<p><a href="https://w3.pppl.gov/~fisch/fischpapers/2025/MesaDame.spectrum.PLA2025.pdf#page=3">原文表
+1</a> 的 DT
+组，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">R=5</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">x_a=0.1</annotation></semantics></math>，初始
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_0=1</annotation></semantics></math>
+且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+均匀。用原文式 (10) 的慢化系数和散射率。算到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">x=0.2</annotation></semantics></math>
+即
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">E/E_0=0.04</annotation></semantics></math>，此时仍高于阈值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\Phi/E_0=0.01</annotation></semantics></math>。共同的初生即损失份额为
+10.446%。本表分母取全部出生粒子数或全部出生动能，后两列分子都排除初生即损失者。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;">仍被俘获</th>
+<th style="text-align: right;">途中已损失的粒子</th>
+<th style="text-align: right;">途中损失的中面动能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">球面，角坐标</td>
+<td style="text-align: right;">61.1613%</td>
+<td style="text-align: right;">28.3932%</td>
+<td style="text-align: right;">8.1755%</td>
+</tr>
+<tr>
+<td style="text-align: left;">球面，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+坐标</td>
+<td style="text-align: right;">61.1616%</td>
+<td style="text-align: right;">28.3929%</td>
+<td style="text-align: right;">8.1751%</td>
+</tr>
+<tr>
+<td style="text-align: left;">平直角</td>
+<td style="text-align: right;">54.7609%</td>
+<td style="text-align: right;">34.7935%</td>
+<td style="text-align: right;">9.3845%</td>
+</tr>
+</tbody>
+</table>
+<p>计算能量矩时令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>E</mi><mi>/</mi><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">u=E/E_0=x^2</annotation></semantics></math>，使用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><msub><mi>u</mi><mo>*</mo></msub><mn>1</mn></msubsup><mi>u</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>S</mi><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>u</mi><mo>*</mo></msub><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msubsup><mo>∫</mo><msub><mi>u</mi><mo>*</mo></msub><mn>1</mn></msubsup><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\int_{u_*}^1 u\,dS=S(1)-u_*S(u_*)-\int_{u_*}^1 S(u)\,du</annotation></semantics></math>，避免直接数值微分。平直角模型对该项高估约
+14.8%，相对于全部初始动能差约 1.21 个百分点。结论限于上述简化模型。<a href="../data/mirror_energy_budget.csv">网格与两套坐标的对照</a>。</p>
+<h1 id="缩小的极冠为什么引出幂律">3　缩小的极冠为什么引出幂律</h1>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>,</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">g,\nu</annotation></semantics></math>
+在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>
+附近光滑且严格为正。用剩余的无量纲散射时间
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+和参数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+表示</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mi mathvariant="normal">Φ</mi><mi>E</mi></msubsup><mfrac><mrow><mi>ν</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>E</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>E</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><msup><mi>E</mi><mo>′</mo></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>a</mi><mo>=</mo><mfrac><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>4</mn><mi>R</mi><mi mathvariant="normal">Φ</mi><mi>ν</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>h</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn><mi>a</mi><mi>s</mi><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>s</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ s(E)=\int_\Phi^E\frac{\nu(E&#39;)}{g(E&#39;)}\,dE&#39;,
+ \quad a=\frac{g(\Phi)}{4R\Phi\nu(\Phi)},
+ \quad h^2=4as+O(s^2).
+</annotation></semantics></math></p>
+<p>剩余时间内的随机角位移和逃逸极冠半径都正比于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>s</mi></msqrt><annotation encoding="application/x-tex">\sqrt{s}</annotation></semantics></math>。因此按损失锥的宽度放大局部时，扩散和边界运动都留在主阶。原文第
+7
+节已指出慢变边界近似在末段失准，另有低速碰撞系数近似的问题，两者须分开。</p>
+<h2 id="待证的完整球面命题">待证的完整球面命题</h2>
+<p>对于非负、非零的初始俘获密度，在确定性慢化和瞬时吸收条件下，猜想</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>∼</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>−</mo><mi mathvariant="normal">Φ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>γ</mi></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>C</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>γ</mi><mo>,</mo><mn>1</mn><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+ J(E)\sim C(E-\Phi)^\gamma,\quad C&gt;0,\qquad
+ U(-\gamma,1,a)=0,
+</annotation></semantics></math></p>
+<p>取最小正根。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+为 Tricomi 合流超几何函数。若成立，最后能宽
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+中损失的粒子比例约为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>ε</mi><mrow><mi>γ</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>γ</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C\varepsilon^{\gamma+1}/(\gamma+1)</annotation></semantics></math>。指数取决于端点附近的系数，振幅则保留整个慢化史的信息。</p>
+<p><strong>相似变换。</strong> 靠近任一极点，用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+表示距该极点的角距离。局部球面算子主部是二维径向扩散，平直模型是一维。用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=2,1</annotation></semantics></math>
+区分，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>d</mi></msub><annotation encoding="application/x-tex">f_d</annotation></semantics></math>
+按局部体积元
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>θ</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta^{d-1}d\theta</annotation></semantics></math>
+计。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>θ</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=\theta^2/(4s)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>d</mi></msub><mo>∼</mo><msup><mi>s</mi><mi>p</mi></msup><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f_d\sim s^p F(z)</annotation></semantics></math>。由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>s</mi><mi>/</mi><mi>d</mi><mi>t</mi><mo>=</mo><mi>−</mi><mi>ν</mi></mrow><annotation encoding="application/x-tex">ds/dt=-\nu</annotation></semantics></math>
+得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><msup><mi>F</mi><mo>″</mo></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>/</mi><mn>2</mn><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>F</mi><mo>′</mo></msup><mo>+</mo><mi>p</mi><mi>F</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ zF&#39;&#39;+(d/2-z)F&#39;+pF=0,\qquad F(a)=0 .
+</annotation></semantics></math></p>
+<p>舍去远处指数增长解，则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>∝</mo><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>p</mi><mo>,</mo><mi>d</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F\propto U(-p,d/2,z)</annotation></semantics></math>。损失谱要乘上吸收边界的面积因子再取法向导数，故
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>∝</mo><msup><mi>h</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>∂</mi><mi>θ</mi></msub><msub><mi>f</mi><mi>d</mi></msub><msub><mo stretchy="false" form="prefix">|</mo><mi>h</mi></msub><mo>∝</mo><msup><mi>s</mi><mrow><mi>p</mi><mo>+</mo><mi>d</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">J\propto h^{d-1}\partial_\theta f_d|_h\propto s^{p+d/2-1}</annotation></semantics></math>。利用
+<a href="https://dlmf.nist.gov/13.2">Kummer
+变换</a>，两种模型的通量指数满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>γ</mi><mi>s</mi></msub><mo>,</mo><mn>1</mn><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>γ</mi><mi>f</mi></msub><mo>,</mo><mn>3</mn><mi>/</mi><mn>2</mn><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ U(-\gamma_s,1,a)=0,\qquad U(-\gamma_f,3/2,a)=0.
+</annotation></semantics></math></p>
+<p>注意平直模型通量的指数比它的密度指数少
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>。这正是忽略球面测度会改变预测的地方。</p>
+<p><strong>极限算子的根有严格排序。</strong> 在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>&gt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">z&gt;a</annotation></semantics></math>，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>b</mi></msub><mo>=</mo><mi>z</mi><msub><mi>∂</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>∂</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">L_b=z\partial_{zz}+(b-z)\partial_z</annotation></semantics></math>，权
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>b</mi></msub><mo>=</mo><msup><mi>z</mi><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>z</mi></mrow></msup></mrow><annotation encoding="application/x-tex">w_b=z^{b-1}e^{-z}</annotation></semantics></math>。其
+Dirichlet 主函数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>b</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\phi_b&gt;0</annotation></semantics></math>
+满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>L</mi><mi>b</mi></msub><msub><mi>ϕ</mi><mi>b</mi></msub><mo>=</mo><msub><mi>γ</mi><mi>b</mi></msub><msub><mi>ϕ</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">-L_b\phi_b=\gamma_b\phi_b</annotation></semantics></math>。由散度形式从无穷反积分得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><msub><mi>w</mi><mi>b</mi></msub><msubsup><mi>ϕ</mi><mi>b</mi><mo>′</mo></msubsup><mo>=</mo><msub><mi>γ</mi><mi>b</mi></msub><msubsup><mo>∫</mo><mi>z</mi><mi>∞</mi></msubsup><msub><mi>w</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>ϕ</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">zw_b\phi_b&#39;=\gamma_b\int_z^\infty w_b(t)\phi_b(t)\,dt&gt;0</annotation></semantics></math>。若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>&gt;</mo><msub><mi>b</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">b_2&gt;b_1</annotation></semantics></math>，把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><msub><mi>b</mi><mn>1</mn></msub></msub><annotation encoding="application/x-tex">\phi_{b_1}</annotation></semantics></math>
+代入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><msub><mi>b</mi><mn>2</mn></msub></msub><annotation encoding="application/x-tex">L_{b_2}</annotation></semantics></math>
+并在权
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><msub><mi>b</mi><mn>2</mn></msub></msub><annotation encoding="application/x-tex">w_{b_2}</annotation></semantics></math>
+下与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><msub><mi>b</mi><mn>2</mn></msub></msub><annotation encoding="application/x-tex">\phi_{b_2}</annotation></semantics></math>
+取内积，即得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>γ</mi><msub><mi>b</mi><mn>1</mn></msub></msub><mo>−</mo><msub><mi>γ</mi><msub><mi>b</mi><mn>2</mn></msub></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>ϕ</mi><msub><mi>b</mi><mn>2</mn></msub></msub><mo>,</mo><msub><mi>ϕ</mi><msub><mi>b</mi><mn>1</mn></msub></msub><msub><mo stretchy="false" form="postfix">⟩</mo><msub><mi>b</mi><mn>2</mn></msub></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mn>2</mn></msub><mo>−</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>ϕ</mi><msub><mi>b</mi><mn>2</mn></msub></msub><mo>,</mo><msubsup><mi>ϕ</mi><msub><mi>b</mi><mn>1</mn></msub><mo>′</mo></msubsup><msub><mo stretchy="false" form="postfix">⟩</mo><msub><mi>b</mi><mn>2</mn></msub></msub><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(\gamma_{b_1}-\gamma_{b_2})
+\langle\phi_{b_2},\phi_{b_1}\rangle_{b_2}
+=(b_2-b_1)\langle\phi_{b_2},\phi&#39;_{b_1}\rangle_{b_2}&gt;0 .
+</annotation></semantics></math></p>
+<p>因此极限问题给出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>f</mi></msub><mo>&lt;</mo><msub><mi>γ</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\gamma_f&lt;\gamma_s</annotation></semantics></math>。</p>
+<p><strong>尚待完成的一步。</strong> 对球面方程取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>θ</mi><mi>/</mi><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=\theta/h(s)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">\tau=-\log s</annotation></semantics></math>。在固定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+区间，演化算子趋向</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>a</mi></mrow></mfrac><mo stretchy="false" form="prefix">(</mo><msub><mi>∂</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>+</mo><msup><mi>y</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mi>∂</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mi>y</mi><mn>2</mn></mfrac><msub><mi>∂</mi><mi>y</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>&gt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ L=\frac{1}{4a}(\partial_{yy}+y^{-1}\partial_y)-\frac y2\partial_y,\quad y&gt;1 .
+</annotation></semantics></math></p>
+<p>这是有吸收边界的径向 Ornstein–Uhlenbeck 算子。权为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>a</mi><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y\exp(-ay^2)</annotation></semantics></math>。要把形式推导变成定理，必须控制远离极点处的误差，在加权空间证明主模占优且系数为正，并将收敛提升到吸收边界处的导数。只在固定区间内逐点取极限不够。</p>
+<h2 id="数值与精确算例">数值与精确算例</h2>
+<p>取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">R=4</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">E_0=2\Phi</annotation></semantics></math>、常数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>,</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">g,\nu</annotation></semantics></math>，初始被俘获者按
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+均匀。直接求完整球面和标量角方程，保留真实的反正弦边界。1200
+个角网格，对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi mathvariant="normal">Φ</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(E-\Phi)/\Phi=10^{-5}</annotation></semantics></math>
+至
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>
+求对数斜率。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></th>
+<th style="text-align: right;">球面预测</th>
+<th style="text-align: right;">球面计算</th>
+<th style="text-align: right;">平直预测</th>
+<th style="text-align: right;">平直计算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.327209</td>
+<td style="text-align: right;">0.327213</td>
+<td style="text-align: right;">0.136042</td>
+<td style="text-align: right;">0.136058</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.547233</td>
+<td style="text-align: right;">0.547242</td>
+<td style="text-align: right;">0.332178</td>
+<td style="text-align: right;">0.332205</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">0.841961</td>
+<td style="text-align: right;">0.841986</td>
+<td style="text-align: right;">0.614247</td>
+<td style="text-align: right;">0.614310</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.000000</td>
+<td style="text-align: right;">1.000042</td>
+<td style="text-align: right;">0.768598</td>
+<td style="text-align: right;">0.768692</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../data/mirror_slope_comparison.csv">对照数据</a>。这是检验极限的人工参数，不代表原文的
+DT 算例。</p>
+<p><strong>一个可逐项验证的特例。</strong> 取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">R=3/2</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>6</mn><mi>ν</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">g(E)=6\nu(E)E</annotation></semantics></math>，则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1</annotation></semantics></math>。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><msup><mi>μ</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">P_2(\mu)=(3\mu^2-1)/2</annotation></semantics></math>，在俘获区内取</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>,</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mi>E</mi><mi mathvariant="normal">Φ</mi></mfrac><msub><mi>P</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi mathvariant="normal">Φ</mi><mi>/</mi><mi>E</mi></mrow><mn>3</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ f(E,\mu)=1-\frac E\Phi P_2(\mu),\qquad b^2=\frac{1+2\Phi/E}{3}.
+</annotation></semantics></math></p>
+<p>因为角算子作用在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>2</mn></msub><annotation encoding="application/x-tex">P_2</annotation></semantics></math>
+上给出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>6</mn><msub><mi>P</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">-6P_2</annotation></semantics></math>，而
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mi>/</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">P_2(b)=\Phi/E</annotation></semantics></math>，故演化方程和移动零边界精确成立。该初态特意选取，非均匀。按正半区未归一质量计算，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>b</mi></msubsup><mi>f</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>μ</mi><mo>=</mo><mfrac><mi>E</mi><mi mathvariant="normal">Φ</mi></mfrac><msup><mi>b</mi><mn>3</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><mi>d</mi><mi>N</mi></mrow><mrow><mi>d</mi><mi>E</mi></mrow></mfrac><mo>=</mo><mfrac><mi>b</mi><mrow><mn>3</mn><mi mathvariant="normal">Φ</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mi mathvariant="normal">Φ</mi><mi>E</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ N(E)=\int_0^{b}f\,d\mu=\frac E\Phi b^3,\qquad
+ \frac{dN}{dE}=\frac b{3\Phi}\left(1-\frac\Phi E\right).
+</annotation></semantics></math></p>
+<p>谱端确为一次幂，与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>z</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">U(-1,1,z)=z-1</annotation></semantics></math>
+相符。独立网格计算在六个十倍能差点的最大相对通量误差，从 300、600 到
+1200 网格依次为
+0.314%、0.078%、0.019%。一个精确特例不能代替一般性证明。</p>
+<h1 id="为什么能量扩散再小也值得单独问">4　为什么能量扩散再小也值得单独问</h1>
+<p>若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>E</mi><mi>E</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_{EE}&gt;0</annotation></semantics></math>，能量可向两个方向走，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mi>d</mi><mi>S</mi><mi>/</mi><mi>d</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">J=dS/dE</annotation></semantics></math>
+的单调慢化解释不再适用。此时应该计算首次越界分布，即对吸收边界的概率流按能量积分分箱。以下只讨论近端无源、占据密度在俘获侧为正、稳态或时间积分问题。假定在极点的光滑局部坐标
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>,</mo><mi mathvariant="bold-italic">𝒚</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(E,\mathbf y)</annotation></semantics></math>
+中扩散张量一致正定、系数和边界足够光滑，且吸收面上为零。</p>
+<p>在球面极点的切平面上
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒚</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathbf y\in\mathbb R^2</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi mathvariant="bold-italic">𝒚</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">r=|\mathbf y|</annotation></semantics></math>。边界局部满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mi mathvariant="normal">Φ</mi><mrow><mn>1</mn><mo>−</mo><mi>R</mi><msup><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>r</mi></mrow></mfrac><mo>=</mo><mi mathvariant="normal">Φ</mi><mo>+</mo><mi>R</mi><mi mathvariant="normal">Φ</mi><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>r</mi><mn>4</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ E_b(r)=\frac{\Phi}{1-R\sin^2 r}
+       =\Phi+R\Phi r^2+O(r^4).
+</annotation></semantics></math></p>
+<p>由 <a href="https://mathworld.wolfram.com/HopfBoundaryPointLemma.html">Hopf
+边界点引理</a>，上述条件下光滑尖端的单位面积外向通量有正的有限极限。将周向面积元
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>φ</mi></mrow><annotation encoding="application/x-tex">r\,dr\,d\varphi</annotation></semantics></math>
+按
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>E</mi><mi>b</mi></msub><mo>∼</mo><mn>2</mn><mi>R</mi><mi mathvariant="normal">Φ</mi><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">dE_b\sim 2R\Phi r\,dr</annotation></semantics></math>
+换元，得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>D</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="normal">Φ</mi><mo>+</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">J_D(\Phi^+)</annotation></semantics></math>
+有限且为正。此结论限定在固定正扩散系数，不能推出该极限对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mrow><mi>E</mi><mi>E</mi></mrow></msub><annotation encoding="application/x-tex">D_{EE}</annotation></semantics></math>
+一致。若另行定义只有一维平直角且极点偶延拓的扩散对照，面积元少一个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>，可出现可积的逆平方根尖峰。原论文式
+(14) 没有能量扩散，此对照属于额外模型。</p>
+<p>现在可以准确提出最想解决的问题。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><msub><mi>D</mi><mrow><mi>E</mi><mi>E</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\delta=D_{EE}(\Phi)/g(\Phi)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">X=(E-\Phi)/\delta</annotation></semantics></math>。对于高能注入、低能移除且没有显著热返流时，能否证明端点附近有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>D</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>∼</mo><mi>C</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>γ</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>δ</mi><mi>γ</mi></msup><msub><mrow></mrow><mn>1</mn></msub><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>γ</mi><mo>;</mo><mn>1</mn><mo>;</mo><mi>−</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+ J_D(E)\sim C\,\Gamma(1+\gamma)\delta^\gamma
+ {}_1F_1(-\gamma;1;-X)
+</annotation></semantics></math></p>
+<p>并确定误差随系数变化、源项和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+的范围？这正是连接幂律与非零平台的候选公式。<a href="index.html#mirror">前次笔记</a>有抛物坐标推导和<a href="../data/mirror_global.csv">有限能区数值检验</a>。真实装置必须另查有限逃逸时间、回散射以及低能碰撞模型。原文
+DT 示例中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">x_a=0.1</annotation></semantics></math>
+时按高能碰撞系数估得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>/</mi><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">\delta/\Phi</annotation></semantics></math>
+约 0.43，不能把它当作弱扩散验证。</p>
+<h1 id="前作边界与复算">5　前作边界与复算</h1>
+<p><a href="https://arxiv.org/pdf/1709.08923">Alili 与 Matsumoto</a>
+已研究 Bessel 过程的平方根收缩边界。<a href="https://journals.bg.agh.edu.pl/OPUSCULA/2023.43.2/OpMath.2023.43.2.145.pdf">Hamana
+2023</a> 涉及扩张边界、径向 Ornstein–Uhlenbeck
+过程和合流超几何函数零点。把局部 Bessel
+首达公式当成全新的概率论成果会有问题。可争取的增量是完整球面与变系数的端点定理、与能量扩散的统一匹配、以及对粒子和能量矩的物理影响。尚未确认历史优先权。</p>
+<p><a href="../code/mirror_first_passage.py">新增程序</a>复用<a href="../code/mirror_operator.py">原有 DT
+计算</a>，还包含独立的对数角网格求解器和精确特例检验。在端点自相似定理目录运行以下命令，会重写本节对应的两张
+CSV 表。</p>
+<pre class="powershell"><code>python -B code/mirror_first_passage.py</code></pre>
+</body>
+</html>
