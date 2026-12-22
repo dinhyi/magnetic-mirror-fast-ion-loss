@@ -6,9 +6,12 @@
 |---|---|---|
 | 中文主稿 | [物理问题、主要结果和算例](report/有限势垒磁镜中的快离子损失与镜比收益_中文主稿.md) | [主稿 HTML](report/有限势垒磁镜中的快离子损失与镜比收益_中文主稿.html) |
 | 完整底稿 | [定理、附录和数值检验](report/有限势垒磁镜中的快离子损失与镜比收益_中文底稿.md) | [底稿 HTML](report/有限势垒磁镜中的快离子损失与镜比收益_中文底稿.html) |
+| 定理 4 和定理 6 的证明审计 | [88 项逐行核对与镜比收益反例](report/定理4和定理6的证明审计.md) | [审计报告 HTML](report/定理4和定理6的证明审计.html) |
 | 定理 12 的证明审计 | [48 项逐行核对与修订依据](report/定理12的证明审计.md) | [审计报告 HTML](report/定理12的证明审计.html) |
 
-定理 12 对应主稿第 4.2 节的式 (10)。完整陈述见底稿第 6.16 节，证明见附录 O.1–O.6。审计报告按修订前后的底稿行号列出核对结果。[独立复算程序](code/checks/audit_theorem12.py) · [研究资料目录](report/README.md)
+定理 4 和定理 6 分别对应主稿式 (8) 和式 (6)，证明见底稿附录 D 和 G。主稿第 3.3 节构造了一列方阱，说明两个镜比下的损失首项都正确时，翻倍收益仍可能被大幅低估。[公式与数据复算](code/checks/audit_theorems4_6.py)
+
+定理 12 对应主稿第 4.2 节的式 (10)。完整陈述见底稿第 6.16 节，证明见附录 O.1–O.6。审计报告按修订前后的底稿行号列出核对结果。[附录 O.8 独立复算](code/checks/audit_theorem12.py) · [研究资料目录](report/README.md)
 
 在 10 米氘氚方阱的确定性慢化算例中，镜比从 50 提到 100，实际到端动能从初生总动能的 4.442% 降至 3.271%。两个镜比的飞行修正几乎相消。但在镜比 39.4 时，修正足以改变是否达到 5% 目标的判断。主稿第 5 节给出参数和数据。下表定理及图号沿用完整底稿的编号。
 
@@ -45,19 +48,22 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -B code/checks/check_release.py
+python -B code/checks/audit_theorems4_6.py
 python -B code/checks/audit_theorem12.py
 python -B code/mirror_article.py
 python -B code/mirror_second_results.py
 ~~~
 
-Linux 或 macOS 可用 `source .venv/bin/activate` 激活环境。前两项检查只读已有数据。`check_release.py` 核对论文配图、文档链接、能谱维度和二阶系数。`audit_theorem12.py` 独立计算附录 O.8 的四个理论系数，并核对 56 行方程结果和 22 个粒子模拟点。
+Linux 或 macOS 可用 `source .venv/bin/activate` 激活环境。前三项检查只读已有数据。`check_release.py` 核对论文配图、文档链接、能谱维度和二阶系数。`audit_theorems4_6.py` 用解析积分核对过渡首项，并从存档数据重新外推固定镜长的二阶系数。`audit_theorem12.py` 独立计算附录 O.8 的四个理论系数，并核对 56 行方程结果和 22 个粒子模拟点。
+
+若要额外核对定理 4 和定理 6 的五个符号恒等式，可用 `python -m pip install sympy==1.14.0` 安装可选依赖，再运行 `python -B code/checks/audit_theorems4_6.py --symbolic`。
 
 后两项会覆盖相应的输出文件。`mirror_article.py` 重建主稿图 1–3 并核算镜比翻倍收益与交点。`mirror_second_results.py` 从现有数据重新生成完整底稿的图 10、外推表和寿命对比表。谱计算、粒子追踪与随机种子见[二阶系数复算说明](data/flight/SECOND.md)和[定理 12 复算说明](data/flight/PROOF.md)。
 
 作图使用 Microsoft YaHei，可将脚本中的字体换成本机可用的中文字体。重建阅读版需安装 Pandoc，并在仓库根目录执行以下命令。
 
 ~~~powershell
-python -B code/build_mirror_notes.py 有限势垒磁镜中的快离子损失与镜比收益_中文底稿 有限势垒磁镜中的快离子损失与镜比收益_中文主稿 定理12的证明审计
+python -B code/build_mirror_notes.py 有限势垒磁镜中的快离子损失与镜比收益_中文底稿 有限势垒磁镜中的快离子损失与镜比收益_中文主稿 定理4和定理6的证明审计 定理12的证明审计
 ~~~
 
 浏览器排版检查是可选步骤。安装 Node.js 后，执行 `npm install --no-save playwright` 和 `npx playwright install chromium`，再运行 `node code/checks/mirror_manuscript_document.cjs`。加上 `--article` 检查中文主稿。也可通过环境变量 `CHROME_PATH` 指向已有的 Chrome 可执行文件。
