@@ -1,0 +1,179 @@
+\section{Energy gains and loss limits in a DT mirror}
+\subsection{Where along the slowing-down path does flight matter?}
+
+Take $E_0=3.5~\mathrm{MeV}$, $\Phi=35~\mathrm{keV}$ and $\ell=10~\mathrm m$.
+For comparison with \citet[table 1]{mesa}, use their high-energy
+coefficients as printed. With $x=\sqrt{E/E_0}$, $v=v_0x$,
+$v_0=1.299\times10^7~\mathrm{m\,s^{-1}}$ and
+$\tau_i=2114.3~\mathrm s$, the input is
+\[
+ \frac{\dd x}{\dd t_{\rm ph}}=-\frac{233.33+3819.5x^3}{\tau_i x^2},
+ \qquad
+ \nu(x)=\frac{140.14+16.369x-0.5/x^2}{2\tau_i x^3}.
+\]
+The cone closes after $523.75~\mathrm{ms}$, at $T=0.372552$.
+At $R=50$ the birth value of $q$ is $5.74\times10^{-6}$. As the ion
+slows, $q$ increases. By the time $q=\ln R$ the ion has only
+$0.298~\mathrm{keV}$ above the barrier. At $R=10^6$, the same crossing
+occurs with about $283~\mathrm{keV}$ still available
+(figure~\ref{fig:scope}\textit{a}).
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{fig3.pdf}
+\caption{Flight during DT alpha slowing down. (\textit{a}) Excess
+energy decreases from left to right. The dashed line marks equality
+of the two terms in the denominator of \eqref{eq:transition}.
+(\textit{b}) Reduction in the predicted escaping energy when passage
+through an end is required. The $R=50$ and $100$ curves nearly coincide.
+Error bars span two sampling standard errors on either side of each
+estimate and can be smaller than the symbols. \figcredit}
+\label{fig:scope}
+\end{figure}
+
+These crossing energies locate a change of scale. They do not determine
+the error at a given ratio. For example, at $R=50$ the leading law
+\eqref{eq:transition} gives only $1.72\%$ of the birth energy. The
+following estimates at moderate mirror ratios use spherical first
+entry followed by particle flights.
+
+\subsection{A difference of losses and a single loss limit}
+
+No exit can precede first entry. Conditional on the angular history
+up to $\tau$, the initial phase has undergone a known translation and
+remains uniform modulo $\ell$. We therefore sample a uniform phase at
+entry. Ions born in the cone retain their initial angular distribution.
+Later entrants start at the moving cone edge. Continuing each path
+from entry measures the energy change due to flight directly.
+This resolves a small correction more readily than estimating the two
+total energies on separate ensembles.
+
+Table~\ref{tab:gain} uses 8192 nodes for the first-entry calculation
+and $524\,288$ continuation samples at each mirror ratio. Stratified
+sampling within independent batches of 2048 paths gives the reported
+standard errors from the batch means. All fractions include ions born
+in the cone.
+
+\begin{table}
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+$R$ & Exit fraction (\%) & $K_R^{\vin}$ (\%) & $K_{R,\ell}$ (\%) &
+ $100\epsilon_R$\\
+\midrule
+50 & 20.808 & 4.45754 & 4.44152 & 0.01601\\
+100 & 17.518 & 3.28730 & 3.27126 & 0.01605\\
+\end{tabular}
+\caption{Doubling the mirror ratio at 10 m. Energy percentages use the
+total birth energy. The last column is the correction in percentage
+points, calculated before rounding.}
+\label{tab:gain}
+\end{table}
+
+The exit fraction falls by 3.290 percentage points. Escaping energy
+falls by $1.17027\pm0.00043$ percentage points of the birth energy,
+or $26.35\%$ of the original escaping energy. This remains well below
+the limiting $50\%$ at fixed separation. The first-entry estimate of
+the gain is 1.17023 percentage points. The two corrections in
+\eqref{eq:gain} nearly cancel (figure~\ref{fig:scope}\textit{b}).
+The residual is smaller than the sampling uncertainty. The construction
+in \S\,3.3 explains why this cancellation needs to be checked.
+
+Consider now an illustrative $5\%$ cap on escaping kinetic energy.
+Table~\ref{tab:limit} uses 16\,384 first-entry nodes and
+$2\,097\,152$ continuation samples per ratio. At $R=39.4$ the first-entry
+prediction exceeds the cap by 0.0085 percentage points. The flight
+correction is 0.0160 percentage points, enough to reverse the decision.
+
+\begin{table}
+\centering
+\begin{tabular}{@{}rrrr@{}}
+$R$ & $K_R^{\vin}$ (\%) & $K_{R,\ell}$ (\%) & Standard error (points)\\
+\midrule
+39.2 & 5.0213 & 5.0050 & 0.00017\\
+39.4 & 5.0085 & 4.9925 & 0.00017\\
+\end{tabular}
+\caption{Two ratios near the prescribed energy limit. The last column
+gives one sampling standard error for the actual exit calculation in
+percentage points. It excludes grid and flight discretisation errors.}
+\label{tab:limit}
+\end{table}
+
+Linear interpolation between the two unrounded exit estimates gives
+a crossing near $R=39.28$. A separate root calculation for first entry
+gives $R=39.53355$ on a 16\,384-node Volterra grid, in agreement
+with $39.53350$ from a finite-volume solution. Independent bounds in the archived
+calculation place $R=35$ above the limit and $R=50$ below it.
+The finer crossing estimates also depend on interpolation, grid and
+flight resolution.
+
+\subsection{Sensitivity to speed diffusion}
+
+The pathwise comparison in \S\,2.2 uses a decreasing energy.
+For a separate numerical test we use Maxwellian D, T and electron
+backgrounds at $15~\mathrm{keV}$ and recompute all coefficients together
+\citep{mesa,li}. We neglect alpha--alpha collisions. In that order the
+densities in $10^{14}~\mathrm{cm}^{-3}$ are $(0.485,0.485,1.03)$ and
+the Coulomb logarithms are $(24.686,24.934,20.355)$. For species $b$,
+write $Q_b=n_b\ln\Lambda_b$, $P_b=Q_b m_\alpha/m_b$,
+$\Theta=3500/15$, $y_b=x\sqrt{\Theta m_b/m_\alpha}$ and
+$\tau_c=\tau_i(P_{\rm D}+P_{\rm T})/\sum_bP_b=0.55138~\mathrm s$.
+The drag, speed diffusion and angular rate in units of $\tau_c$ are
+\[
+ \begin{aligned}
+ F(x)&=\frac{\sum_b P_b[\operatorname{erf}(y_b)
+          -2y_b\ee^{-y_b^2}/\sqrt{\upi}]}{\sum_bP_b},
+ & A_x&=\frac{\Theta F}{x^2},\qquad B_x=\frac{F}{2x^3},\\
+ \bar\nu&=\frac{1}{x^3}\left[
+  \frac{\Theta\sum_b Q_b\operatorname{erf}(y_b)}{2\sum_b P_b}
+        -\frac{F}{4x^2}\right].
+ \end{aligned}
+\]
+The notation $A_x,B_x$ here denotes speed coefficients only.
+For $j=0,1$, respectively, switch speed diffusion off or on via
+the backward generator
+\[
+ [-A_x+j(B_x'+2B_x/x)]\partial_x+jB_x\partial_{xx}
+       +\bar\nu\Delta_{\mathbb S^2}+\tau_c v_0 x\xi\,\partial_Z .
+\]
+Thus the associated drift changes with the diffusion coefficient.
+The first-entry calculation uses the angular and speed generators,
+then the flight integrator tests the current energy and direction at
+every crossing. We retain spherical scattering in both runs.
+
+Stopping at the first descent to $35~\mathrm{keV}$, the estimated 10 m
+crossing of the $5\%$ limit moves from $R=39.61$ to $40.14$ when speed
+diffusion is enabled. Comparing directly with $39.28$ would also
+change the collision coefficients. At $R=40$, following the diffusing
+ions down to $8.75~\mathrm{keV}$ allows the cone to reopen. An additional
+$2.71\%$ of the initial population escapes but carries only 0.0113
+additional percentage points of birth energy, about $14.6~\mathrm{keV}$
+per additional ion. The estimated crossing rises to $40.32$.
+The smallest integer ratio meeting the limit remains 41 in this
+calculation. These are numerical sensitivity tests outside the
+deterministic hypotheses of the three theorems.
+
+\section{Conclusions}
+
+At fixed separation, a sufficiently narrow cone makes a second qualifying
+crossing rare. The energy escaping in a finite slowing-down time then
+falls as $1/R$, with a negative second term determined by pairs of
+crossings. Shorter flights allow repeated returns to the same small
+angular region. Their harmonic sum explains the competition between
+$\ln R$ and $4R\ell\kappa/\zeta$. The scalar equation retains the return
+history, including the effect of where an ion first crosses within the
+cap, and controls the cumulative error in the interior of the transition.
+
+A mirror-ratio gain and an absolute loss limit require different
+accuracy tests. For the gain one must compare flight corrections at
+both ratios. For a loss limit one must compare the correction with
+the margin to the limit. In the 10 m example the former difference
+is below sampling uncertainty at 50 and 100, while the latter
+comparison changes the decision at 39.4.
+
+The model assumes spatially uniform birth, a prescribed background
+and thin ends. It counts kinetic energy immediately beyond the barrier.
+It does not price the magnetic field, include the power required to
+maintain the potential or track downstream energy recovery. If changing
+the ratio also changes the axial field profile, residence near the
+turning points or the background, the scattering and flight histories
+must be recomputed.

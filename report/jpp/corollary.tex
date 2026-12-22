@@ -1,0 +1,142 @@
+\section{Periodic removal and the next transition terms}\label{app:cor}
+\subsection{Normalising the periodic problem}
+
+The period-one radial propagator $P$ is the angular average of planar
+diffusion with generator $\Delta/4$, in $y=|\vct x|^2$. Its $j$-period
+planar density is $\ee^{-|\vct x|^2/j}/(\upi j)$. Averaging over
+azimuth gives $k_j(y,z)=j^{-1}\ee^{-(y+z)/j}I_0(2\sqrt{yz}/j)$ relative
+to $\dd z$. Thus $K$ in \eqref{eq:cell} is the angular average of
+\[
+ A(t)=\sum_{j\ge1}\frac{1-\ee^{-t/j}}j,\qquad t=|\vct x-\vct x'|^2.
+\]
+It converges locally uniformly and grows at most logarithmically by
+$1-\ee^{-t/j}\le\min(1,t/j)$. Applying $I-P$ to the partial sums
+telescopes to $-k_1+k_{N+1}$ and hence $(I-P)K=-k_1$ in the limit.
+This proves $F=P(\mathbf1_{\{y>\rho\}}F)$ from \eqref{eq:cell}.
+Conversely the difference between $F$ and the potential integral
+is $P$-invariant. For a logarithmically growing profile, differentiating
+its planar convolution after $N$ steps bounds the gradient at each fixed
+point by $O((1+\ln N)/\sqrt N)$. The difference is therefore constant.
+
+To fix that constant, use the operator $\mathcal K_\rho$ on $[0,1]$
+defined in appendix~\ref{app:12}. It is the integral operator of
+$K(\rho p,\rho p')$ against $\dd p'$. Let $Q$ subtract the mean.
+On the mean-zero subspace, $Q\mathcal K_\rho Q$ is negative
+semidefinite. Indeed the constant in each summand vanishes and the
+remaining kernel is the negative of a Gaussian averaged on circles,
+whose quadratic form has this sign by Fourier transformation.
+For $U_\rho(p)=\rho F(\rho p)$ the unique mean-one solution is
+\[
+ \begin{aligned}
+ U_\rho-1&=\rho(I-\rho Q\mathcal K_\rho Q)^{-1}Q\mathcal K_\rho1,\\
+ \delta(1/\rho)&=-\int_0^1(\mathcal K_\rho U_\rho)(p)\,\dd p .
+ \end{aligned}
+\]
+The inverse has $L^2$ norm at most one. The kernel is continuous,
+and the equation extends $F$ to every $y\ge0$.
+
+Subtracting the harmonic sum to $\lfloor t\rfloor$ from $A(t)$ gives
+a Riemann sum in $j/t$. Its limit, after the change of variable $v=t/j$,
+is
+\[
+ \int_0^1\frac{1-\ee^{-v}}v\,\dd v
+ -\int_1^\infty\frac{\ee^{-v}}v\,\dd v=\gamma_{\rm E}.
+\]
+The two tails in $z=j/t$ are controlled by $\ee^{-1/z}/z$ and
+$1/z^2$. Consequently $A(t)=\ln t+2\gamma_{\rm E}+o(1)$.
+The mass on $[0,\rho]$ is one, so
+$F(y)=\ln y+q+2\gamma_{\rm E}+\delta(q)+o(1)$ at infinity.
+A negative global minimum is impossible in the positive Gaussian
+averaging equation with removal, which then implies strict positivity.
+Finally the circular mean of
+$|\sqrt p\,\vct e_1-\sqrt{p'}\,\vct\omega|^2$ is $p+p'$.
+Expansion of the kernel with the summable quadratic remainder gives
+$K(\rho p,\rho p')=\rho(p+p')\upi^2/6+O(\rho^2)$ uniformly.
+Thus $U_\rho=1+O(\rho^2)$ and $\delta(q)=-\upi^2/(6q)+O(q^{-2})$.
+
+\subsection{The logarithm missed by the leading law}
+
+Use $M,c,a$ as in appendix~\ref{app:12}, with $c$ in the same compact
+interval. Define
+\[
+ \begin{aligned}
+ (\mathcal T_\ell v)(t)&=\int_0^t B_\ell(s,t)v(s)\,\dd s,\\
+ (\mathcal B v)(t)&=\left(\ln\frac{t}{\kappa(t)}+\gamma_{\rm E}\right)v(t)
+   +\int_0^t\left[2H(t-s)v(s)-\frac{v(t)}{t-s}\right]\dd s .
+ \end{aligned}
+\]
+On bounded Lipschitz families, in $L^2[0,T]$,
+\begin{equation}\label{e:finite}
+ \mathcal T_\ell v=(L-\ln L-\ln c)v+\mathcal Bv+o(1).
+\end{equation}
+Indeed put $h=t-s$. Replacing $X(t)-X(s)$ by $h/\kappa(t)$ costs
+$O(\ell)$ in the bounds on absolute row and column integrals because
+the distance error is $O(h^2)$ and $\psi'$ decays exponentially.
+After subtracting $v(t)/h$, the integrand in square brackets is bounded.
+Removing its multiplier costs another $O(\ell)$. For the remaining
+singular part apply \eqref{t12:moment} with $Y=\lambda(t)t/(\kappa(t)\ell)$.
+The two tail terms grow at most logarithmically at zero and decay
+exponentially at infinity. Since $Y$ is comparable to $t/\ell$, their
+squared integral is $O(\ell)$. Now use
+$\ln\lambda+\alpha=O(\ell+1/L)$ and $\ln(1/\ell)=L-\ln L-\ln c$.
+The remainder in \eqref{e:finite} is $O(\sqrt\ell+1/L)$ in $L^2$.
+The unit-dependent logarithms combine as $\ln[t/(c\kappa(t))]$.
+
+Set $P_\ell=4cI+a\mathcal T_\ell/L=4c(I+J_\psi)^*$,
+$P_*=4cI+a$ and $g_c=2a/(4c+a)$, with $a$ acting by multiplication.
+By \eqref{t12:inverse} the inverses are uniformly bounded in $L^2$.
+Applying \eqref{e:finite} to $P_*^{-1}v$ in
+\[
+ (P_\ell^{-1}-P_*^{-1})v=P_\ell^{-1}(P_*-P_\ell)P_*^{-1}v
+\]
+gives an $O(\ln L/L)$ bound for bounded Lipschitz families.
+Density and the uniform inverse bound then give convergence to zero
+for every fixed $L^2$ input and, by finite coverings, uniformly on
+compact families. No convergence in operator norm is needed.
+
+Since $P_\ell f=2a/L$, substitution of $g_c/L$ gives
+\[
+ L^2P_\ell(f-g_c/L)
+   =a[(\ln L+\ln c)g_c-\mathcal B g_c]+o_{L^2}(1).
+\]
+The inverse error on $ag_c$ still vanishes after multiplication by
+$\ln L$. The other input $a\mathcal B g_c$ varies in a compact
+$L^2$ family by continuity in $c$. We obtain
+\[
+ f=\frac{g_c}{L}+
+ \frac{a}{4c+a}\frac{(\ln L+\ln c)g_c-\mathcal B g_c}{L^2}
+ +o_{L^2}(L^{-2}).
+\]
+Integrating against $w$ and applying \eqref{eq:accuracy} proves
+\eqref{eq:loglog}. This expansion need not hold pointwise at birth,
+since $Lf(0)-g_c(0)=a_0^2/[2c(4c+a_0)]$.
+
+\subsection{Effect of suppressing the periodic correction}
+
+Write a superscript $(0)$ for the calculation with $\delta=0$.
+The derivative of the kernel with respect to $\ln\lambda$ replaces
+$\psi(y)$ by $y\psi'(y)$. The resulting row and column integrals are
+uniformly bounded in absolute value. For Lipschitz inputs the same
+change of variable as above gives the limiting multiplier
+$\int_0^\infty\psi'(y)\,\dd y=1$ at each $t>0$, uniformly away from
+the origin and bounded near it. Integrate in $\ln\lambda$ between
+the two choices. Since $L\delta=-\upi^2 a/(24c)+O(L^{-1})$,
+density gives strong $L^2$ convergence
+\[
+ L(\mathcal T_\ell-\mathcal T_\ell^{(0)})v+
+     \frac{\upi^2a}{24c}v\longrightarrow0 .
+\]
+The same inverse estimates apply with $\delta=0$. Subtracting the
+two equations gives
+\[
+ L^3P_\ell(f-f^{(0)})=
+ -a[L(\mathcal T_\ell-\mathcal T_\ell^{(0)})](Lf^{(0)}).
+\]
+Use $Lf^{(0)}-g_c\to0$ in $L^2$ and the strong limits on the compact
+families of inputs just obtained. Then
+\[
+ L^3(f-f^{(0)})-\frac{\upi^2a^2g_c}{24c(4c+a)}
+ \longrightarrow0\quad\hbox{in }L^2[0,T].
+\]
+Only after integration and use of \eqref{eq:accuracy} can the
+full-equation prediction be replaced by the true first-exit law.

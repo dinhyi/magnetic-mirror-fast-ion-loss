@@ -1,0 +1,81 @@
+% Public working draft for discussion, not a submission to JPP.
+\documentclass{jpp}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{natbib}
+% JPP sets the PDF dimensions directly. Its theorem headings do not use
+% the list mechanism assumed by hyperref's deferred theorem targets.
+\setlength{\paperwidth}{\pdfpagewidth}
+\setlength{\paperheight}{\pdfpageheight}
+\makeatletter
+\providecommand{\hyper@nopatch@thm}{}
+% Give PDF readers the names of the proofs as well as the appendix letters.
+\patchcmd{\@sect}{\ifappendix \appendixname~\csname the#1\endcsname}
+  {\ifappendix \appendixname~\csname the#1\endcsname. #7}
+  {}{\PackageWarning{draft}{Using the default JPP appendix bookmarks}}
+\makeatother
+\usepackage[hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Fast-ion escape from magnetic mirrors with a finite potential barrier},
+ pdfsubject={First exit, slowing down and the energy gain from increasing the mirror ratio},
+ pdfauthor={Research draft}}
+\newtheorem{theorem}{Theorem}
+\nosectioneqnreset
+\allowdisplaybreaks[2]
+\emergencystretch=1.4em
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\vin}{\mathrm{in}}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\figcredit}{The plotting code was prepared with OpenAI Codex.}
+
+% Draft only. Do not claim a journal decision or a submission date.
+\makeatletter
+\def\@underjournal{\normalfont\small\itshape Research draft \quad 22 December 2026}
+\patchcmd{\@maketitle}{(Received xx; revised xx; accepted xx)\hfill}{}%
+ {}{\PackageError{draft}{JPP title block changed}{Check journal status before publication}}
+\makeatother
+\shorttitle{Fast-ion escape and mirror-ratio gains}
+\shortauthor{Research draft \quad 22 December 2026}
+\title{Fast-ion escape from magnetic mirrors with a finite potential barrier}
+\author{Working draft for scientific review}
+\affiliation{Not submitted to a journal}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A fast ion that enters a loss cone can scatter out again before reaching
+the end of a magnetic mirror. How much does this delay change the energy
+retained when the mirror ratio is raised? We study isotropically born ions
+slowing down in a square magnetic well with a finite potential barrier.
+For a fixed slowing-down history, counting first entry into the cone gives
+a loss of kinetic energy proportional to $1/\ln R$ at large mirror ratio
+$R$. Counting the first successful passage through an end gives a loss
+proportional to $1/R$ at fixed end separation. We calculate the second
+coefficient from pairs of crossings and derive a uniform law connecting
+the two limits. Even when the first-entry approximation gives both losses
+with vanishing relative error, it can underestimate the gain from doubling
+$R$ by an unbounded factor. A scalar Volterra equation accounts for
+repeated returns and has a uniform cumulative error bound in the transition
+regime. For a 10 m deuterium--tritium example, raising $R$ from 50 to 100
+decreases the escaping kinetic energy by 1.1703 percentage points of the
+birth energy, in agreement with the first-entry prediction. At $R=39.4$,
+the two estimates instead straddle a prescribed 5\% loss limit.
+\end{abstract}
+
+\input{physics}
+\input{transition}
+\input{applications}
+\input{statements}
+
+\appendix
+\input{proof4}
+\input{proof6}
+\input{proof12}
+\input{gains}
+\input{corollary}
+
+\pdfbookmark[1]{References}{refs}
+\bibliographystyle{jpp}
+\bibliography{references}
+\end{document}

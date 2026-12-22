@@ -1,0 +1,12 @@
+_build/
+!fast-ion-loss.pdf
+!fig1.pdf
+!fig2.pdf
+!fig3.pdf
+*.aux
+*.bbl
+*.blg
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk

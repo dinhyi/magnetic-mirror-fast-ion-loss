@@ -1,0 +1,579 @@
+\section{Proof of Theorem 12 on uniform accuracy in the transition regime}
+\label{app:12}
+
+Write $L=\ln R$, $c=R\ell/L$, $M=4R\ell=4cL$,
+$\beta=1/\kappa$, $X'=\beta$ and $a_t=\zeta(t)\beta(t)$.
+All bounds below are uniform for $c_-\le c\le c_+$, with the slowing-down trajectory,
+the length unit and $0<c_-\le c_+<\infty$ fixed. Take $R$ large enough
+that both loss caps lie in $|\xi|>15/16$. We compare the expected sums of
+future crossings for the free process \eqref{eq:model} and for the scalar
+equation \eqref{eq:volterra}. The comparison must retain the angle at the
+first crossing. Its conditional distribution there is unknown.
+
+\subsection{Two identities for test functions}
+
+Let $\mu$ be the law of the first qualifying crossing, marked by
+$p=R(1-\xi_s^2)/\zeta(s)$, with zero contribution from paths that do
+not escape. Its time marginal is $\mathrm d G_{R,\ell}$. Every first crossing
+belongs to the count in \eqref{t4:flux}, so as measures
+\begin{equation}
+ 0\le \mathrm d \mu(s,p)\le \frac{2a_s}{M}\,\mathrm d s\,\mathrm d p .
+ \label{t12:dom}
+\end{equation}
+In this appendix $\Phi$ denotes a bounded test function of the time
+and mark. Let $J\Phi(s,p)$ be the expected sum of $\Phi$ over qualifying
+crossings in $(s,T)$ upon restarting from a section at $(s,p)$,
+including later returns to the same section. Symmetry removes the
+section index, the sign of $\xi_s$ and the
+azimuth. This prescription includes $p=1$, and we set $J\Phi(T,p)=0$.
+Write $\bar\Phi(s)=\int_0^1\Phi(s,p)\,\mathrm d p$.
+
+For $s<t$ put $h=t-s$, $r=X(t)-X(s)$ and define
+\begin{equation}
+ B_\ell(s,t)=2H(h)\,\psi\bigl(\lambda(t)r/\ell\bigr),\qquad
+ (J_\psi w)(s)=\frac1M\int_s^T B_\ell(s,t)a_t w(t)\,\mathrm d t .
+ \label{t12:back}
+\end{equation}
+Here $B_\ell(s,t)$ denotes a kernel, while square brackets in
+$B_\ell[w]$ identify the coefficient in \eqref{eq:second}.
+The renewal identity \eqref{t4:renewal} and the transpose of
+\eqref{eq:volterra}, obtained by multiplying by $w(t)/M$ and integrating,
+give
+\begin{equation}
+\begin{aligned}
+ \int (I+J)\Phi\,\mathrm d \mu
+   &=\frac2M\int_0^T a_s\bar\Phi(s)\,\mathrm d s ,\\
+ \int_0^T [(I+J_\psi)w](s) f(s)\,\mathrm d s
+   &=\frac2M\int_0^T a_s w(s)\,\mathrm d s .
+\end{aligned}
+\label{t12:dual}
+\end{equation}
+We shall choose $\bar\Phi=w$ and match the integrands on the left
+uniformly in the initial mark.
+
+\subsection{Choice of the angular weight}
+
+Put $\rho_s=a_s/M=1/q(s)$, with $\rho_T=0$. Work on $0\le p\le1$.
+Choose a unit vector $\boldsymbol{e}_1$ perpendicular to the axis
+$\boldsymbol{e}$. With $\boldsymbol{\omega}$ uniform on the unit circle
+in $\boldsymbol{e}^\perp$, set
+\begin{align*}
+ D(p,p',\boldsymbol{\omega})&=|\sqrt p\,\boldsymbol{e}_1-\sqrt{p'}\,\boldsymbol{\omega}|^2 ,\\
+ (\mathcal K_\rho U)(p)
+   &=\int_0^1\sum_{j=1}^\infty
+     \frac{1-\langle\exp(-\rho D(p,p',\boldsymbol{\omega})/j)\rangle_{\boldsymbol{\omega}}}{j}
+      U(p')\,\mathrm d p' .
+\end{align*}
+In these coordinates the normalised periodic solution of \eqref{eq:cell}
+has unit integral. With $U_\rho(p)=\rho F(\rho p)$ for the pre-removal
+profile $F$ in the squared radial coordinate, the cell identity reads
+\begin{equation}
+ M U_{\rho_s}(p)-a_s(\mathcal K_{\rho_s}U_{\rho_s})(p)
+    =M+a_s\delta(q(s)),\qquad \int_0^1U_{\rho_s}(p)\,\mathrm d p=1 .
+ \label{t12:cancel}
+\end{equation}
+Indeed, the constant in the unscaled potential equation is
+$q+\delta(q)$ and $M\rho_s=a_s$.
+
+Each summand of the kernel and its $\rho$ derivative are bounded by
+$4\rho/j^2$ and $4/j^2$, respectively. For small $\rho$, let
+$b_\rho=(I-\rho\mathcal K_\rho)^{-1}1$. The Neumann series converges
+uniformly in the supremum norm and can be differentiated term by term.
+Thus
+\[
+ U_\rho=\frac{b_\rho}{\int_0^1 b_\rho(p)\,\mathrm d p},\qquad
+ \delta(1/\rho)=-\int_0^1(\mathcal K_\rho U_\rho)(p)\,\mathrm d p
+\]
+have bounded first derivatives in $\rho$ down to zero, with limiting
+values $1$ and $0$. Since $\|\rho_\cdot\|_\infty+
+\operatorname{Lip}(\rho_\cdot)=O(M^{-1})$, the formula for $\lambda$
+gives uniform upper and strictly positive lower bounds and a uniform
+Lipschitz bound, including at $T$. We use the test function and norms
+\begin{equation}
+\begin{aligned}
+ \Phi(s,p)&=U_{\rho_s}(p)w(s),\qquad
+ N(w)=\|w\|_\infty+\|w'\|_1,\\
+ \|Z\|_*&=\int_0^T\sup_{0\le p\le1}|Z(s,p)|\,\mathrm d s
+\end{aligned}
+\label{t12:norms}
+\end{equation}
+for absolutely continuous $w$.
+
+\subsection{Crossings from a prescribed section}
+
+Let $P(s,t;\boldsymbol{n},\boldsymbol{n}';x)$ be the free joint density of final direction and
+axial displacement on the line relative to
+$\mathrm d \Omega'/(4\upi)\,\mathrm d x$. Write $\Pi$ for projection onto
+$\boldsymbol{e}^\perp$. Start with $\boldsymbol{e}\cdot \boldsymbol{n}>0$, $\Pi \boldsymbol{n}=\sqrt{\zeta(s)p/R}\,\boldsymbol{e}_1$
+and take the two final directions $\boldsymbol{n}'_\pm$ with
+$\Pi \boldsymbol{n}'_\pm=\sqrt{\zeta(t)p'/R}\,\boldsymbol{\omega}$ and indicated signs of
+$\boldsymbol{e}\cdot \boldsymbol{n}'_\pm$. Then
+\begin{equation}
+\begin{aligned}
+ MJ\Phi(s,p)
+ &=\ell\sum_{j\in\mathbb Z}\int_s^T a_t
+      \int_0^1\Phi(t,p')\,\mathcal Q_j(s,t,p,p')\,\mathrm d p'\,\mathrm d t ,\\
+ \mathcal Q_j(s,t,p,p')
+ &=\sum_{\pm}\big\langle P(s,t;\boldsymbol{n},\boldsymbol{n}'_\pm;j\ell)\big\rangle_{\boldsymbol{\omega}} .
+\end{aligned}
+\label{t12:line}
+\end{equation}
+Here the starting position is fixed. To verify the formula, first take
+continuous weights supported in a compact subinterval of $(s,T)$ and
+in $|\xi'|>1/2$. At displacement $j\ell$ insert a smooth approximate
+identity multiplied by the absolute speed $\beta(t)|\xi'|$.
+Changing variables along each transverse passage gives the pathwise sum
+in the limit. For domination, partition the time interval into pieces on
+which the oscillation of $\xi$ is less than $1/4$. Each piece meeting the
+support has a fixed sign of velocity and contributes at most the supremum
+of the weight per section. The number of pieces is bounded by a constant
+times $1+[\xi]_{1/4}^4$ and has finite moments for any fixed initial
+direction. Only finitely many sections are accessible for fixed $\ell$.
+We may therefore take expectations. Away from $s$ the continuous density
+of Appendix~\ref{app:6} permits evaluation at $j\ell$ on the other side.
+Equality of the resulting measures permits the cap indicator and bounded
+mark weights. Remove the time cutoffs separately for the two signs of the
+weight. On each cap the angular measure contributes
+$\zeta(t)/(4R|\xi'|)$ relative to
+$\mathrm d p'\,\mathrm d \varphi/(2\upi)$. Multiplication by the absolute
+speed and $M$ gives $\ell a_t$. The term $j=0$ thus counts genuine
+returns without an atom at $s$.
+
+\subsection{A local density estimate with a moving initial direction}
+
+Use $t=t_s(r)=X^{-1}(X(s)+r)$ and $h=h_s(r)=t_s(r)-s\asymp r$.
+For two northern directions introduce
+\[
+ \varepsilon=\sqrt r,\qquad
+ \boldsymbol{u}=\Pi \boldsymbol{n}/\sqrt r,\qquad \boldsymbol{u}'=\Pi \boldsymbol{n}'/\sqrt r,\qquad v=(r-x)/r^2 .
+\]
+For $|\boldsymbol{u}|,|\boldsymbol{u}'|\le K_0$ with $K_0$ fixed and $r$ sufficiently small, write
+$P(s,t;\boldsymbol{n},\boldsymbol{n}';x)=r^{-3}\mathcal R_s(r,\boldsymbol{u},\boldsymbol{u}',v)$. For each integer $m\ge0$,
+\begin{equation}
+ \begin{aligned}
+ &|\mathcal R_s|+|\partial_\varepsilon\mathcal R_s|
+    +|\nabla_{\boldsymbol{u}}\mathcal R_s|+|\nabla_{\boldsymbol{u}'}\mathcal R_s|
+    +|\partial_v\mathcal R_s|\\
+ &\hspace{28mm}\le C_{m,K_0}(1+|v|)^{-m} .
+ \end{aligned}
+ \label{t12:scaled}
+\end{equation}
+Here $\partial_\varepsilon$ acts on $\mathcal R_s(\varepsilon^2,\boldsymbol{u},\boldsymbol{u}',v)$
+with $\boldsymbol{u},\boldsymbol{u}',v$ fixed and is one-sided at zero. One $K_0$ suffices on
+the actual caps whenever $r\ge\ell$, since
+$Rr\ge R\ell=cL$.
+
+To prove \eqref{t12:scaled}, rescale the rotation in
+Appendix~\ref{app:6} to the unit interval. Initially regard
+$\Lambda=h/r$ and $b(\theta)=\beta(s+\theta h)$ as independent
+parameters bounded above and away from zero. In an orthonormal basis with $\boldsymbol{e}_3=\boldsymbol{e}$,
+for independent Brownian motions $W^i$ use
+\begin{align*}
+ \boldsymbol{N}_0&=\sqrt{1-\varepsilon^2|\boldsymbol{u}|^2}\,\boldsymbol{e}+\varepsilon \boldsymbol{u} ,\\
+ \mathrm d \boldsymbol{N}_\theta&=\varepsilon\sqrt{2\Lambda}
+   \sum_{i=1}^3(\boldsymbol{e}_i\times \boldsymbol{N}_\theta)\circ\mathrm d W_\theta^i ,\\
+ \boldsymbol{Y}&=\left(\frac{\Pi \boldsymbol{N}_1}{\varepsilon},
+    \frac{\Lambda}{2}\int_0^1 b(\theta)
+       \left|\frac{\boldsymbol{N}_\theta-\boldsymbol{e}}{\varepsilon}\right|^2\,\mathrm d \theta
+       \right).
+\end{align*}
+At the physical parameters the last coordinate of $\boldsymbol{Y}$ is the scaled
+displacement deficit because $|\boldsymbol{N}_\theta-\boldsymbol{e}|^2=2(1-\boldsymbol{e}\cdot \boldsymbol{N}_\theta)$.
+The It\^o drift is $-2\Lambda\varepsilon^2\boldsymbol{N}_\theta$. Parameter
+derivatives of the rotation solve linear equations with forcing from lower
+orders. The stochastic integral moment inequality and Gr\"onwall's inequality
+give bounds at every fixed order, also after Malliavin differentiation
+by the rotation formula in Appendix~\ref{app:6}. Since
+$\boldsymbol{N}_\theta(0,\boldsymbol{u})=\boldsymbol{e}$ for every $\boldsymbol{u}$,
+\[
+ \frac{\boldsymbol{N}_\theta(\varepsilon,\boldsymbol{u})-\boldsymbol{e}}{\varepsilon}
+   =\int_0^1(\partial_\varepsilon \boldsymbol{N}_\theta)(z\varepsilon,\boldsymbol{u})\,\mathrm d z .
+\]
+This controls the quotient and its $\boldsymbol{u}$ derivatives down to zero in every
+finite Malliavin Sobolev norm. Dependence on $b$ is linear in $Y_3$,
+with the derivative bounded in terms of the supremum norm of the
+perturbation.
+
+The covariance calculation requires two distinct tangent planes.
+For $V$ from appendix~\ref{app:6} use speed $b(\cdot/h)$ and project the
+integrated path onto $\boldsymbol{N}_0^\perp$. In orthonormal terminal tangent
+coordinates and unscaled displacement, the determinant is $(2h)^2(2V)$
+by the Schur complement in Appendix~\ref{app:6}. Projection of the
+terminal tangent plane onto $\boldsymbol{e}^\perp$ has area factor $|\boldsymbol{e}\cdot \boldsymbol{N}_1|$.
+The change to the three scaled coordinates has absolute Jacobian $r^{-3}$.
+Consequently the Malliavin covariance of $\boldsymbol{Y}$ satisfies
+\begin{equation}
+ \det\Gamma_{\boldsymbol{Y}}=8(\boldsymbol{e}\cdot \boldsymbol{N}_1)^2(h/r)^6\,V/h^4 .
+ \label{t12:det}
+\end{equation}
+For independent parameters take $h=\Lambda r$ in this calculation.
+For these parameters $Y_3$ differs from the scaled displacement by a
+sign and a deterministic translation, which leave the determinant invariant.
+By \eqref{t6:inverse} all inverse moments are bounded
+uniformly on $\boldsymbol{e}\cdot \boldsymbol{N}_1>1/2$, including for the moving initial direction.
+
+For the localisation, let $\chi=\chi(\boldsymbol{e}\cdot \boldsymbol{N}_1)$ be
+smooth, equal to one near the north pole and supported in
+$\boldsymbol{e}\cdot \boldsymbol{N}_1>3/4$. Choose $\chi_1$ equal to one on $[3/4,1]$ and
+supported above $1/2$. Set
+\[
+ D_*=\lim_{\tau\downarrow0}
+   \frac{\chi_1(\boldsymbol{e}\cdot \boldsymbol{N}_1)\operatorname{adj}(\Gamma_{\boldsymbol{Y}})}
+        {\det\Gamma_{\boldsymbol{Y}}+\tau},\qquad
+ V_i=\sum_j(D_*)_{ji}\,\mathrm D Y_j ,
+\]
+where $\mathrm D$ denotes the Malliavin derivative. The limit exists in
+every finite Malliavin Sobolev norm. Each derivative of the quotient
+contains a cutoff or its derivative, bounded-moment factors and only
+finitely many inverse powers controlled by \eqref{t12:det}. For a smooth
+weight $Z$ containing $\chi$ or one of its derivatives, the divergence
+$\operatorname{div}$ on Wiener space gives
+\begin{align*}
+ \mathbb E[Z\,\partial_i\varphi(\boldsymbol{Y})]
+   &=\mathbb E[\varphi(\boldsymbol{Y})\operatorname{div}(ZV_i)],\\
+ \operatorname{div}(ZV_i)&=Z\operatorname{div}V_i
+                         -\langle\mathrm D Z,V_i\rangle .
+\end{align*}
+Every new term retains the original cutoff or a derivative of it. Thus
+the local inverse suffices at every iteration. The divergence estimates
+give uniform moment bounds \citep[Proposition~5.24, Corollary~5.25 and
+Lemma~6.8]{hairer}.
+
+Apply this calculation to
+$\mathbb E[\chi Y_3^j\exp(\mathrm i \boldsymbol{k}\cdot \boldsymbol{Y})]$, $0\le j\le m$,
+also after one derivative in $\varepsilon,\boldsymbol{u},\Lambda$ or $b$. Parameter
+differentiation gives at most one extra frequency factor. Integrating by
+parts along a largest component of $\boldsymbol{k}$ as many times as needed gives
+uniform decay faster than any inverse power. Fourier inversion with
+one further factor $k_i$ controls terminal derivatives. Applying the
+product rule to the weights $v^j$ gives the asserted decay also for
+the $v$ derivative. The parameter continuity of the random variables
+and the uniform integrable Fourier bounds extend these estimates to
+$\varepsilon=0$.
+
+Returning to the physical parameters, $h_s'(r)=\kappa(t_s(r))$, so
+$\Lambda=\int_0^1\kappa(t_s(zr))\,\mathrm d z$ and $b$ have uniformly
+bounded first $r$ derivatives. The Euclidean density $d_s(\boldsymbol{u}',v)$ of
+$\boldsymbol{Y}$ with weight $\chi$ gives
+$\mathcal R_s=4\upi |\boldsymbol{e}\cdot \boldsymbol{n}'|d_s$ near the pole, since
+$\mathrm d \Omega'=r\,\mathrm d^2\boldsymbol{u}'/|\boldsymbol{e}\cdot \boldsymbol{n}'|$ and
+$|\mathrm d x|=r^2\,\mathrm d v$. This proves \eqref{t12:scaled}.
+At zero, $\Lambda\to\kappa(s)$ and $b\to1/\kappa(s)$. The first
+variation of the rotation gives the limiting vector
+\[
+ \left(\boldsymbol{u}+\sqrt{2\kappa(s)}\,\boldsymbol{W}_1,\quad
+  \frac12\int_0^1|\boldsymbol{u}+\sqrt{2\kappa(s)}\,\boldsymbol{W}_\theta|^2\,\mathrm d \theta\right)
+\]
+with $\boldsymbol{W}$ standard planar Brownian motion. Integration in $v$ is justified
+by \eqref{t12:scaled}. The first marginal is Gaussian, hence
+\begin{equation}
+ \int_0^\infty\mathcal R_s(0,\boldsymbol{u},\boldsymbol{u}',v)\,\mathrm d v
+  =\frac1{\kappa(s)}\exp\left(-\frac{|\boldsymbol{u}-\boldsymbol{u}'|^2}{4\kappa(s)}\right).
+ \label{t12:gauss}
+\end{equation}
+
+\subsection{Returns from distant sections}
+
+Split both return operators at $r_*=\ell^{2/5}$. We first record
+a bound which also deals with very short returns to the original section.
+For $x\le3r/4$ insert into the unscaled density calculation of
+Appendix~\ref{app:6} a smooth function of the displacement divided by $r$,
+equal to one up to $3/4$ and zero above $7/8$. On its support some
+intermediate direction has axial component at most $7/8$. For a southern
+endpoint use a cutoff equal to one below $-15/16$ and supported below
+$-3/4$ in the final axial component. Each cutoff and all its derivatives
+require a fixed angular excursion from the initial northern cap.
+The maximal increment bound for the rotation gives probability $O(r^m)$
+for every $m$. In the unscaled integration by parts, each fixed order costs
+only a finite power of $1/r$, including cutoff derivatives. The product
+rule keeps a factor supported on the excursion event, so H\"older's
+inequality absorbs this cost. Fourier inversion therefore bounds $P$ and
+$\partial_x P$ on either branch by $C_m r^m$ for every $m$. This argument
+uses only the fixed caps and applies even when $r<\ell$.
+
+For small $r\ge r_*$, \eqref{t12:scaled} bounds the northern
+$\partial_xP$ by $C_m r^{-5}(1+|v|)^{-m}$. Using
+$|\mathrm d x|=r^2\,\mathrm d v$ and the support $|x|\le r$ for the
+southern branch, and using Appendix~\ref{app:6} away from zero, we get
+\[
+ \int_{\mathbb R}|\partial_xP|\,\mathrm d x\le C r^{-3},\qquad
+ \left|\ell\sum_jP(j\ell)-\int_{\mathbb R}P(x)\,\mathrm d x\right|
+ \le\ell\int_{\mathbb R}|\partial_xP|\,\mathrm d x .
+\]
+The second estimate follows by integration on each mesh interval.
+Since $\mathrm d t=\kappa(t)\,\mathrm d r$, replacing the sum in
+\eqref{t12:line} by the integral costs at most $CN(w)\ell/r_*^2$
+in $\|\cdot\|_*$. The integral leaves the angular heat kernel.
+The cosines of the two angular separations differ from $\pm1$ by
+$O(1/R)$. For the Legendre polynomial $P_j$,
+$\|P_j'\|_\infty\le j(j+1)/2$, while
+\[
+ \sum_{j\ge0}(2j+1)j(j+1)\mathrm e^{-j(j+1)h}\le C_T h^{-2}.
+\]
+Replacing the directions by the poles costs $O(1/(Rr^2))$ in the kernel.
+The two polar contributions sum to $2H(h)$ and $U_{\rho_t}$ has unit
+integral. In \eqref{t12:back} we can replace $\psi$ by one on this range
+using $|1-\psi(y)|\le C(1+y)\mathrm e^{-y}$. Altogether,
+for some $c_0>0$,
+\begin{equation}
+ \|M J_{\mathrm{far}}\Phi-M J_{\psi,\mathrm{far}}w\|_*
+  \le CN(w)\left(\frac{\ell}{r_*^2}+\frac1{Rr_*}
+                  +\mathrm e^{-c_0 r_*/\ell}\right).
+ \label{t12:far}
+\end{equation}
+
+\subsection{The sum over nearby sections}
+
+Extend $\zeta$ and $a$ by zero beyond $T$, $\kappa$ by a positive $C^1$
+extension, $X$ by integrating $1/\kappa$, and $w$ by its terminal value.
+The extended integrands vanish after $T$. If $s<T\le t$ then
+$\zeta(s)\le\operatorname{Lip}(\zeta)(t-s)$, so the estimates below
+also hold for intervals straddling closure.
+
+For $r<r_*$ the only contribution left to evaluate is the northern branch
+with $x=j\ell>0$ and $x\le r<4x/3$. Indeed, the total mesh weight
+at fixed $r$ is at most $2r+\ell$, and the excursion estimate bounds all
+other terms together by $O(r_*^m)N(w)$ for every $m$ after integration.
+On the retained branch $a_t\,\mathrm d t=\zeta(t)\,\mathrm d r$ and
+\[
+ \frac{\mathrm d v}{\mathrm d r}=\frac{2x-r}{r^3}>0,\qquad
+ \boldsymbol{u}_0=\sqrt{\frac{\zeta(s)p}{Rx}}\,\boldsymbol{e}_1,\qquad
+ \boldsymbol{u}'_0=\sqrt{\frac{\zeta(s)p'}{Rx}}\,\boldsymbol{\omega} .
+\]
+Both frozen directions are uniformly bounded because $Rx\ge R\ell$.
+Using $r-x=r^2v$, $t-s\le Cx$ and
+$|\sqrt{\zeta(t)}-\sqrt{\zeta(s)}|\le\sqrt{|\zeta(t)-\zeta(s)|}$ gives
+\[
+ |\boldsymbol{u}-\boldsymbol{u}_0|+|\boldsymbol{u}'-\boldsymbol{u}'_0|\le C(xv+\sqrt x),\qquad
+ \left|\frac{x}{2x-r}-1\right|\le Cxv .
+\]
+In particular no lower bound on the cap size is needed.
+
+The factor $\ell r^{-3}\,\mathrm d r$ equals
+$j^{-1}x(2x-r)^{-1}\,\mathrm d v$.
+Replace $\mathcal R_s(r,\boldsymbol{u},\boldsymbol{u}',v)$ by $\mathcal R_s(0,\boldsymbol{u}_0,\boldsymbol{u}'_0,v)$,
+the remaining factor $x/(2x-r)$ by one and
+$\zeta(t)U_{\rho_t}(p')w(t)$ by its value at $s$.
+By \eqref{t12:scaled}, the error per unit $v$, uniformly in the
+initial mark, is at most
+\[
+ \frac{C_m}{j(1+v)^m}
+  \left[(\sqrt x+xv)\|w\|_\infty
+       +\sup_{0\le z\le Cx}|w(s+z)-w(s)|\right].
+\]
+For $m>2$, integration in $v$ and then $s$ bounds this error by
+$C\sqrt{x}\,N(w)/j$, using
+\begin{equation}
+ \int_0^T\sup_{0\le z\le Cx}|w(s+z)-w(s)|\,\mathrm d s
+    \le Cx\|w'\|_1 .
+ \label{t12:shift}
+\end{equation}
+At $r=4x/3$ the upper limit in $v$ is $3/(16x)$. Extending it to
+infinity costs $O(x^m)N(w)/j$ for arbitrary $m$ by \eqref{t12:scaled}.
+We account separately for the extra cutoff at $r_*$. By
+\eqref{t12:gauss}, the leading term for section $j$ is
+\begin{equation}
+ \frac{a_s w(s)}{j}\int_0^1 U_{\rho_s}(p')
+   \big\langle\exp[-\rho_s D(p,p',\boldsymbol{\omega})/j]\big\rangle_{\boldsymbol{\omega}}\,
+   \mathrm d p' .
+ \label{t12:section}
+\end{equation}
+The exponent follows from $\zeta(s)/(4\kappa(s)Rx)=\rho_s/j$.
+
+Let $J_*=\lfloor r_*/\ell\rfloor$. The sum of the freezing errors is
+$O(\sqrt{r_*})N(w)$ since $\sum_{j\le J_*}\sqrt{j\ell}/j\le C\sqrt{r_*}$.
+The cutoff at $r_*$ can remove part of the integral only for
+$x\ge r_*/2$. There its tail, summed over the affected sections, is bounded by
+\[
+ CN(w)\frac{\ell}{r_*}\sum_{j=1}^{J_*}
+ \left(1+\frac{r_*-j\ell}{r_*^2}\right)^{-2}
+ \le CN(w)\left(\frac{\ell}{r_*}+r_*\right).
+\]
+Indeed, set $k=J_*-j$ and bound the sum by
+$1+\int_0^\infty(1+y\ell/r_*^2)^{-2}\,\mathrm d y$. This includes
+the last section when $r_*/\ell$ is an integer.
+In \eqref{t12:section} separate the harmonic sum using
+$\int_0^1U_{\rho_s}=1$. The remaining summands are bounded by
+$C\rho_s/j^2$ apart from the prefactor $a_sw(s)$, so extending their
+sum to infinity gives precisely the negative potential term. In the norm
+of \eqref{t12:norms} we obtain
+\begin{equation}
+\begin{aligned}
+ M J_{\mathrm{near}}\Phi(s,p)
+ &=a_sw(s)\left[\ln(r_*/\ell)+\gamma_{\mathrm E}
+      -(\mathcal K_{\rho_s}U_{\rho_s})(p)\right]\\
+ &\quad+O\bigl((\sqrt{r_*}+\ell/r_*)N(w)\bigr).
+\end{aligned}
+\label{t12:near}
+\end{equation}
+
+\subsection{Matching the scalar kernel}
+
+We need $2H(h)=1/h+O(1)$ and a $C^1$ extension of $2hH(h)$ to zero.
+For completeness, $2H(h)=2\sum_{j\ge0}F_h(j)$, where
+$F_h(y)=(4y+1)\exp[-2y(2y+1)h]$. Euler--Maclaurin summation through
+the third derivative gives
+\[
+ 2H(h)=2\int_0^\infty F_h(y)\,\mathrm d y+F_h(0)
+      -F_h'(0)/6+O(h)=h^{-1}+1/3+O(h).
+\]
+The error has bounded first $h$ derivative. Indeed $F_h'''(0)=O(h)$
+is smooth, and rescaling $y+1/4$ by $\sqrt h$ gives
+$\|\partial_y^4 F_h\|_1=O(h)$ and
+$\|\partial_h\partial_y^4 F_h\|_1=O(1)$ for the integral remainder.
+
+With $h_s(r)=\kappa(s)r+O(r^2)$, it follows that
+$2H(h_s(r))\kappa(t_s(r))=1/r+O(1)$. By \eqref{t12:shift} applied
+to $aw$, the error of freezing $a_t w(t)$ at $s$ satisfies
+\[
+ \int_0^{r_*}\frac{\mathrm d r}{r}
+ \int_0^T |(aw)(t_s(r))-(aw)(s)|\,\mathrm d s
+ \le Cr_*N(w).
+\]
+For $\lambda(t)$, Lipschitz continuity and
+$|\psi'(y)|\le C\mathrm e^{-y/2}$ give a freezing error at most
+$CN(w)\int_0^{r_*}(r/\ell)\mathrm e^{-c_0r/\ell}\,\mathrm d r
+=O(\ell)N(w)$. Direct integration of
+$\psi(y)=1-\mathrm e^{-y}+\alpha y\mathrm e^{-y}$ yields
+\begin{equation}
+ \int_0^Y\frac{\psi(y)}y\,\mathrm d y
+ =\ln Y+\gamma_{\mathrm E}+\alpha
+   +\int_Y^\infty\frac{\mathrm e^{-z}}{z}\,\mathrm d z
+   -\alpha\mathrm e^{-Y}.
+ \label{t12:moment}
+\end{equation}
+Here the constant follows from
+$\int_0^\infty\mathrm e^{-z}\ln z\,\mathrm d z=-\gamma_{\mathrm E}$
+by integration by parts. Substituting $Y=\lambda(s)r_*/\ell$ and
+$\ln\lambda(s)+\alpha=\delta(q(s))-\kappa(s)\ell/6$ gives, in
+$\|\cdot\|_*$,
+\begin{equation}
+\begin{aligned}
+ M J_{\psi,\mathrm{near}}w(s)
+ &=a_sw(s)\left[\ln(r_*/\ell)+\gamma_{\mathrm E}+\delta(q(s))\right]\\
+ &\quad+O\bigl((r_*+\ell)N(w)\bigr).
+\end{aligned}
+\label{t12:snear}
+\end{equation}
+
+Add $M\Phi$ to \eqref{t12:near} and $Mw$ to \eqref{t12:snear}.
+The leading terms agree for \emph{every} initial mark by
+\eqref{t12:cancel}. Combining with \eqref{t12:far}, the total error
+divided by $CN(w)$ is bounded by
+\[
+ \frac{\ell}{r_*^2}+\frac1{Rr_*}+\mathrm e^{-c_0r_*/\ell}
+  +\sqrt{r_*}+\frac{\ell}{r_*}+r_*+\ell .
+\]
+Our choice $r_*=\ell^{2/5}$ balances the first and fourth terms,
+and $1/(Rr_*)=\ell^{3/5}/(cL)$. Consequently
+\begin{equation}
+ \|M(I+J)\Phi-M(I+J_\psi)w\|_*
+     \le C\ell^{1/5}N(w).
+ \label{t12:comparison}
+\end{equation}
+
+\subsection{A uniform inverse bound for the backward equation}
+
+The full return operator can have norm greater than one. We compare
+$J_\psi$ with the backward integral operator $J_0$ of kernel
+$A(t-s)m(t)$, where $A(h)=1/(h+\ell)$ and $m(t)=a_t/M$. For a
+triangular kernel extended by zero, let its Schur bound be the larger
+of the suprema of the absolute row and column integrals.
+For fixed $\ell$, ordinary Volterra iteration gives a unique solution
+\[
+ U(s,t)=A(t-s)-\int_s^t A(z-s)m(z)U(z,t)\,\mathrm d z .
+\]
+Then $(I+J_0)^{-1}$ is the identity minus the operator with kernel
+$U(s,t)m(t)$. This construction avoids division by $m(T)=0$.
+Fix $t$ and set $d(y)=U(t-y,t)/A(y)$. Substitution and differentiation
+give
+\begin{align*}
+ d(y)&=1-\int_0^y\frac{y+\ell}{y-z+\ell}
+                   m(t-z)A(z)d(z)\,\mathrm d z ,\\
+ d'(y)+A(0)m(t-y)d(y)
+    &=\int_0^y\frac{z\,m(t-z)A(z)}{(y-z+\ell)^2}d(z)\,\mathrm d z .
+\end{align*}
+Since $d(0)=1$, the integrating factor in the second equation gives a
+Volterra iteration with non-negative forcing and kernel. Thus $d\ge0$,
+and the first equation gives $d\le1$. The Schur bound of the resolvent
+kernel is at most $C\ln(1+T/\ell)/M=O(1)$.
+
+For $0<h<\ell$, both $B_\ell(s,t)$ and $A(h)$ are $O(1/\ell)$.
+For $h\ge\ell$ the expansion of $2H$ and decay of $1-\psi$ give
+\[
+ |B_\ell(s,t)-A(h)|\le C\left(1+\frac{\ell}{h^2}
+                 +\frac{1+h/\ell}{h}\mathrm e^{-c_0h/\ell}\right).
+\]
+Hence $J_\psi-J_0$ has Schur bound $O(1/M)$. The row and column
+estimates, interpolation and a Neumann series for this perturbation
+yield, with $J_\psi^*$ the operator with the transposed kernel,
+\begin{equation}
+ \|(I+J_\psi)^{-1}\|_{L^p\to L^p}
+ +\|(I+J_\psi^*)^{-1}\|_{L^p\to L^p}\le C,
+ \qquad p=1,2,\infty .
+ \label{t12:inverse}
+\end{equation}
+In particular $(I+J_\psi^*)f=2a/M$ gives $\|f\|_\infty\le C/M$.
+
+For absolutely continuous $v$, put $w=(I+J_\psi)^{-1}v$. We first
+justify differentiation for fixed $\ell$. Write $y=\lambda(t)r/\ell$.
+The factorisation
+\[
+ B_\ell(s,t)=[2hH(h)]\,\frac{\psi(y)}y\,
+       \frac{\lambda(t)}{\ell}\int_0^1\beta(s+\theta h)\,\mathrm d \theta
+\]
+has first two factors with $C^1$ extensions in their respective
+arguments to zero. Thus $B_\ell$ is Lipschitz on the closed triangle,
+with a constant that may depend on $\ell$. The operator $J_\psi$
+maps bounded functions into Lipschitz functions, so $w=v-J_\psi w$
+has an absolutely continuous representative.
+
+Differentiate with $h=t-s$ held fixed inside the integral. Fubini's
+theorem and absolute continuity give, almost everywhere,
+\begin{align*}
+ (I+J_\psi)w'&=v'-Ew,\\
+ E(s,t)&=\frac1M\left[a'_t B_\ell(s,t)
+            +a_t(\partial_s+\partial_t)B_\ell(s,t)\right],
+\end{align*}
+where $E$ acts by integration from $s$ to $T$. The upper endpoint
+term vanishes because $a_T=0$. The first kernel term has Schur bound
+$O(\ln(1+T/\ell)/M)$. In the second, $H(h)$ stays fixed and
+$|(\partial_s+\partial_t)y|\le Ch/\ell$ by the Lipschitz bounds for
+$\lambda$ and $\beta$. Therefore
+\[
+ |(\partial_s+\partial_t)B_\ell(s,t)|
+ \le C\ell^{-1}(1+h/\ell)\mathrm e^{-c_0h/\ell}.
+\]
+The Schur bound for $E$ is uniform. Applying \eqref{t12:inverse} in
+$L^1$ to $w'$ and in $L^\infty$ to $w$ proves
+\begin{equation}
+ N(w)\le C N(v).
+ \label{t12:ac}
+\end{equation}
+
+\subsection{Passage to the cumulative distribution}
+
+For this $w$ take $\Phi$ from \eqref{t12:norms} and write
+$Z=M[(I+J)\Phi-(I+J_\psi)w]$. Because $\bar\Phi=w$, the right-hand
+sides of \eqref{t12:dual} coincide. Using \eqref{t12:dom} gives
+\begin{align*}
+ \int_0^T v\,\mathrm d G_{R,\ell}-\int_0^T vf\,\mathrm d t
+    &=-\frac1M\int Z\,\mathrm d \mu ,\\
+ \frac1M\int|Z|\,\mathrm d \mu
+    &\le\frac{2\|a\|_\infty}{M^2}\|Z\|_* .
+\end{align*}
+One factor $M^{-1}$ removes the scaling of the comparison. The other
+comes from the intensity bound on the first crossing. By
+\eqref{t12:comparison} and \eqref{t12:ac},
+\begin{equation}
+ \left|\int_0^T v\,\mathrm d G_{R,\ell}-\int_0^T vf\,\mathrm d t\right|
+ \le C N(v)\,\frac{\ell^{1/5}}{M^2}.
+ \label{t12:weak}
+\end{equation}
+For each $0\le u\le T$ approximate $\mathbf 1_{[0,u]}$ by a linear ramp
+with $N(v)\le2$ independently of its width and of $u$. Both measures
+are absolutely continuous for fixed parameters. Passing to the limit
+first and then taking the supremum over $u$ proves the cumulative bound.
+Integration by parts gives the same order multiplied by
+$\|v\|_\infty+\operatorname{Var}(v)$ for every weight of bounded
+variation. This completes the proof of Theorem~12.

@@ -1,0 +1,186 @@
+\section{An integral equation for first exit}
+\subsection{Replacing the return history by a scalar kernel}
+
+When $R\ell/L$ is of order unity, two crossings do not suffice. Split
+the free flux at $t$ into first exits and crossings following an earlier
+exit at $s<t$. The latter must be weighted by the distribution of that
+first exit. Let $X(t)=\int_0^t\dd r/\kappa(r)$ be the distance travelled
+along the path and let
+\[
+ H(h)=\sum_{j=0,2,\ldots}(2j+1)\ee^{-j(j+1)h}
+\]
+be the spherical heat kernel averaged over the two poles, relative to
+uniform probability. Set $a_t=\zeta(t)/\kappa(t)$ and $M=4R\ell$.
+We approximate the first-exit density by the solution $f$ of
+\begin{equation}\label{eq:volterra}
+ \begin{aligned}
+ M f(t)+a_t\int_0^t B_\ell(s,t)f(s)\,\dd s&=2a_t,\\
+ B_\ell(s,t)&=2H(t-s)\,
+ \psi\!\left(\lambda(t)\frac{X(t)-X(s)}{\ell}\right).
+ \end{aligned}
+\end{equation}
+The two-argument kernel $B_\ell(s,t)$ is distinct from the functional
+$B_\ell[w]$ in \eqref{eq:second}. Omitting the integral gives the free
+flux $2a_t/M$ in \eqref{eq:flux}. At well-separated times the angular heat
+kernel gives the leading return rate. Over short flights the location
+within the cone at first exit still matters. We use
+\[
+ \begin{aligned}
+ \psi(y)&=1-\ee^{-y}+\alpha y\ee^{-y},\qquad
+       (1-\alpha)\ee^\alpha=\tfrac12,\quad 0<\alpha<1,\\
+ \ln\lambda(t)&=-\alpha-\kappa(t)\ell/6+\delta(q(t)).
+ \end{aligned}
+\]
+The zero of $\psi$ cancels the singularity $2H(h)\sim1/h$.
+The logarithmic moment fixes the factor $\ee^{-\alpha}$.
+The regular moment $\int_0^\infty[1-\psi(\ee^{-\alpha}y)]\,\dd y=1/2$
+matches the half-step endpoint correction in a sum over successive
+sections. The term $-\kappa(t)\ell/6$ adjusts the next short-flight
+moment. It is smaller than the accuracy required in theorem~12.
+No parameter was fitted to the particle simulations.
+
+The function $\delta$ accounts for removal at successive passages.
+The local problem is the periodic loss-cone problem of \citet{ck}.
+Freeze the coefficients near a pole and use the squared radial
+coordinate $y=(1-\xi^2)/(4\kappa\ell)$. Between checks one unit of
+time apart the radial generator is $\partial_y(y\partial_y)$.
+At each check remove $y<\rho=1/q$. For the profile $F$ just before
+removal, normalise the removed mass per period to unity. An integral
+form convenient for computation is
+\begin{equation}\tag{9a}\label{eq:cell}
+ \begin{aligned}
+ F(y)&=q+\delta(q)+\int_0^\rho K(y,z)F(z)\,\dd z,
+     &\int_0^\rho F(z)\,\dd z&=1,\\
+ K(y,z)&=\sum_{j\ge1}\frac{1-\ee^{-(y+z)/j}
+           I_0(2\sqrt{yz}/j)}{j}.
+ \end{aligned}
+\end{equation}
+Here $I_0$ is the modified Bessel function of order zero.
+Appendix~\ref{app:cor} derives the normalisation and
+$\delta(q)=-\upi^2/(6q)+O(q^{-2})$.
+Set $\delta(\infty)=0$. The continuous extension of \eqref{eq:volterra}
+at closure gives $f(T)=0$. At fixed parameters the diagonal limit of
+the kernel is finite. Successive Volterra iterations, bounded by an
+exponential series, give a unique continuous solution.
+
+\subsection{Accuracy for the distribution of first exits}
+
+\setcounter{theorem}{11}
+\begin{theorem}[Transition regime]\label{thm:12}
+Use the uniform independent initial position, isotropic initial
+direction and free process \eqref{eq:model}. Fix $T$, a positive
+$\kappa\in C^1[0,T]$ and Lipschitz $\zeta$ positive before $T$, with
+$\zeta(T)=0$. For fixed $0<c_-\le c_+<\infty$, set
+$c=R\ell/L\in[c_-,c_+]$. If $f$ uses the exact solution of
+\eqref{eq:cell}, then for all sufficiently large $R$,
+\begin{equation}\label{eq:accuracy}
+ \sup_{0\le t\le T}\left|G_{R,\ell}(t)-\int_0^t f(s)\,\dd s\right|
+ \le C\frac{\ell^{1/5}}{(4R\ell)^2}.
+\end{equation}
+The constant and the lower bound on $R$ can depend on the fixed
+coefficients, length unit and $c_\pm$, uniformly over the specified
+range of $c$.
+\end{theorem}
+
+As $\ell$ is of order $L/R$, the bound is smaller than any fixed
+inverse power of $L$. Equation~\eqref{eq:account} transfers it to the
+energy with a factor $1-d$. This is a cumulative bound for the
+continuous equation. It does not control a pointwise spectral density
+or the discretisation error of a particular implementation.
+
+The proof in appendix~\ref{app:12} keeps the exit mark
+$p=R(1-\xi_\sigma^2)/\zeta(\sigma)$. Weighting the mark by the normalised
+periodic profile cancels the dependence of the leading short-time
+return sum on $p$. More distant sections can be averaged using the
+spherical kernel. A uniform bound on the inverse of the backward
+equation transfers this cancellation to all time cutoffs.
+
+The first correction to the crossover law is particularly simple.
+Writing $a=a_s$ under the integral, one obtains
+\begin{equation}\label{eq:loglog}
+ K_{R,\ell}-\int_0^T\frac{2w}{L+q}\,\dd s
+ =\frac{\ln L}{L^2}\int_0^T\frac{2w a^2}{(4c+a)^2}\,\dd s
+    +O(L^{-2}).
+\end{equation}
+The coefficient is positive. The effective number of sections in the
+harmonic sum scales as $1/\ell$, so the logarithm in fixed length units
+is $L-\ln L-\ln c$. Using $L$ alone subtracts too many returns. Setting
+only $\delta$ to zero first changes the integrated prediction at
+order $L^{-3}$ (appendix~\ref{app:cor}). This correction can nevertheless
+matter at finite $q$.
+
+\subsection{Tests using particle trajectories}
+
+We first isolate the fixed-spacing coefficient with a dimensionless
+example, $T=0.5$, $u=1-1.98s$, $\kappa=1$ and $d=0.01$. We sample a
+candidate crossing according to the energy-weighted flux $w(t)A_t$,
+draw its direction from the flux measure and follow the free path
+backwards. Reversibility of spherical diffusion and uniform axial phase
+justify this sampling. If an earlier qualifying crossing occurred,
+the sampled energy is a duplicate. Counting such events estimates
+$R^2(C_\ell/R-K_{R,\ell})$ directly, avoiding subtraction of two noisy
+estimates.
+
+For comparison we evaluate the lifetime interpolation of \citet{mk}
+with the instantaneous effective ratio $R/\zeta$ and use the resulting
+inverse lifetime as a hazard per unit scattering time,
+\[
+ h_{\rm loc}=\frac{2}{\ln(R/\zeta)+q+12(\kappa\ell)^2/\upi^2},\qquad
+ K_{\rm loc}=\int_0^T w(t)h_{\rm loc}(t)
+  \exp\!\left[-\int_0^t h_{\rm loc}(s)\,\dd s\right]\dd t .
+\]
+This use of the interpolation along a slowing-down path is our
+comparison prescription. At fixed $\ell$, expanding the denominator
+and the survival factor gives
+\[
+ R^2(C_\ell/R-K_{\rm loc})=
+ (\ln R)\int_0^T\frac{w\zeta^2}{8\ell^2\kappa^2}\,\dd s+O_\ell(1).
+\]
+The first-exit law predicts a finite limit $B_\ell$ for the corresponding
+quantity. The distinction concerns an initially uniform cohort over
+a finite time, leaving the long-time decay problem unchanged.
+
+At $\ell=0.10$ we used $5\,308\,416$ histories per ratio for
+$R=16,32,\ldots,512$ in powers of two. An inverse-variance weighted
+quadratic fit in $1/R$ gives an intercept $2.6931\pm0.0061$, compared
+with $B_\ell=2.6990$ from the free transition density
+(figure~\ref{fig:history}\textit{a} and \S\ref{t6:compute}). At $R=512$ the local estimate is
+already 19.05. The uncertainty is one sampling standard error and
+excludes extrapolation and time-stepping bias.
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{fig2.pdf}
+\caption{Two trajectory tests. (\textit{a}) Scaled energy subtracted from
+the free count in the linear example. The dashed line gives the
+fixed-spacing coefficient. (\textit{b}) Relative deviations from
+particle results on the DT path of \S\,5.1 for the leading law,
+the equation with $\delta=0$ and the full equation.
+Bars denote two sampling standard errors in (\textit{a}) and on
+the full-equation points in (\textit{b}). Some are smaller than
+the symbols. \figcredit}
+\label{fig:history}
+\end{figure}
+
+We next used a 10 m DT example with time-dependent scattering, specified
+in \S\,5.1. Six ratios between $10^6$ and $3\times10^8$ put the initial
+$q$ between 0.115 and 34.43. These ratios test the transition regime.
+Each point used $393\,216$ reverse trajectories. The mean absolute
+relative deviation in energy, with equal weight per point and the
+simulation as denominator, was $16.00\%$ for \eqref{eq:transition},
+$2.99\%$ for \eqref{eq:volterra} with $\delta=0$, and $0.194\%$ for
+the full equation (figure~\ref{fig:history}\textit{b}). The largest
+full-equation discrepancy was 1.14 sampling standard errors.
+
+For the integral we used $t_i=T(i/N)^{3.5}$. At fixed $t$, let
+$r=X(t)-X(s)$ and $y=\lambda(t)r/\ell$. We integrate the weight
+$\psi(y)\,\dd y/y$ against a piecewise linear interpolant of
+$2H(t-s)r\kappa(s)f(s)$, whose diagonal limit is $f(t)$.
+Increasing $N$ from 1600 to 3200 changed the six energies by less than
+$5.4\times10^{-9}$ of the birth energy. Increasing $\ell$ to 1000 m and
+dividing every $R$ by 100 leaves $q(s)$ fixed and changes the number of
+sections encountered. The corresponding mean deviation was $0.196\%$.
+On 22 points of the linear example with $0.25\le4R\ell/L\le4$, the
+deviation was $0.6435\%$. A separate regular-check calculation with
+a flight correction gave $0.039\%$ there. The ranking at finite
+parameters depends on the path and on the population being compared.
