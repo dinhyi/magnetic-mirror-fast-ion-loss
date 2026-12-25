@@ -2,6 +2,10 @@
 
 ## 磁镜主线
 
+**独立英文预印本，尚未上传 arXiv**　[PDF](arxiv/fast-ion-loss.pdf) · [LaTeX 入口](arxiv/fast-ion-loss.tex) · [独立源码包](arxiv/fast-ion-loss-source.zip) · [定理对照、文献与复算](arxiv/README.md)
+
+这版定理 1、2、3 依次对应底稿定理 6、4、12。镜比收益反例为命题 1。PDF 第 13 页说明三个证明如何共用同一个穿越计数恒等式。
+
 **英文研究初稿，尚未投稿**　[JPP 格式 PDF](jpp/fast-ion-loss.pdf) · [中英文对读与投稿核对表](jpp/README.md) · [LaTeX 入口](jpp/fast-ion-loss.tex) · [英文图件生成脚本](../code/jpp_figures.py)
 
 **从这里开始**　[有限势垒磁镜中快离子的首次出射与镜比收益](有限势垒磁镜中的快离子损失与镜比收益_中文主稿.md) · [网页阅读版](有限势垒磁镜中的快离子损失与镜比收益_中文主稿.html) · [主稿图表及数值核对](../code/mirror_article.py)

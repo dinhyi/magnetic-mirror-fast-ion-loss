@@ -1,0 +1,67 @@
+\clearpage
+\section*{Guide to the proofs}
+\addcontentsline{toc}{section}{Guide to the proofs}
+
+\paragraph{Which crossing is counted?}
+Start with \S\ref{sec:counts}. The expected number of qualifying
+crossings on a free path is available exactly. Subtract the expected
+number after the first exit to get the escape probability. All three
+proofs use this identity, but they estimate the later crossings on
+different length scales.
+
+\paragraph{Fixed separation.}
+Appendix~\ref{app:6} counts ordered pairs and bounds the contribution
+from triples. The main difficulty is to rule out a singular contribution
+from a very short return to the same end. For the numerical evaluation
+of the pair coefficient go directly to \S\ref{t6:compute}.
+
+\paragraph{Shorter mirrors.}
+Appendix~\ref{app:4} estimates the sum of returns from a specified
+first exit and recovers the leading law \eqref{eq:transition}.
+Appendix~\ref{app:12} keeps the dependence on the angle at that exit.
+It constructs a weight for which the return sum can be replaced by
+a scalar integral and bounds the resulting error for all time cutoffs.
+This last step is needed even if the integral gives a very accurate
+estimate of the number of later crossings.
+
+\paragraph{Two consequences.}
+Appendix~\ref{app:gains} obtains the extra term needed to subtract
+two first-entry losses in \eqref{eq:instant}. It also gives a sufficient
+condition for the gain to survive the flight delay.
+Appendix~\ref{app:cor} derives the periodic correction and separates
+its contribution from the larger logarithmic term in \eqref{eq:loglog}.
+
+\section*{Data, code and reproducibility}
+\addcontentsline{toc}{section}{Data, code and reproducibility}
+The \href{\datarepo}{archived computation and figure scripts}
+are pinned to Git revision \texttt{98bef11}. Figure~\ref{fig:path} uses a
+single illustrative trajectory (seed 118). The script
+\sourcefile{code/jpp_figures.py}{code/jpp\_figures.py} reproduces all
+three figures. Under \href{\datarepo/data/flight}{\texttt{data/flight}}, the pair
+coefficient and trajectory estimates are in
+\sourcefile{data/flight/second_summary.csv}{second\_summary.csv} and
+\sourcefile{data/flight/second_compare.csv}{second\_compare.csv}.
+The inputs to tables~\ref{tab:gain} and~\ref{tab:limit} are
+\sourcefile{data/flight/short.csv}{short.csv},
+\sourcefile{data/flight/target.csv}{target.csv} and
+\sourcefile{data/flight/refined.csv}{refined.csv}. The files give
+sample sizes, seeds and unrounded estimates.
+The \href{\datablob/data/flight/README.md}{flight calculations}
+give the sampling procedure. See the
+\href{\datablob/data/flight/SECOND.md}{pair calculations} for the
+two deterministic evaluations in \S\ref{t6:compute}. The
+\href{\datablob/data/flight/EXTENSION.md}{transition and stopping tests}
+and the \href{\datablob/data/flight/JOINT.md}{joint collision and flight
+calculations} include commands for regenerating the simulation summaries.
+
+\section*{Use of generative AI}
+\addcontentsline{toc}{section}{Use of generative AI}
+OpenAI Codex was used extensively in developing the mathematical
+formulation, deriving and checking proofs, searching the literature,
+implementing numerical algorithms, analysing simulation output and
+preparing the plots. It also assisted with writing, translating the
+Chinese research drafts and preparing the \LaTeX{} sources. The English
+draft was prepared with GPT-6 in December 2026. The figures are
+computed from the trajectory and numerical data identified above.
+This version is circulated for scientific review. Independent review
+by the prospective authors is pending.

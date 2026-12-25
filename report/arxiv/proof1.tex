@@ -1,0 +1,522 @@
+\section{Proof of Theorem~\ref{thm:6} at fixed separation}\label{app:6}
+
+We establish two counting identities for the free trajectory
+\eqref{eq:model}. They hold for every $\ell>0$ and will also be
+used in the proofs of Theorems~\ref{thm:4} and~\ref{thm:12}. We then
+fix $\ell$, reduce the expansion to two estimates on the free
+transition density, and prove those estimates down to zero time lag.
+Write $Y=R\ell$ and $\gamma_s=\zeta(s)/(4\kappa(s))$.
+
+\subsection{Counting crossings and restarting at first exit}\label{sec:counts}
+
+Let $N$ be the counting measure with a point at $(s,p)$ for every
+crossing of $Z_s\in\ell\mathbb Z$ with $|\xi_s|>b_s$ before $T$, where
+\[
+ b_s=\sqrt{1-\zeta(s)/R},\qquad p=\frac{R(1-\xi_s^2)}{\zeta(s)}.
+\]
+Let $\mu$ be the law of the first such point, with zero contribution
+from trajectories without an exit. Its time marginal is $\mathrm d G_{R,\ell}$.
+
+Condition on the angular trajectory and put $z_s=Z_s-Z_0$. The initial
+phase is uniform and independent of this trajectory. For a bounded
+measurable weight $h_s$ depending on time and the angular trajectory,
+the one-dimensional area formula for the Lipschitz map $s\mapsto z_s$,
+summed over translates of one period, gives
+\[
+ \frac{1}{\ell}\int_0^\ell
+     \sum_{s:\,x+z_s\in\ell\mathbb Z}h_s\,\mathrm d x
+ =\frac{1}{\ell}\int_0^T h_s|z'_s|\,\mathrm d s
+ =\int_0^T h_s\frac{|\xi_s|}{\ell\kappa(s)}\,\mathrm d s.
+\]
+In particular, the expected number of all crossings is at most
+$B/\ell$, with $B=\int_0^T\mathrm d s/\kappa(s)$. Thus there are almost surely
+only finitely many. Choosing $h_s$ successively to indicate
+$\xi_s=0$, $|\xi_s|=b_s$, $|\xi_s|=1$ and $s\in\{0,T\}$ excludes each
+of these crossings almost surely. The first indicator kills the speed
+factor, the next two have zero probability at each deterministic time
+and the last has zero time integral. Indeed, the free angular diffusion
+preserves the uniform law on the sphere, so $m=|\xi_s|$ is uniform on
+$[0,1]$. On $b_s<m<1$ the change of variable to $p$ gives
+$m\,\mathrm d m=-\zeta(s)\,\mathrm d p/(2R)$. Hence
+\begin{equation}\label{t4:flux}
+ \mathbb E N(\mathrm d s\,\mathrm d p)
+   =\frac{\zeta(s)}{2R\ell\kappa(s)}\,\mathrm d s\,\mathrm d p
+   =\frac{2\gamma_s}{Y}\,\mathrm d s\,\mathrm d p,\qquad 0<p<1 .
+\end{equation}
+
+For fixed $\ell$ and $R$, almost every free trajectory has a finite
+list of crossings, all strictly separated from the cone boundary at
+their respective times. Small enough changes of $R$ leave the first
+qualifying index unchanged on that trajectory. Bounded convergence
+therefore gives continuity of $K_{R,\ell}$ in $R$. Increasing $R$ can
+only remove qualifying crossings, so the exit energy cannot increase.
+For $R_1<R_2$, choose initial positive cosines in a closed interval of
+positive length strictly between the two boundaries at birth. With
+positive probability they stay between the boundaries for a short
+deterministic time, by continuity of the paths and boundaries. Choosing
+the independent initial location sufficiently close to the next section
+then ensures a crossing in that time. The exit for $R_2$ occurs later
+or is absent. Since $u$ decreases strictly and $u>d$ before $T$, the
+decrease in the mean energy is strict.
+
+For $f\in C([0,T]\times[0,1])$ define $Jf(s,p)$ to be the expected sum
+of $f$ over qualifying crossings in $(s,T)$ for a free trajectory
+started at time $s$ on $Z=0$ with cosine $\sqrt{1-p\zeta(s)/R}$.
+This definition includes $p=1$, and we put $Jf(T,p)=0$. Translation,
+reflection and rotation about the axis remove the dependence on the
+section, sign and azimuth. A reversal followed by a return to the same
+section counts, whereas the starting point is excluded.
+
+The first qualifying time $\sigma$ is a stopping time. Indeed, hit the
+closed sets given by $Z_s\in\ell\mathbb Z$, $|\xi_s|\ge b_s+1/j$ and
+$s\le T-1/j$, with a missing hit assigned time $+\infty$. These times
+decrease to $\sigma$ by finiteness of the crossing list. The filtration
+is taken right-continuous. The strong Markov property at $\sigma$ gives
+\begin{equation}\label{t4:renewal}
+ \int f\,\mathrm d\mathbb E N=\int(f+Jf)\,\mathrm d\mu .
+\end{equation}
+This identity also holds for bounded measurable weights, first by
+conditioning for non-negative weights and then by subtraction.
+
+\subsection{Ordered crossing counts}\label{t6:counting}
+
+List the qualifying crossings on the free trajectory as
+$s_1<\cdots<s_N$, writing $N$ here for their total number. Define
+\[
+ M_j[w]=\mathbb E\sum_{i_1<\cdots<i_j}w(s_{i_j}).
+\]
+The coefficient of $w(s_i)$ in the first count is one, in the pair
+count it is $i-1$ and in the triple count it is $\binom{i-1}{2}$.
+Only $i=1$ should contribute to the exit. After subtraction of the pair
+count the correction vanishes for $i=1,2$ and equals
+$i-2\le\binom{i-1}{2}$ for $i\ge3$. Thus for $w\ge0$,
+\begin{equation}\label{t6:inclusion}
+ 0\le \int w\,\mathrm d G_{R,\ell}-(M_1[w]-M_2[w])\le M_3[w].
+\end{equation}
+For signed $w$ the absolute error is at most $M_3[|w|]$. The weight in
+the subtraction always belongs to the later crossing.
+
+Equation \eqref{t4:flux} gives $M_1[w]=C_\ell[w]/R$. For the pair
+count write the angular flux measure as
+\[
+ \mathrm d\lambda_s(\boldsymbol{n})=
+ \mathbf 1_{\{|\boldsymbol{e}\cdot\boldsymbol{n}|>b_s\}}
+ \frac{|\boldsymbol{e}\cdot\boldsymbol{n}|}{\ell\kappa(s)}\,\frac{\mathrm d\Omega(\boldsymbol{n})}{4\upi}.
+\]
+The free direction and phase have the uniform product law at every
+time, since even conditional on the angular trajectory the phase is
+a uniform translate. With $p_\ell$ measured relative to
+$\mathrm d\Omega'/(4\upi)\,\mathrm d x'/\ell$, the pair formula is
+\begin{equation}\label{t6:pair}
+ \begin{aligned}
+ M_2[w]&=\int_{0<s<t<T}w(t)\,D_\ell(s,t)\,\mathrm d s\,\mathrm d t,\\
+ D_\ell(s,t)&=\iint p_\ell(s,t;\boldsymbol{n},0;\boldsymbol{n}',0)
+           \,\mathrm d\lambda_s(\boldsymbol{n})\,\mathrm d\lambda_t(\boldsymbol{n}').
+ \end{aligned}
+\end{equation}
+For $M_j$ integrate over strictly ordered times, with $j$ flux
+measures and the product of the $j-1$ transition densities between
+consecutive times.
+
+These are weighted Kac--Rice formulas for ordered crossing times.
+For general results on weights and factorial moments see
+\citet{arm}. We verify the formulas directly because the position is
+an integral of the noisy direction and crossings are marked.
+
+First test against continuous functions of
+times and directions compactly supported in the open set
+$0<s_1<\cdots<s_j<T$, $|\boldsymbol{e}\cdot\boldsymbol{n}_i|>c$ for all $i$, with
+$0<c<1$. Replace each section count by
+$\rho_\epsilon(Z_s)|\xi_s|\,\mathrm d s/\kappa(s)$, where $\rho_\epsilon$ is
+a non-negative smooth periodic approximate identity of integral one
+against $\mathrm d x$ in a period. A change of variable on each interval of
+monotone motion gives the transverse crossing sum in the limit.
+
+For an integrable bound, begin an interval when $|\xi|$ reaches $c$,
+end it at $c/2$ and resume at the next visit to $c$. If $|\xi_0|\ge c$,
+start immediately. On every completed interval the cosine changes by
+at least $c/2$, so the number of intervals is at most
+$1+C_{T,c}[\xi]_{1/4}^4$. Here $[\cdot]_{1/4}$ denotes the H\"older
+seminorm. It has moments of every finite order, by the bounded
+coefficients of spherical diffusion, the increment moment bound
+$\mathbb E|\xi_v-\xi_u|^p\le C_{p,T}|v-u|^{p/2}$ for $p\ge2$ and
+the Kolmogorov continuity estimate with arbitrarily large $p$.
+On each interval the integral of the approximate count is at most
+$1+B/\ell$, where $B=\int_0^T\mathrm d s/\kappa(s)$ is the path length
+bound. The product of any fixed number of counts restricted to the
+support thus has an integrable majorant.
+
+Taking expectations before the limit gives the product of transition
+densities by the Markov property. On the time support all gaps are
+bounded below, so the densities are continuous and bounded by the
+argument in \S\ref{t6:kernel} below. Each phase integration is relative
+to $\mathrm d x/\ell$, contributing exactly one factor $1/\ell$ on taking
+the limit. This proves equality of measures on the open set, without
+any assumption on atoms of the time differences. Choose $c$ below
+the minimum qualifying cosine. We can now impose the cap restrictions
+and bounded measurable time weights, exhausting the strictly ordered
+domain by compact subsets. For signed weights use the two parts
+separately. Finiteness follows also from the interval bound above.
+
+\subsection{Averaging over the polar caps}
+
+In each hemisphere write $\boldsymbol{n}=(\boldsymbol{y},\pm\sqrt{1-|\boldsymbol{y}|^2})$ in coordinates
+with third axis $\boldsymbol{e}$. The projected area satisfies
+$|\boldsymbol{e}\cdot\boldsymbol{n}|\mathrm d\Omega=\mathrm d^2\boldsymbol{y}$. Thus each cap has flux mass
+$\zeta(s)/(4R\ell\kappa(s))$, giving $A_s/R$ in total. Under the
+normalised flux measure the signs have equal weights and $\boldsymbol{y}$ is
+uniform in the disc of radius $\sqrt{\zeta(s)/R}$. The four sign pairs
+in \eqref{t6:pair} consequently have weights $1/4$ at the poles.
+All dependence between the two crossings remains in $p_\ell$.
+No distribution for the direction of the first exit has been assumed.
+
+Take $R\ge3$. In all four chart pairs, for
+$|\boldsymbol{y}|,|\boldsymbol{y}'|\le1/\sqrt3$, let $P_0$ bound the section density and
+$P_2$ bound the operator norm of its Hessian in $(\boldsymbol{y},\boldsymbol{y}')$,
+uniformly for $0\le s<t\le T$. Their finiteness is proved below.
+Expand to first order at $(0,0)$ for each sign pair. The linear part
+averages to zero. Since $\mathbb E|\boldsymbol{y}|^2=\zeta(s)/(2R)$, the average
+Taylor remainder is at most
+$P_2[\zeta(s)+\zeta(t)]/(4R)\le P_2/(2R)$. Consequently
+\[
+ \left|D_\ell(s,t)-\frac{A_s A_t}{R^2}\mathcal P_\ell(s,t)\right|
+ \le \frac{P_2 A_s A_t}{2R^3}.
+\]
+Set $C=C_\ell[1]=\int_0^T A_s\,\mathrm d s$. The ordered integral of
+$\prod_{i=1}^j A_{s_i}$ is $C^j/j!$ by symmetry, so
+\[
+ M_j[|w|]\le \frac{\|w\|_\infty P_0^{j-1}}{j!}
+                \left(\frac C R\right)^j .
+\]
+Combining the pair estimate with \eqref{t6:inclusion} yields
+\begin{equation}\label{t6:remainder}
+ \left|\int w\,\mathrm d G_{R,\ell}
+        -\frac{C_\ell[w]}R+\frac{B_\ell[w]}{R^2}\right|
+ \le \frac{\|w\|_\infty}{R^3}
+       \left(\frac{P_2 C^2}{4}+\frac{P_0^2 C^3}{6}\right).
+\end{equation}
+The first term accounts for the finite cap radii and the second for
+the correction from three or more crossings. The integral for
+$B_\ell[w]$ already orders the two times, so it carries no additional
+factor $1/2$. Replacing $w$ by $w\mathbf 1_{[0,t]}$ leaves the bound
+unchanged. This proves the expansion \eqref{eq:second} subject to the
+density estimates.
+
+More generally, truncation after $k$ terms of inclusion and exclusion
+gives coefficient $\sum_{j=1}^k(-1)^{j-1}\binom{i-1}{j-1}$ at the
+$i$th crossing. This is exact for $i\le k$ and for $i>k$ has magnitude
+$\binom{i-2}{k-1}\le\binom{i-1}{k}$ by Pascal's identity. The error is
+therefore bounded by $M_{k+1}[|w|]$. Taylor expansion of the products of
+densities on the discs to any fixed order leaves only even powers of
+the radii after averaging. The derivative bounds below thus allow an
+expansion to each fixed order in $1/R$ without logarithms. Its constants
+can depend on $\ell$.
+
+\subsection{Regularity of the transition density}\label{t6:kernel}
+
+Let $h=t-s>0$. We show that for $|\boldsymbol{e}\cdot\boldsymbol{n}|\ge3/4$ the section
+density $p_\ell(s,t;\boldsymbol{n},0;\boldsymbol{n}',0)$ and any fixed derivatives with
+respect to both directions are $O_{\ell,m}(h^m)$ as $h\downarrow0$
+for every $m>0$. For $h$ bounded away from zero they are uniformly
+bounded for all endpoint directions. At very short times a different
+section is out of reach and return to the same one requires a large
+turn. The following argument converts this observation into bounds
+on the density and its derivatives.
+
+First work on the line and set $\beta(r)=1/\kappa(s+r)$ for
+$0\le r\le h$, with $0<\beta_-\le\beta\le\beta_+$. Use the rotation
+representation
+\[
+ \begin{aligned}
+ \mathrm d U_r&=\sqrt2\sum_{i=1}^3[\boldsymbol{e}_i]_\times U_r\circ\mathrm d W_r^i,
+                   \qquad U_0=I,\\
+ \boldsymbol{n}_r&=U_r\boldsymbol{n},\qquad
+ Y_h=\int_0^h\beta(r)\boldsymbol{e}\cdot U_r\boldsymbol{n}\,\mathrm d r ,
+ \end{aligned}
+\]
+where $[\boldsymbol{v}]_\times\boldsymbol{x}=\boldsymbol{v}\times\boldsymbol{x}$ and the $W^i$ are independent
+standard Brownian motions. The Stratonovich rotations preserve the
+sphere and the sum of squares of the three rotation fields is the
+spherical Laplacian. To use Euclidean densities introduce an independent
+standard normal $G$ and the four-dimensional vector
+$\boldsymbol{X}=(\mathrm e^G U_h\boldsymbol{n},Y_h)$. This adds an independent radial coordinate
+to the final direction while preserving the displacement. Let $\Pi_n$
+be orthogonal projection onto $\boldsymbol{n}^\perp$, and define
+\[
+ \begin{aligned}
+ \boldsymbol{B}_a&=\int_a^h\beta(r)\Pi_n U_r^{\mathsf T}\boldsymbol{e}\,\mathrm d r,\qquad
+ \bar{\boldsymbol{B}}=h^{-1}\int_0^h\boldsymbol{B}_a\,\mathrm d a,\\
+ V&=\int_0^h|\boldsymbol{B}_a-\bar{\boldsymbol{B}}|^2\,\mathrm d a .
+ \end{aligned}
+\]
+For $a\le r$, insertion of the $i$th infinitesimal rotation at $a$
+and propagation by $U_rU_a^{\mathsf T}$ give the Malliavin derivative
+\[
+ D_a^i\boldsymbol{n}_r=\sqrt2\,U_r\big((U_a^{\mathsf T}\boldsymbol{e}_i)\times\boldsymbol{n}\big).
+\]
+Since the $U_a^{\mathsf T}\boldsymbol{e}_i$ form an orthonormal basis and cross
+product with $\boldsymbol{n}$ preserves lengths on $\boldsymbol{n}^\perp$, the covariance
+quadratic form on $\boldsymbol{v}\perp U_h\boldsymbol{n}$ and displacement component $q$ is
+\[
+ 2\int_0^h|\mathrm e^G U_h^{\mathsf T}\boldsymbol{v}+q\boldsymbol{B}_a|^2\,\mathrm d a .
+\]
+The independent noise $G$ contributes the radial variance
+$\mathrm e^{2G}$ with zero cross terms. The tangential block is
+$2h\mathrm e^{2G}I_2$. Minimising over $\boldsymbol{v}$ subtracts the mean of $\boldsymbol{B}_a$
+and gives the Schur complement $2V$. Thus the Malliavin covariance
+$\Gamma$ of $\boldsymbol{X}$ satisfies
+\begin{equation}\label{t6:cov}
+ \det\Gamma=\mathrm e^{2G}(2h\mathrm e^{2G})^2(2V)=8\mathrm e^{6G}h^2V .
+\end{equation}
+
+\subsection{Uniform inverse moments and Fourier inversion}
+
+On the rescaled interval $[0,1]$ put
+\[
+ M=h^{-1/2}\sup_{0\le r\le1}|\Pi_n U_{hr}^{\mathsf T}\boldsymbol{e}|,\qquad
+ Q=1+h^{-1/2}[U_{h\cdot}^{\mathsf T}\boldsymbol{e}]_{1/4}.
+\]
+Every positive moment of $Q$ is bounded uniformly for $0<h\le T$.
+Indeed, the $p$th moments of the increments of
+$h^{-1/2}U_{h\cdot}^{\mathsf T}\boldsymbol{e}$ are bounded by
+$C_{p,T}|u-v|^{p/2}$ for $p\ge2$, by the bounded drift and diffusion
+on the rotation group. Taking $p$ sufficiently large in the continuity
+estimate gives the assertion.
+
+To control small $M$, condition on $U_r$. The rotation after a further
+time $v$ is $\widetilde U_v U_r$, with $\widetilde U$ independent and
+started at the identity. The law of the isotropic rotation is invariant
+under inversion, since its generator is the bi-invariant Laplacian.
+Thus $U_r^{\mathsf T}\widetilde U_v^{\mathsf T}\boldsymbol{e}$ has the spherical
+heat kernel started at $U_r^{\mathsf T}\boldsymbol{e}$. Split $[0,h]$ into $k$
+equal intervals. The conditional angular density at each right
+endpoint is bounded by $C_T k/h$, since the absolute value of the
+heat kernel relative to uniform probability is bounded by
+\[
+ \sum_{j\ge0}(2j+1)\mathrm e^{-j(j+1)v}\le C_T/v,\qquad 0<v\le T .
+\]
+Here one uses the Legendre expansion, $|P_j|\le1$ on $[-1,1]$ and
+comparison with a Gaussian integral. For sharper bounds with explicit
+angular dependence see \citet[Theorem~1]{nowak}. The event $M<x$ requires each of
+these directions to fall in the two caps
+$|\Pi_n\boldsymbol{n}'|<\sqrt h\,x$ of total area at most $Chx^2$ (use the
+whole sphere when $\sqrt h\,x\ge1$). Successive conditioning gives
+$\Pr(M<x)\le(C'_T k x^2)^k$. For any $p>0$ take $2k>p$ and integrate
+$p x^{-p-1}\Pr(M<x)$ on $(0,1)$ to obtain a uniform bound on
+$\mathbb E M^{-p}$. Rotation of the cap centres does not change it.
+
+At a time attaining the maximum in $M$, choose the unit vector in the
+direction of that projection. The component along it stays at least
+$\sqrt h M/2$ on an interval of rescaled length
+$b=c\min\{1,(M/Q)^4\}$ containing the maximum, for a sufficiently small
+absolute $c>0$. This follows directly from the H\"older bound, also at
+an endpoint. The corresponding component $F(r)$ of $\boldsymbol{B}_{hr}$ on that
+interval $I$ has derivative of fixed sign and magnitude at least
+$\beta_- h^{3/2}M/2$. The local mean minimises the squared deviation
+on $I$. Hence
+\[
+ \begin{aligned}
+ V&\ge h\int_I|F(r)-\bar F_I|^2\,\mathrm d r\\
+  &=\frac{h}{2b}\int_{I^2}|F(r)-F(t)|^2\,\mathrm d r\,\mathrm d t
+    \ge c' h^4 M^2 b^3 .
+ \end{aligned}
+\]
+It follows that
+\begin{equation}\label{t6:inverse}
+ \begin{aligned}
+ (V/h^4)^{-p}&\le C_p M^{-2p}\big(1+(Q/M)^{12p}\big),\\
+ \sup_{s,h,\boldsymbol{n}}\mathbb E[(V/h^4)^{-p}]&<\infty .
+ \end{aligned}
+\end{equation}
+The second assertion follows by H\"older's inequality using only
+inverse moments of $M$ and positive moments of $Q$. These bounds hold
+for any deterministic $\beta$ with the same positive lower and upper
+bounds, since the variance estimate uses only these bounds. Together with
+\eqref{t6:cov} and the Gaussian exponential moments, this gives
+$\mathbb E[(\det\Gamma)^{-p}]\le C_p h^{-6p}$.
+
+We detail how to use these bounds for density derivatives. Include
+the independent Gaussian coordinate in the derivative $D$. Iterating
+the rotation derivative formula gives finite products of rotations
+and bounded rotation generators at ordered times, for each fixed
+order. Integration over the noise times, the boundedness of $\beta$
+and the moments of $\mathrm e^G$ give uniform bounds on $\boldsymbol{X}$ and its initial
+direction derivatives in all Malliavin Sobolev norms of finite positive
+integer order and finite moment index greater than one. Direction
+derivatives are taken on a finite family of relatively compact
+coordinate patches covering the sphere.
+
+For a smooth random weight $Z$ the integration by parts identity is
+\begin{equation}\label{t6:ibp}
+ \mathbb E[Z\,\partial_i\varphi(\boldsymbol{X})]
+  =\mathbb E[\varphi(\boldsymbol{X})\,\delta(Zv_i)],\qquad
+ v_i=\sum_j(\Gamma^{-1})_{ji}D X_j ,
+\end{equation}
+where $X_j$ are the components of $\boldsymbol{X}$ and $\delta$ is the divergence
+operator. Here we use duality, divergence bounds and iteration
+\citep[Proposition~5.24, Corollary~5.25, Theorem~6.7 and Lemma~6.8]{hairer}.
+For the finite-dimensional version of the integration-by-parts
+argument see \citet[\S3]{hairer2011}. Here the adjugate formula and
+the determinant estimate bound
+$\Gamma^{-1}$ in each finite moment by a fixed power of $h^{-1}$.
+Differentiating gives
+$D\Gamma^{-1}=-\Gamma^{-1}(D\Gamma)\Gamma^{-1}$,
+and higher derivatives are finite sums of products of the same kind.
+H\"older's inequality and the divergence estimates therefore incur only
+a finite power of $h^{-1}$ in any fixed number of iterations.
+
+Take $Z=1$ or the smooth cutoff below. Initial direction derivatives
+of order $\alpha$ of the characteristic function introduce at most
+$|\alpha|$ powers of the frequency $\boldsymbol{\lambda}$ and random
+weights with the bounds just proved. For $|\boldsymbol{\lambda}|\ge1$
+apply \eqref{t6:ibp} $N$ times along a component of maximal absolute
+frequency. Each application gains a factor at most
+$2/|\boldsymbol{\lambda}|$. Estimate lower frequencies directly.
+For some finite $q=q(\alpha,N)$ this gives
+\begin{equation}\label{t6:fourier}
+ \left|\partial_n^\alpha\mathbb E
+ [Z\mathrm e^{\mathrm i\boldsymbol{\lambda}\cdot\boldsymbol{X}}]\right|
+ \le C_{\alpha,N,T}h^{-q}(1+|\boldsymbol{\lambda}|)^{|\alpha|-N}.
+\end{equation}
+One may first truncate the exponential test on a large ball and
+remove that truncation using the moment bounds. Choose
+$N>4+|\alpha|+|\gamma|$. The bound is then integrable even after
+multiplication by $|\boldsymbol{\lambda}|^{|\gamma|}$. Fourier
+inversion gives the joint density and its mixed derivatives of
+initial order $\alpha$ and final order $\gamma$, including displacement
+derivatives. Away from $h=0$ continuity of the paths and of the
+displacement integral in $(s,h)$, followed by dominated convergence
+in the Fourier integral, gives a jointly continuous version. For the
+unweighted density evaluate the radial coordinate at one. Dividing by
+the independent lognormal density there and passing from surface area
+to uniform angular probability multiplies the result by
+$4\upi\sqrt{2\upi}$. This gives the line density
+$P(s,t;\boldsymbol{n},\boldsymbol{n}';x)$ relative to $\mathrm d\Omega'/(4\upi)\,\mathrm d x$.
+No time derivatives of high order of $\kappa$ have been used.
+
+\subsection{Short returns to a section}\label{t6:cutoff}
+
+For $h<\ell/(2\beta_+)$ the only possible displacement from a section
+to a section is zero. In \eqref{t6:ibp} introduce
+$Z=\chi(Y_h/h)$, where $\chi$ is smooth, equals one near zero and is
+supported in $(-\beta_-/4,\beta_-/4)$. If $|\boldsymbol{e}\cdot\boldsymbol{n}|\ge3/4$, its
+support requires
+\[
+ \sup_{0\le r\le h}|U_r\boldsymbol{n}-\boldsymbol{n}|\ge1/2.
+\]
+Indeed, otherwise the signed axial cosine has constant sign and
+magnitude greater than $1/4$ throughout the flight. The event displayed
+has probability $O(h^m)$ for any $m>0$, by the moment bounds for the
+supremum of increments of the rotation (the martingale maximal
+inequality gives $C_p h^{p/2}$ for its $p$th moment for $h\le1$).
+All mixed noise and initial direction derivatives of the cutoff
+contain $\chi$ or a derivative of $\chi$, supported on the same event.
+At each iteration expand
+$\delta(Zv)=Z\delta(v)-\langle DZ,v\rangle$.
+Every term then retains a cutoff factor or one of its derivatives.
+The remaining weights cost at most fixed powers of $h^{-1}$, so
+H\"older's inequality with the event probability replaces $h^{-q}$ in
+\eqref{t6:fourier} by any prescribed $h^m$. The same argument applies to
+smooth cutoffs in final direction and scaled displacement whose support
+requires a fixed angular excursion, provided the derivatives cost only
+fixed powers of $h^{-1}$. Near zero displacement the chosen weighted
+density and all its derivatives agree with their unweighted versions.
+
+Periodisation with respect to the uniform phase law gives
+\begin{equation}\label{t6:periodic}
+ p_\ell(s,t;\boldsymbol{n},0;\boldsymbol{n}',0)
+    =\ell\sum_{j\in\mathbb Z}P(s,t;\boldsymbol{n},\boldsymbol{n}';j\ell).
+\end{equation}
+Only finitely many terms can contribute for fixed $\ell$, since
+$|Y_h|\le B$. For general initial and final phases one shifts the
+argument by their difference. The short-time estimate at zero and
+the continuity bounds away from zero prove the claimed estimates on
+the section density. In particular, all the charts used for
+\eqref{t6:remainder} have $|\boldsymbol{e}\cdot\boldsymbol{n}|\ge\sqrt{2/3}>3/4$.
+
+\subsection{Strict positivity at zero displacement}
+
+It remains to show that $B_\ell[w]>0$ for continuous $w\ge0$ that is
+not identically zero. First apply the diffusion support theorem
+\citep[Theorem~9.4]{frizhairer} to the angular equation, cutting off
+the rotation fields smoothly outside a neighbourhood of the sphere
+to obtain bounded smooth fields without changing spherical paths.
+Every smooth spherical path $\boldsymbol{\gamma}$ from $\boldsymbol{n}$ is
+realised by the control
+$\dot{\boldsymbol{h}}_{\mathrm{ctrl}}=
+\boldsymbol{\gamma}\times\dot{\boldsymbol{\gamma}}/\sqrt2$,
+since $(\boldsymbol{\gamma}\times\dot{\boldsymbol{\gamma}})
+\times\boldsymbol{\gamma}=\dot{\boldsymbol{\gamma}}$.
+The map from the path to its endpoint and displacement is continuous
+in the uniform norm. Join the starting direction to the two poles
+and then to any prescribed endpoint by arbitrarily short smooth
+connections. Varying the time spent at the poles approximates every
+displacement in
+$(-\int_0^h\beta(r)\,\mathrm d r,\int_0^h\beta(r)\,\mathrm d r)$,
+because the cumulative integral of $\beta$ is continuous and strictly
+increasing. The support thus contains this entire open interval times
+the sphere. The positivity set of the continuous density is open and
+dense there.
+
+To obtain positivity at the specified point, split the time interval
+in half. Propagate forward from $(\boldsymbol{n},0)$ to the midpoint and backward
+from $(\boldsymbol{n}',0)$ to the midpoint. Relative to uniform angular probability
+times Lebesgue measure, the backward kernel is the transpose of the
+forward kernel on the second half, with velocity coefficient
+$-\beta(h-r)$ in reversed time. Indeed, reversing the stationary
+spherical path preserves its law by reversibility, and translating the
+initial position by its displacement preserves Lebesgue measure.
+This proves the transpose identity against test functions and hence
+pointwise by continuity. The reversed kernel has the same support
+property by reflection of displacement. The two accessible sets at the
+midpoint share an open set containing every direction and a small open
+interval about zero displacement. Within it both positivity sets are
+open and dense, so their intersection contains a non-empty open set.
+The composition integral over that set is strictly positive.
+Continuity of the densities and bounded displacement ensure that the
+composition identity holds pointwise. Thus $P(s,t;\boldsymbol{n},\boldsymbol{n}';0)>0$
+for every pair of directions and $s<t$. The $j=0$ term of
+\eqref{t6:periodic} gives strict positivity also on the periodic
+section. Since $A_s A_t w(t)>0$ on a set of positive measure in the
+ordered triangle, $B_\ell[w]>0$, completing the proof.
+
+\subsection{Evaluating the second coefficient}\label{t6:compute}
+
+To compute the line in figure~\ref{fig:history}\textit{a}, expand the spatial
+density in Fourier modes of wavenumber $\omega_k=2\upi k/\ell$. Both poles
+are invariant under rotations about the axis, so only the axisymmetric
+angular modes $\sqrt{2j+1}\,P_j(\xi)$ contribute. Here $P_j$ is the Legendre
+polynomial of degree $j$. In this basis let $J$ be diagonal and $V$ symmetric
+tridiagonal with zero diagonal. Their entries and the polar evaluation
+vector $b$ are
+\[
+ J_{jj}=j(j+1),\qquad
+ V_{j,j+1}=\frac{j+1}{\sqrt{(2j+1)(2j+3)}},\qquad
+ b_j=\sqrt{2j+1}\,\mathbf1_{\{j\ {\rm even}\}} .
+\]
+The Legendre recurrence gives $V$ for multiplication by $\xi$.
+For constant $\kappa$, the same matrix occurs in the contour-length
+propagator for a semiflexible polymer \citep[eqs.~(10)--(14)]{stepanow}.
+Here the evaluation at both poles and subsequent sum over spatial
+modes impose the mirror crossing conditions. For general $\kappa$,
+\[
+ \partial_t U_k=-[J+\mathrm i\omega_k V/\kappa(t)]U_k,\qquad
+ U_k(s,s)=I,\qquad
+ \mathcal P_\ell(s,t)=\sum_{k\in\mathbb Z}b^{\mathsf T}U_k(s,t)b .
+\]
+The vector $b$ acts by evaluation and is not square summable. First keep
+$t-s\ge h_0>0$, where smoothness allows repeated integration by parts
+in space and angle. Sum the modes before sending $h_0$ to zero, using
+the short-return bound of \S\ref{t6:cutoff}. Individual modes can be
+singular at zero lag.
+
+For $\kappa=1$, use the matrix exponential at lag $h$ and integrate
+$\mathcal P_\ell(0,h)\int_h^T w(t)\zeta(t-h)\zeta(t)\,\dd t/(4\ell^2)$
+over $h$. At $\ell=0.10$ the finest Fourier calculation used
+$h_0=0.07$, $|k|\le1511$ and up to 127 angular modes. A second calculation
+used the same angular basis but inverted the spatial resolvent on the
+line before numerical Laplace inversion in time. At zero displacement
+it took the limit from the side opposite to the initial velocity, thus
+excluding self-contact at zero lag. The two values, $2.6989986018854$
+and $2.6989986018860$, measure numerical agreement without providing
+a truncation error bound.

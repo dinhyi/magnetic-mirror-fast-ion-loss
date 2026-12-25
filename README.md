@@ -4,11 +4,14 @@
 
 | 文稿 | GitHub 阅读 | 离线阅读 |
 |---|---|---|
+| 独立英文预印本，尚未上传 arXiv | [对读说明、文献与数据复核](report/arxiv/README.md) · [LaTeX 入口](report/arxiv/fast-ion-loss.tex) | [预印本 PDF](report/arxiv/fast-ion-loss.pdf) · [独立源码包](report/arxiv/fast-ion-loss-source.zip) |
 | 英文研究初稿，尚未投稿 | [JPP 格式、LaTeX 源码与复算说明](report/jpp/README.md) | [英文 PDF · 含定理 4、6、12 的完整证明](report/jpp/fast-ion-loss.pdf) |
 | 中文主稿 | [物理问题、主要结果和算例](report/有限势垒磁镜中的快离子损失与镜比收益_中文主稿.md) | [主稿 HTML](report/有限势垒磁镜中的快离子损失与镜比收益_中文主稿.html) |
 | 完整底稿 | [定理、附录和数值检验](report/有限势垒磁镜中的快离子损失与镜比收益_中文底稿.md) | [底稿 HTML](report/有限势垒磁镜中的快离子损失与镜比收益_中文底稿.html) |
 | 定理 4 和定理 6 的证明审计 | [88 项逐行核对与镜比收益反例](report/定理4和定理6的证明审计.md) | [审计报告 HTML](report/定理4和定理6的证明审计.html) |
 | 定理 12 的证明审计 | [48 项逐行核对与修订依据](report/定理12的证明审计.md) | [审计报告 HTML](report/定理12的证明审计.html) |
+
+独立预印本按出现顺序编号，定理 1、2、3 依次对应中文底稿和 JPP 稿的定理 6、4、12。下文沿用中文底稿的编号。
 
 定理 4 和定理 6 分别对应主稿式 (8) 和式 (6)，证明见底稿附录 D 和 G。主稿第 3.3 节构造了一列方阱，说明两个镜比下的损失首项都正确时，翻倍收益仍可能被大幅低估。[公式与数据复算](code/checks/audit_theorems4_6.py)
 

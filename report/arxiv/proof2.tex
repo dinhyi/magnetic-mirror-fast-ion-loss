@@ -1,0 +1,289 @@
+\section{Proof of Theorem~\ref{thm:4} for all separations}\label{app:4}
+
+We use the counting measure $N$, the marked first-exit law $\mu$
+and the expected return sum $Jf$ from \S\ref{sec:counts}.
+Their relation \eqref{t4:renewal} holds at every separation.
+The task is to estimate $Jf$ uniformly in $\ell$. As before
+$Y=R\ell$, $\gamma_s=\zeta(s)/(4\kappa(s))$ and
+$B=\int_0^T\dd s/\kappa(s)$. Write $L=\ln R$ and let
+$\kappa_{\min},\kappa_{\max}$ denote the minimum and maximum of
+$\kappa$. Constants denoted by $C$ may change from line to line
+and depend on the fixed slowing-down history and length unit.
+
+\subsection{An upper bound on later crossings}
+
+Take $R\ge3$, so every qualifying direction has $|\xi|>3/4$. Orient the
+axis along the initial flight and use $m=\pm\xi$ with that fixed sign
+until $m$ reaches $1/2$. Wait until $|\xi|$ reaches $3/4$, orient the
+axis again and repeat, stopping throughout at $T$. There are no
+qualifying crossings during the waits. The generator acting on the
+signed cosine is
+$\mathcal L=\partial_m((1-m^2)\partial_m)$, so
+$\mathcal L m^2=2-6m^2\le2$. Each completed wait increases $\xi^2$ by
+$5/16$, and at most one incomplete wait can decrease it by at most
+$1/4$. Apply the stopped martingale identity on each of the first $k$
+waits, taking empty intervals after $T$. Their lengths sum to at most
+$T$, so the number $N_k$ of completed waits satisfies
+$(5/16)\mathbb E N_k-1/4\le2T$. Monotone convergence bounds the mean
+number of restarts by $(16/5)(2T+1/4)$.
+
+On one oriented flight let $r$ be the distance remaining to a specified
+section ahead. Introduce
+\[
+ \begin{aligned}
+ \mathcal G&=\partial_s-(m/\kappa)\partial_r+\mathcal L,
+ &\psi&=(1-m^2)/2,\\
+ a&=\delta+\kappa(s)r,\qquad z=\psi/a,
+ &H_\delta&=\frac{\delta}{a}\exp(-z/2),\qquad \delta>0 .
+ \end{aligned}
+\]
+Using $\mathcal L\psi=3m^2-1$,
+$(1-m^2)(\psi')^2=2m^2\psi$ and $\mathcal G a=\kappa' r-m$ gives
+\[
+ \frac{\mathcal G H_\delta}{H_\delta}
+ =\frac{\kappa' r}{a}\left(-1+\frac z2\right)
+   +\frac{3m+1}{1+m}z-\frac{m}{1+m}z^2\le C .
+\]
+The negative quadratic term gives a uniform upper bound since
+$m\ge1/2$ and $\kappa'/\kappa$ is bounded. Stop the non-negative
+supermartingale $\mathrm e^{-Cs}H_\delta$ on reaching the section,
+ending the flight at $m=1/2$ or reaching $T$, whichever comes first.
+For $\delta=1/(4R)$ a qualifying hit has $H_\delta\ge\mathrm e^{-1}$.
+Starting at distance $r_0$, its probability is therefore at most
+$C/(1+Rr_0)$. At a restart $m=3/4$ and $\psi>0$ is fixed.
+Retaining the initial exponential gives $C/R$ even when the section is
+arbitrarily close, since $a^{-1}\exp[-\psi/(2a)]$ is bounded for $a>0$.
+
+The first flight faces sections at distances $n\ell$, $n\ge1$.
+After a restart at most $1+B/\ell$ sections can be reached in one
+flight. Conditioning at each restart and using the preceding bound on
+their mean number yields
+\begin{equation}\label{t4:bound}
+ \begin{aligned}
+ |Jf|&\le C\|f\|_\infty
+ \left(\sum_{1\le n\le B/\ell}\frac{1}{1+Rn\ell}
+                     +\frac{1+1/\ell}{R}\right)\\
+ &\le C'\|f\|_\infty\left(\frac{L}{Y}+\frac1R\right).
+ \end{aligned}
+\end{equation}
+The sum is at most $\ln(1+RB)/Y$ by integration of a decreasing
+function. For fixed $\ell$ the finite sum itself is $O_\ell(R^{-1})$.
+Since $\mu\le\mathbb E N$, \eqref{t4:renewal} then gives an
+$O_\ell(R^{-2})$ bound on the total mass of $\mathbb E N-\mu$.
+More generally the mass of $Y(\mathbb E N-\mu)$ is $O(L/Y+1/R)$.
+
+\subsection{The contribution of a nearby section}
+
+Start the first oriented flight at time $s_0\le T-\epsilon_0$, for
+fixed $\epsilon_0>0$, with a mark in $[0,1]$. Write
+$\bar f(s)=\int_0^1 f(s,p)\,\mathrm d p$. Let $D_f$ be the expected weight
+of the hit at distance $r_0$ on this flight, counting zero if the
+flight ends earlier or the hit fails to qualify. We claim that
+\begin{equation}\label{t4:local}
+ Rr_0D_f=\gamma_{s_0}\bar f(s_0)+o(1)
+ \qquad (r_0\to0,\quad Rr_0\to\infty)
+\end{equation}
+uniformly over these starting states and over any compact family of
+continuous $f$ in the uniform norm. The target shrinks with $R$, so we
+need an estimate on the scale of its hit probability.
+
+For $\epsilon>0$ put
+\[
+ X=1-m,\qquad A=\epsilon+2\kappa(s)r,\qquad
+ V=\frac{\epsilon}{A}\exp(-X/A).
+\]
+Since $\mathcal L X=2m$, $\mathcal G A=2\kappa' r-2m$ and
+$1-m^2-2mX=X^2$, differentiation gives
+\[
+ \frac{\mathcal G V}{V}=\frac{X^2}{A^2}
+             +\frac{2\kappa' r}{A}\left(\frac XA-1\right).
+\]
+At distance $y$ travelled set $a_y=\epsilon+2\kappa_{\max}(r_0-y)$.
+We have $(\kappa_{\min}/\kappa_{\max})a_y\le A\le a_y$. Absorbing the
+polynomial in $X/A$ into half the exponential therefore gives
+$|\mathcal G V|\le C(\epsilon/a_y)\exp[-X/(2a_y)]$.
+For each fixed $y$, apply the preceding supermartingale argument with
+the section at distance $y$ as target and $\delta=a_y$. Denote the
+event of reaching it on this flight by $E_y$ and the value of $X$
+there by $X_y$. At arrival $H_\delta=\exp[-\psi/(2a_y)]$, with
+$\psi\le X$, so
+\[
+ \mathbb E\big[\mathrm e^{-X_y/(2a_y)}\mathbf 1_{E_y}\big]
+       \le C\frac{a_y}{a_y+\kappa_{\min}y}.
+\]
+As $\mathrm d s/\mathrm d y=\kappa/m\le2\kappa_{\max}$, the expected integral of
+$|\mathcal G V|$ up to stopping is bounded by
+\[
+ C\epsilon\int_0^{r_0}\frac{\mathrm d y}{a_y+\kappa_{\min}y}
+ \le C'\epsilon\frac{r_0}{\epsilon+r_0}\le C'\epsilon.
+\]
+If $m=1/2$ is reached first, then
+$V\le\epsilon\sup_{a>0}a^{-1}\exp[-1/(2a)]\le C\epsilon$.
+Provided $2\kappa_{\max}r_0<T-s_0$, the terminal time cannot intervene.
+The stopped identity for $V$ now reads
+\begin{equation}\label{t4:laplace}
+ \mathbb E\big[\mathrm e^{-X_{\mathrm{hit}}/\epsilon}\mathbf 1_{E_{r_0}}\big]
+ =\frac{\epsilon}{A_0}\mathrm e^{-X_0/A_0}+O(\epsilon),
+ \qquad A_0=\epsilon+2\kappa(s_0)r_0 .
+\end{equation}
+Here $X_{\mathrm{hit}}=X_{r_0}$ uses distance as the subscript. This estimate
+holds for every $m_0\in[1/2,1]$ under the stated time condition.
+Its constant requires no fixed lower bound on $T-s_0$.
+
+Take $\epsilon=1/(\lambda R)$ and introduce the measure
+\[
+ \nu_R(\mathrm d x)=Rr_0\,\Pr(RX_{\mathrm{hit}}\in\mathrm d x,\ E_{r_0}).
+\]
+For initial marks in $[0,1]$, $X_0=O(1/R)$ and
+$X_0/A_0=O(1/(Rr_0))$. The scaled error in \eqref{t4:laplace} is
+$O(r_0/\lambda)$. Along any subsequence with $s_0\to s_*$, putting
+$\lambda=1+z$ gives
+\[
+ \int_0^\infty\mathrm e^{-zx}\mathrm e^{-x}\nu_R(\mathrm d x)
+ \longrightarrow\frac{1}{2\kappa(s_*)(1+z)},\qquad z\ge0 .
+\]
+This includes convergence of the total mass at $z=0$. The continuity
+theorem for Laplace transforms of finite measures gives weak convergence
+of $\mathrm e^{-x}\nu_R(\mathrm d x)$ to $\mathrm e^{-x}\mathrm d x/(2\kappa(s_*))$. On bounded
+intervals we can remove the tilt, since the limit charges no endpoint.
+
+The arrival time differs from $s_0$ by at most $2\kappa_{\max}r_0$.
+Since $\zeta$ is Lipschitz, the hit qualifies when
+\[
+ x<R(1-b_{\mathrm{hit}})=\zeta(s_0)/2+O(r_0+R^{-1}).
+\]
+The random threshold lies between deterministic bounds with the same
+limit, and the limiting measure gives their common boundary zero mass.
+The lower bound on $\zeta$ away from $T$ ensures that the mark
+$(2x-x^2/R)/\zeta_{\mathrm{hit}}$ differs uniformly from
+$2x/\zeta(s_*)$ by $o(1)$ on the qualifying range. Extending $f$
+constantly past $p=1$ if needed, the limiting scaled weight is
+\[
+ \frac{1}{2\kappa(s_*)}\int_0^{\zeta(s_*)/2}
+     f\left(s_*,\frac{2x}{\zeta(s_*)}\right)\mathrm d x
+ =\gamma_{s_*}\bar f(s_*).
+\]
+If uniformity failed, a sequence violating \eqref{t4:local} would
+have a subsequence along which both $s_0$ and $f$ converge, the latter
+uniformly. The bound $C/(1+Rr_0)$ on the qualifying probability
+allows replacement of $f$ by its limit even after multiplication by
+$Rr_0$. This contradicts the limit just obtained.
+
+\subsection{Control of exit mass in every time interval}
+
+For $I=[a,b]\subset[0,T]$ start at $a$ with the free uniform angular
+law, ignoring all earlier exits. Among the trajectories with
+$|\xi_a|<b_a$, let $F_a(v)$ be the unconditional mass that has first
+reached the cone boundary by $v\ge a$. Write $S_a(v)=b_a-F_a(v)$ and
+let $g_a(m,v)$ be the surviving density of $m=|\xi_v|$. Define
+\[
+ H_0(m)=-\ln(1-m^2),\qquad M(x)=\int_0^x H_0(m)\,\mathrm d m .
+\]
+Then $(1-m^2)H_0'=2m$ and $\mathcal L H_0=2$. Applying the even
+function to the signed cosine avoids any local time at $m=0$. Stop
+at the first boundary hit or $b<T$. The stopped cosine stays in
+$[-b_b,b_b]$ and $b_b<1$, so the stochastic integral has mean zero.
+Averaging the initial and final values and integrating the drift over
+the surviving mass yields
+\begin{equation}\label{t4:stopping}
+ \int_0^{b_b} H_0(m)g_a(m,b)\,\mathrm d m
+ +\int_a^b H_0(b_v)\,\mathrm d F_a(v)
+ = M(b_a)+2\int_a^b S_a(v)\,\mathrm d v .
+\end{equation}
+The free density is one, so $0\le g_a\le1$. As $H_0$ is increasing,
+the first integral is minimised at fixed mass by filling the interval
+$[0,S_a(b)]$ at density one. Thus, with $p_I=F_a(b)$ and
+$H_0(b_v)=L-\ln\zeta(v)\ge L$,
+\[
+ \begin{aligned}
+ Lp_I&\le 2(b-a)+M(b_a)-M(b_a-p_I)\\
+ &\le 2(b-a)+p_I(1-\ln p_I).
+ \end{aligned}
+\]
+The last bound integrates $-\ln(1-m)$ over $[1-p_I,1]$. It extends to
+$p_I=0$ by continuity and to $b=T$ by a left limit, since a first hit
+at $T$ would require the free direction to be at a pole at that time.
+The last term is at most one, giving $p_I=O(1/L)$, and substitution
+then gives $Lp_I\le2(b-a)+O(\ln L/L)$.
+
+An exit in $I$ requires either a free direction already in the cone
+at $a$, of probability $1-b_a\le1/R$, or a subsequent boundary hit.
+In addition $Y\mu$ is bounded by $Y\mathbb E N$. Combining these two
+estimates for the measure $\Lambda=(L+Y)\mu$ gives
+\begin{equation}\label{t4:window}
+ \Lambda(I\times[0,1])
+ \le 2(b-a)+2\int_a^b\gamma_s\,\mathrm d s+O(\ln L/L),
+\end{equation}
+uniformly in $\ell,a,b$. This bounds both the total mass and the mass
+near the ends of the time interval.
+
+\subsection{Summation over sections and recovery of the exit law}
+
+First suppose $Y\le L^2$ and $s\le T-\epsilon_0$. Let $f$ range over
+a compact family as in \eqref{t4:local}. On the first flight the
+sections with $n\ell<\sqrt L/R$ contribute $O(\sqrt L/Y)$ by counting
+them. Those with $1/L<n\ell\le B$ contribute $O((1+\ln L)/Y)$ by
+summing $C/(Yn)$, and all restarts contribute $O(1/R+1/Y)$.
+For the intermediate distances \eqref{t4:local} applies uniformly.
+Their harmonic sum is
+\[
+ \begin{aligned}
+ \sum_{\sqrt L/R\le n\ell\le1/L}\frac1n
+ &=\ln\frac{R}{LY}-\ln\max\{1,\sqrt L/Y\}+O(1)\\
+ &=L-\ln L-\ln\max\{\sqrt L,Y\}+O(1)\\
+ &=L+O(\ln L).
+ \end{aligned}
+\]
+The rounding error is bounded even for arbitrarily small $Y$.
+Taking the supremum of the error in \eqref{t4:local} before summing
+yields $YJf=L\gamma_s\bar f(s)+o(L)$. For $Y>L^2$,
+\eqref{t4:bound} gives $|YJf|\le C(L+Y/R)$. Together these imply
+\begin{equation}\label{t4:return}
+ \sup_{\ell>0,\,s\le T-\epsilon_0,\,0\le p\le1}
+ \frac{|YJf(s,p)-L\gamma_s\bar f(s)|}{L+Y}\longrightarrow0 .
+\end{equation}
+
+Set $\theta=Y/(L+Y)$. If $f$ vanishes in a fixed final time interval,
+so does $Jf$. Multiplying \eqref{t4:renewal} by $Y$ and using
+\eqref{t4:flux}, \eqref{t4:window} and \eqref{t4:return} gives
+\begin{equation}\label{t4:weak}
+ \int\big[\theta f+(1-\theta)\gamma_s\bar f\big]\,\mathrm d\Lambda
+ =2\int_0^T\gamma_s\bar f(s)\,\mathrm d s+o(1).
+\end{equation}
+For a continuous $v$ vanishing on the same final interval take
+$f(s,p)=v(s)/[\theta+(1-\theta)\gamma_s]$ and set $f=0$ on that
+interval. On the support of $v$ the denominator is at least
+$\min(1,\gamma_s)$, bounded away from zero. These tests form a compact
+family as $\theta$ varies in $[0,1]$, even for $v$ in a compact family
+with the same cutoff. It follows that
+\[
+ (L+Y)\int v\,\mathrm d G_{R,\ell}
+ =\int_0^T v(s)\frac{2\gamma_s(L+Y)}{Y+L\gamma_s}\,\mathrm d s+o(1).
+\]
+The density on the right is bounded by $2\max(1,\|\gamma\|_\infty)$.
+For $s<T$ it equals $2(L+Y)/(L+q(s))$, since $q(s)=Y/\gamma_s$.
+
+For fixed $w\in C[0,T]$ approximate $w\mathbf 1_{[0,t]}$ by multiplying
+$w$ by two continuous cutoffs. The first is one up to $t$ and falls
+linearly to zero on $[t,t+\varepsilon]$, the second on
+$[T-2\varepsilon,T-\varepsilon]$. Each remains zero thereafter and is
+restricted to $[0,T]$. For fixed $\varepsilon$ these weights form a
+compact family parametrised by $t$. By \eqref{t4:window} and the
+density bound, removing the cutoffs on both sides costs at most
+$C\|w\|_\infty(\varepsilon+\ln L/L)$ uniformly in $\ell,t$. Letting
+$R\to\infty$ and then $\varepsilon\downarrow0$ proves
+\eqref{eq:transition}, including signed weights.
+
+Finally, if $Y/L\to\rho\in(0,\infty]$, then $\theta\to\theta_*>0$.
+Apply \eqref{t4:weak} to $f-\bar f$ with a final cutoff and then remove
+it by \eqref{t4:window}. This gives $\int(f-\bar f)\,\mathrm d\Lambda\to0$.
+Combining with the time marginal yields the weak limit
+\[
+ \Lambda\ \longrightarrow\
+ \frac{2\gamma_s}{\theta_*+(1-\theta_*)\gamma_s}\,\mathrm d s\,\mathrm d p .
+\]
+Its total mass is positive. Normalisation therefore gives a uniform
+mark independent of time conditional on exit in the limit, and equal
+limiting shares for the energy weights $(u-d)p$ and $(u-d)(1-p)$.
+For $\rho=0$ the coefficient of the centred test tends to zero, so
+this argument determines only the time marginal.

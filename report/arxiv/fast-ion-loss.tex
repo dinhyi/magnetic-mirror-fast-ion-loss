@@ -1,0 +1,88 @@
+% Independent preprint. No publisher class or shell escape required.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor,fancyhdr}
+\definecolor{linkink}{RGB}{13,70,99}
+\usepackage[bookmarksnumbered,hypertexnames=false,colorlinks,
+ linkcolor=linkink,citecolor=linkink,urlcolor=linkink]{hyperref}
+\hypersetup{
+ pdftitle={Fast-ion escape from magnetic mirrors with a finite potential barrier},
+ pdfsubject={First passage, energy loss and gains from increasing the mirror ratio},
+ pdfkeywords={magnetic mirrors, slowing down, loss cone, first passage, Volterra equation}}
+\usepackage{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Fast-ion escape from magnetic mirrors}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\bibsep}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.4em}
+\renewcommand{\floatpagefraction}{.8}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\upi}{\pi}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\vin}{\mathrm{in}}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\datarepo}{https://github.com/dinhyi/magnetic-mirror-fast-ion-loss/tree/98bef11e9c8a31bb0f8113e959f59b709dfa944b}
+\newcommand{\datablob}{https://github.com/dinhyi/magnetic-mirror-fast-ion-loss/blob/98bef11e9c8a31bb0f8113e959f59b709dfa944b}
+\newcommand{\sourcefile}[2]{\href{\datablob/#1}{\texttt{#2}}}
+
+\title{\bfseries Fast-ion escape from magnetic mirrors\\
+       with a finite potential barrier}
+% Author names, affiliations and declarations await confirmation.
+\author{}
+\date{\vspace{-1.8em}\small Preprint draft for scientific review \enspace$\cdot$\enspace 25 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A fast ion can enter a loss cone and scatter back out before reaching a
+mirror throat. How does this delay affect the energy retained when the
+mirror ratio $R$ is increased? We consider a spatially uniform,
+isotropic population slowing down in a square magnetic well with a
+finite potential barrier. At large $R$, counting first entry gives an
+escaping kinetic energy proportional to $1/\ln R$. Requiring passage
+through an end gives a $1/R$ law at fixed end separation. We express
+the second coefficient through pairs of crossings and prove a leading
+law uniform in the separation and the observation time. In the
+transition regime a scalar Volterra equation retains the return
+history and gives a higher-order bound on the cumulative probability
+of escape. We construct a sequence of mirrors for which first entry
+predicts both losses with vanishing relative error yet underestimates
+the gain from doubling $R$ by an unbounded factor. In a 10 m deuterium--tritium
+example, increasing $R$ from 50 to 100 reduces the escaping energy by
+1.1703 percentage points of the total birth energy, within sampling
+error of the first-entry prediction. At $R=39.4$, requiring passage
+reduces the estimate from 5.0085\% to 4.9925\%. The change reverses
+the decision at a 5\% limit at all three resolutions tested.
+\end{abstract}
+
+\input{physics}
+\input{transition}
+\input{applications}
+\input{statements}
+
+\clearpage
+\appendix
+\numberwithin{equation}{section}
+\input{proof1}
+\input{proof2}
+\input{proof3}
+\input{gains}
+\input{corollary}
+
+\clearpage
+\pdfbookmark[1]{References}{references}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,357 @@
+\section{Introduction}
+
+A fusion alpha particle that leaves a mirror at birth deposits almost
+none of its energy. One that slows from 3.5 to 0.5 MeV in the central
+region before leaving has transferred 3 MeV to the plasma. Both count
+as one lost particle.
+Even the energy at first entry into the loss cone can differ from
+the energy at escape. An ion may enter the cone just after reflection,
+with almost a full mirror length still to travel. It can scatter out
+of the cone before it reaches the opposite end.
+
+The consequences depend on how the loss estimate is used. Doubling
+the mirror ratio calls for the difference of two predicted losses.
+A common error cancels in that difference. In contrast, deciding
+whether a device meets a prescribed limit on escaping energy depends
+on the error at a single ratio. We investigate both questions for
+ions born uniformly in a mirror with a finite potential barrier.
+
+\paragraph{Loss during slowing down.}
+\citet{santarius} separated particle loss and alpha energy deposition
+in tandem mirrors. \citet{egedal} studied confinement of an injected
+beam in a spatially varying field. For fusion alphas, \citet{mesa}
+obtained a loss spectrum by imposing an absorbing angular boundary
+that moves as the ions slow. \citet{li} examined the geometrical
+drift in pitch-angle scattering and the effects of speed diffusion.
+Here both loss calculations use the same spherical angular diffusion.
+We change the stopping rule, following each ion until the first time
+its position and direction jointly permit escape. This comparison
+isolates the energy deposited during the delay, including the
+contribution from ions that never make it out.
+
+\paragraph{What a mirror lifetime predicts.}
+The distinction between entering the cone and reaching an end has a
+long history in mirror boundary-layer theory \citep{baldwin}.
+The gas-dynamic confinement condition already contains a length
+proportional to a mean free path times $\ln R/R$, where $R$ is the
+mirror ratio \citep{kotelnikov}. For two thin mirrors,
+\citet[eqs.~(1)--(6)]{mk} checked the direction at the ends and
+estimated the decay time of a fixed-speed population after the initial
+transient. Simulations have also resolved individual flights and
+the dependence on injection angle \citep{eff}. Longitudinal losses
+at intermediate collisionality have been studied for a plasma with
+an ambipolar potential \citep{skovo}.
+
+These results suggest the leading crossover derived below. In
+\S\ref{sec:tests} we make this connection quantitative by freezing
+the cone at its instantaneous opening and using the reciprocal of
+the interpolated lifetime as a local escape rate. This prescription
+makes a testable prediction at the next order. At fixed end
+separation it gives a logarithmically growing coefficient of the
+$R^{-2}$ correction. Counting first passages of a uniform birth
+population over its finite slowing-down time gives a finite
+coefficient instead. The distinction matters even with exactly
+the same leading $R^{-1}$ term.
+
+\paragraph{Why return times matter.}
+A related problem occurs in stellar dynamics, where removal takes
+place at pericentre. A star can diffuse back out of the loss cone
+before the next passage. \citet[eqs.~(33)--(37)]{ck} solved a
+periodically cleared boundary layer. \citet[\S4.1]{vm} distinguished
+the change of direction over one period from the crossover in the
+total flux, which involves a logarithm of the cone size.
+\citet{broggi} compared different treatments of removal within
+the cone. We use the periodic problem to describe short flights
+near a pole. In a mirror, the actual times between passages depend
+on the very direction that determines whether the ion escapes.
+The particle can also turn back to the same end.
+
+\paragraph{Results.}
+We continue the free motion past the first successful crossing and
+count later opportunities on that trajectory.
+Theorem~\ref{thm:6} expresses the fixed-separation correction through
+pairs of crossings, including reversals. Theorem~\ref{thm:4} gives
+a cumulative law uniform over all positive separations.
+Proposition~\ref{prop:gain} shows why even two asymptotically accurate
+losses need not predict the gain from doubling $R$.
+Theorem~\ref{thm:12} controls the error of a scalar integral equation
+that retains the return history in the transition regime.
+We test the coefficients with simulated paths and compare the two
+energy decisions in the same deuterium--tritium (DT) example.
+
+\section{From birth to passage through an end}
+\subsection{The cone and the flight}\label{sec:flight}
+
+Consider a straight uniform central region of length $\ell$, bounded
+by two thin mirror regions. The field increases by a factor $R>1$
+and the potential energy of an ion increases by $\Phi$ at either throat.
+We neglect the transit time in the end regions and conserve energy and
+magnetic moment there. For kinetic energy $E$ in the central region
+and pitch-angle cosine $\xi=\cos\theta$, the parallel energy at the
+throat is $E-\Phi-RE(1-\xi^2)$. Let $E_0$ be the common birth energy,
+$u=E/E_0$ and $d=\Phi/E_0\in(0,1)$. Passage requires
+\begin{equation}\label{eq:cone}
+ R(1-\xi^2)<\zeta,\qquad \zeta=1-d/u .
+\end{equation}
+The two caps close at $E=\Phi$. At birth $|\xi|$ is uniform on $[0,1]$
+by isotropy, so the fraction born inside either cap is
+$1-\sqrt{1-(1-d)/R}$. These ions must still reach an end.
+
+For now let $\dd E/\dd t_{\rm ph}=-g(E)$ in physical time $t_{\rm ph}$.
+With angular scattering frequency $\nu(E)$ and speed $v(E)$, set
+\[
+ s(E)=\int_E^{E_0}\frac{\nu(E')}{g(E')}\,\dd E',\qquad
+ T=s(\Phi),\qquad \kappa(s)=\frac{\nu(E(s))}{v(E(s))}.
+\]
+Thus $s$ is dimensionless scattering time and $\kappa$ has units of inverse
+length. We fix the length unit and the slowing-down history when taking
+limits. We assume $0<T<\infty$, $u\in C^1[0,T]$ strictly decreasing
+from $1$ to $d$, $u'(T)<0$ and $\kappa\in C^1[0,T]$ strictly positive.
+These conditions hold for smooth positive $g$ and $\nu$ on $[\Phi,E_0]$.
+
+We model collisional deflection as isotropic rotational diffusion of
+the velocity direction $\vct n_s$. Its generator in physical time is
+$\nu(E)\Delta_{\mathbb S^2}$. Since $\dd s=\nu(E)\,\dd t_{\rm ph}$,
+the generator per unit $s$ is $\Delta_{\mathbb S^2}$. For a unit
+vector $\vct e$ along the field, set $\xi_s=\vct e\cdot\vct n_s$.
+On a function $f$ of $\xi=\cos\theta$ alone, the azimuthal derivative
+vanishes and $\partial_\theta=-\sin\theta\,\partial_\xi$. Hence
+\[
+ \mathcal L f
+ =\frac{1}{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta f)
+ =\partial_\xi\!\left[(1-\xi^2)\partial_\xi f\right]
+ =(1-\xi^2)f''-2\xi f'.
+\]
+Equivalently,
+$\dd\theta=\cot\theta\,\dd s+\sqrt{2}\,\dd W_s$, with $W$ a standard
+Brownian motion. This convention runs the spherical Brownian motion
+of \citet[\S2]{sphere} at twice their speed. Near a pole the drift is asymptotic to $1/\theta$.
+Angular distance then behaves locally like the radius of planar
+Brownian motion. This geometry controls the return to a narrow cap.
+
+Unfold specular reflections by continuing into successive copies of
+the central region. Its ends become sections of a line, spaced by $\ell$.
+Take $Z_0$ uniform on $[0,\ell)$, independent of both the initial direction
+and the subsequent scattering. In the unfolded coordinates put
+\begin{equation}\label{eq:model}
+ \begin{aligned}
+ Z_s&=Z_0+\int_0^s\frac{\xi_r}{\kappa(r)}\,\dd r,\\
+ \sigma&=\inf\{s<T: Z_s\in\ell\mathbb Z,\ R(1-\xi_s^2)<\zeta(s)\}.
+ \end{aligned}
+\end{equation}
+The physical axial position is
+$z_s=\ell-| (Z_s\bmod 2\ell)-\ell |$. Even sections represent the
+left end and odd sections the right. In the interval
+$k\ell<Z_s<(k+1)\ell$ the physical pitch cosine is $(-1)^k\xi_s$.
+At reflection the change of sign is absorbed by the next copy.
+The angular generator is invariant under $\xi\mapsto-\xi$, as is
+the cone test. Scattering can still reverse the unfolded velocity.
+
+A crossing satisfying \eqref{eq:cone} is called a qualifying crossing.
+Its first occurrence is the exit. For first entry, $\tau$, take the
+first contact $R(1-\xi_s^2)\le\zeta(s)$, irrespective of position,
+including $\tau=0$ for ions born in the cone. At a contact before $T$
+the angular noise is locally non-degenerate and the boundary is smooth.
+Brownian oscillations dominate its bounded local drift, so strict entry
+has the same infimum almost surely.
+We take the infimum of the empty set to be infinity. Pathwise,
+$\tau\le\sigma$. Figure~\ref{fig:path} illustrates the delay.
+
+For the trajectory in figure~\ref{fig:path}, first entry occurs
+between sections 2 and 3. On the way to section 3 the direction
+moves outside the cone. The ion therefore reflects there. When the
+ion reaches section 4 its direction lies inside the cone again.
+The energy carried through the throat is $E(\sigma)-\Phi$. Stopping
+the same path at first entry would overestimate this energy by
+$E(\tau)-E(\sigma)$. If the ion never reached an open end, the
+entire first-entry estimate would be an overestimate.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig1.pdf}
+\caption{One simulated direction and its unfolded position at $R=16$,
+$\ell=0.02$, $\kappa=1$, $d=0.01$ and $u=1-1.98s$.
+(\textit{a}) The shaded region satisfies the angular test.
+(\textit{b}) The vertical lines mark first entry, a reflection and
+first exit. The grey continuation shows a later opportunity at
+section 5 that would count the ion twice. The trajectory was selected
+to illustrate the mechanism.}
+\label{fig:path}
+\end{figure}
+
+\subsection{Energy accounting}\label{sec:account}
+
+Write $G_{R,\ell}(s)=\Pr(\sigma\le s)$ and $w(s)=u(s)-d$.
+Let $K_{R,\ell}$ denote the sum of parallel and perpendicular kinetic
+energies carried through the throats, divided by the birth energy of
+the entire cohort. Let $D_{R,\ell}$ be the fraction transferred to the
+background up to exit or cone closure. Since $w(T)=0$,
+\begin{equation}\label{eq:account}
+ \begin{aligned}
+ K_{R,\ell}&=\int_0^T w(s)\,\dd G_{R,\ell}(s)
+      =\int_0^T G_{R,\ell}(s)[-u'(s)]\,\dd s,\\
+ D_{R,\ell}&=1-d-K_{R,\ell}.
+ \end{aligned}
+\end{equation}
+Each escaping ion expends $\Phi$ against the barrier and each survivor
+retains $\Phi$ at closure. Together these contributions give $d$.
+Including the perpendicular energy is essential. At the first contact
+of an initially trapped ion with the cone boundary, the parallel energy
+in the throat calculation is zero.
+
+Let $K_R^{\vin}$ use $\tau$ in place of $\sigma$ and include the birth
+atom. Monotone slowing down implies
+$\epsilon_R=K_R^{\vin}-K_{R,\ell}\ge0$. Holding $\ell$ and $\Phi$ fixed,
+\begin{equation}\label{eq:gain}
+ D_{2R,\ell}-D_{R,\ell}
+ =K_{R,\ell}-K_{2R,\ell}
+ =K_R^{\vin}-K_{2R}^{\vin}-(\epsilon_R-\epsilon_{2R}).
+\end{equation}
+If the first-entry calculation meets a loss limit, the actual exit
+calculation also meets it. When the limit is exceeded, the size of
+$\epsilon_R$ matters. For a gain calculation only the difference of the
+two corrections enters.
+
+\section{Single exits and repeated crossings}
+\subsection{What is the cost of counting a second opportunity?}
+
+Keep following the unfolded trajectory irrespective of exit. Conditional
+on the angular path, $Z_s$ modulo $\ell$ remains uniform. With $m=|\xi|$
+and $b_s=\sqrt{1-\zeta(s)/R}$, the expected count of qualifying
+crossings during $\dd s$ is the axial flux
+\begin{equation}\label{eq:flux}
+ \frac{\dd s}{\ell\kappa(s)}\int_{b_s}^1 m\,\dd m
+     =\frac{A_s}{R}\,\dd s,\qquad A_s=\frac{\zeta(s)}{2\ell\kappa(s)} .
+\end{equation}
+Its integral may exceed unity. With exactly two opportunities at $s<t$,
+the excess energy is $w(t)$. With three, subtracting the last weight
+of every ordered pair subtracts the third weight twice. It must be
+added back once. This is the first step of crossing-count
+inclusion--exclusion \citep[eqs.~(4)--(7)]{rice}. Time ordering
+counts each set of crossings once. The issue here is to take the
+small-cap limit of the resulting pair density uniformly down to
+zero time lag.
+
+Let $p_\ell(s,t;\vct n,x;\vct n',x')$ denote the free transition
+density for direction and periodic position relative to
+$\dd\Omega'/(4\upi)\,\dd x'/\ell$. Define the polar average
+\[
+ \mathcal P_\ell(s,t)=\frac14\sum_{\epsilon,\epsilon'=\pm1}
+   p_\ell(s,t;\epsilon\vct e,0;\epsilon'\vct e,0).
+\]
+This includes a reversal followed by a return to the same end.
+
+\begin{theorem}[Fixed separation]\label{thm:6}
+Under the assumptions of \S\ref{sec:flight}, fix $\ell>0$. For any continuous
+weight $w$ on $[0,T]$, as $R\to\infty$,
+\begin{equation}\label{eq:second}
+ \begin{aligned}
+ \int_0^T w\,\dd G_{R,\ell}
+   &=\frac{C_\ell[w]}{R}-\frac{B_\ell[w]}{R^2}
+      +O_\ell(\|w\|_\infty R^{-3}),\\
+ C_\ell[w]&=\int_0^T w(s)A_s\,\dd s,\\
+ B_\ell[w]&=\int_{0<s<t<T}w(t)A_s A_t\,\mathcal P_\ell(s,t)\,\dd s\,\dd t.
+ \end{aligned}
+\end{equation}
+For non-negative $w$ not identically zero, $B_\ell[w]>0$.
+The same remainder bound holds with all integrals cut off at any
+common time in $[0,T]$.
+\end{theorem}
+
+For $w=1$ the result gives the particle fraction. Replacing
+$\mathcal P_\ell$ by one would already give a subtraction
+$C_\ell[1]^2/2$ for independent crossings. The additional part
+depends on $\mathcal P_\ell-1$ and measures correlations. Below,
+omitted brackets denote $w=u-d$.
+At short time differences the particle cannot reach the next section
+and can return to its starting section only by turning through a large
+angle. Appendix~\ref{app:6} proves a density estimate with angular
+derivatives. This controls the error in replacing two cap averages by
+polar values. Both this error and the three-crossing term are
+$O_\ell(R^{-3})$. The constants can grow as $\ell$ decreases.
+
+\subsection{When does doubling the mirror ratio halve the remaining loss?}
+
+At fixed separation \eqref{eq:second} gives
+\[
+ K_{R,\ell}-K_{2R,\ell}
+ =\frac{C_\ell}{2R}-\frac{3B_\ell}{4R^2}+O_\ell(R^{-3}).
+\]
+The gain approaches half of the remaining loss. In the first-entry
+limit, set $L=\ln R$ and $A=2\int_0^T w(s)\,\dd s$. We obtain instead
+\begin{equation}\label{eq:instant}
+ K_R^{\vin}\sim\frac{A}{L},\qquad
+ K_R^{\vin}-K_{2R}^{\vin}\sim\frac{A\ln 2}{L^2}.
+\end{equation}
+The fraction saved tends to zero. The two leading losses cancel at
+order $1/L$, so the second assertion requires an additional term in
+the entry law (appendix~\ref{app:gains}).
+
+During one nearly field-aligned flight the mean square angular change
+is approximately $4\kappa\ell$. The squared cone half-angle is
+approximately $\zeta/R$. Their ratio
+\[
+ q(s)=\frac{4R\ell\kappa(s)}{\zeta(s)}
+\]
+measures scattering in one flight. A particle outside the cone can
+return. Near a pole the return probability on the $n$th flight decays
+as $1/n$ over a range of $n$. The sum introduces a logarithm. For the
+entire history it is $q/L$ that controls the transition.
+
+\begin{theorem}[Uniform first-exit law]\label{thm:4}
+Under the assumptions of \S\ref{sec:flight}, for each fixed $w\in C[0,T]$,
+\begin{equation}\label{eq:transition}
+ \int_0^t w\,\dd G_{R,\ell}=
+ \int_0^t \frac{2w(s)}{L+q(s)}\,\dd s
+ +o\!\left(\frac{1}{L+R\ell}\right).
+\end{equation}
+After multiplication by $L+R\ell$, the absolute error tends to zero
+uniformly in $\ell>0$ and $0\le t\le T$ as $R\to\infty$.
+\end{theorem}
+
+At closure use $1/q(T)=0$. The bound is for cumulative quantities,
+including signed weights. It cannot be differentiated to estimate a
+spectrum pointwise. Appendix~\ref{app:4} proves the claim directly from
+the first crossing. Fixed $\ell$ recovers the leading term of
+\eqref{eq:second}, whereas $R\ell/L\to0$ recovers the first loss in
+\eqref{eq:instant}.
+
+\subsection{Accurate losses can give an inaccurate gain}\label{sec:counterexample}
+
+\begin{proposition}[Gain from doubling the mirror ratio]\label{prop:gain}
+Under the assumptions of \S\ref{sec:flight}, there are sequences
+$R_n\to\infty$ and $\ell_n>0$ with $R_n\ell_n/\ln R_n\to0$ such that
+\[
+ \frac{K_{r,\ell_n}}{K_r^{\vin}}\longrightarrow1
+ \quad(r=R_n,\,2R_n),\qquad
+ \frac{K_{R_n,\ell_n}-K_{2R_n,\ell_n}}
+      {K_{R_n}^{\vin}-K_{2R_n}^{\vin}}\longrightarrow\infty .
+\]
+\end{proposition}
+
+\begin{proof}
+Fix an integer $n>0$ and put $\ell=L/(nR)$.
+Within each pair, keep this same separation when raising $R$ to $2R$.
+The value of $q$ doubles while $L$ increases by $\ln 2$. Thus
+\eqref{eq:transition} gives
+\[
+ \lim_{R\to\infty}L(K_{R,\ell}-K_{2R,\ell})
+ =\int_0^T 2w\zeta\left(
+    \frac{1}{\zeta+4\kappa/n}-\frac{1}{\zeta+8\kappa/n}\right)\dd s>0 .
+\]
+For each $n$ choose $R_n$ sufficiently large, in increasing order,
+so that with $L_n=\ln R_n$ and $\ell_n=L_n/(nR_n)$,
+\[
+ L_n\ge n^2,\qquad
+ L_n^2(K_{R_n,\ell_n}-K_{2R_n,\ell_n})\ge n .
+\]
+Now $R_n\ell_n/L_n=1/n\to0$. Both losses are asymptotic to $A/L_n$,
+yet the first-entry gain multiplied by $L_n^2$ tends to $A\ln 2$.
+The actual gain tends to zero. Its ratio to the prediction diverges.
+\end{proof}
+
+The stronger condition $R\ell\to0$ suffices to retain the gain
+coefficient in \eqref{eq:instant}. Appendix~\ref{app:gains} proves
+$\epsilon_R=o(L^{-2})$ in that case. In the construction above,
+$R_n\ell_n\ge n$. The argument does not settle the case where $R\ell$
+tends to a positive constant.

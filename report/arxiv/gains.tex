@@ -1,0 +1,213 @@
+\section{Entry losses and the short-flight gain}\label{app:gains}
+
+This appendix supplies the extra order in \eqref{eq:instant} and
+controls the error in using it for a short but non-zero flight.
+The estimate for Theorem~\ref{thm:4} alone would not suffice for the difference.
+
+\subsection{Two terms for first entry}
+
+Use $H_0$, $F_0$ and $S_0$ from \eqref{t4:stopping} with starting time
+zero. In particular, $F_0$ counts only ions trapped at birth. Write
+$H_h^*(m)=\mathbb E_m H_0(|\xi_h|)$ for free angular diffusion,
+$k(h)=H_h^*(1)-2h$, $b_s=\sqrt{1-\zeta(s)/R}$,
+$j(s)=-\ln\zeta(s)$ and $Y=LF_0$. At a time $s<T$, decompose the
+free $H_0$ moment from the initially trapped population at first entry.
+The surviving moment is
+\[
+ \int_0^{b_0} H_s^*(m)\,\dd m-
+ \int_0^s H_{s-v}^*(b_v)\,\dd F_0(v).
+\]
+One can first truncate $H_0$ and use monotone convergence. Insert this
+identity in \eqref{t4:stopping}, use stationarity and integrate
+$\int_0^s F_0(v)\,\dd v$ by parts. This gives
+\begin{equation}\label{g:decomp}
+ \begin{aligned}
+ Y(s)&=2s+A_R(s)+L^{-1}\int_0^s
+ [H_{s-v}^*(b_v)-2(s-v)-j(v)]\,\dd Y(v),\\
+ A_R(s)&=2(b_0-1)s+\int_{b_0}^1[H_s^*(m)-H_0(m)]\,\dd m .
+ \end{aligned}
+\end{equation}
+The initial cap evolves freely to a density at most one with unchanged
+mass. Its $H_0$ moment is maximal at the original arrangement, so
+$\|A_R\|_\infty=O(L/R)$.
+
+For an increment $p=F_0(t+h)-F_0(t)$ fill $[0,b_t]$ to density one
+at $t$. This only increases the subsequent entry mass. With $b=b_t$
+the rearrangement in appendix~\ref{app:4} gives
+\[
+ 2bh\ge\int_0^p\ln\!\left(1+\frac{2bz-z^2}{1-b^2}\right)\dd z
+ \ge p[L+\ln(bp)-1].
+\]
+The integrand is also $H_0(b)-H_0(b-z)\ge bz$, hence $p\le2\sqrt h$.
+For $p\ge R^{-1/2}$ the logarithmic bound gives $Lp\le6h$ at large $R$.
+Otherwise $p\le\sqrt2 R^{-1/4}h^{1/4}$. Thus $Y$ is uniformly bounded
+in $C^{1/4}[0,T]$.
+
+For every positive even $j_0$, integration of the Legendre equation
+twice gives $j_0(j_0+1)\int_0^1 H_0 P_{j_0}\,\dd m=2$,
+using $(1-m^2)H_0'=2m$. Thus
+\[
+ H_h^*(m)=\int_0^1 H_0(z)\,\dd z+
+ \sum_{j_0=2,4,\ldots}
+ \frac{2(2j_0+1)}{j_0(j_0+1)}
+ \ee^{-j_0(j_0+1)h}P_{j_0}(m).
+\]
+Bounds $|P_{j_0}|\le1$ and $\|P_{j_0}'\|_\infty\le j_0^2$ yield
+$H_h^*\le C(1+|\ln h|)$, $|H_h^*(b_v)-H_h^*(1)|\le C/(Rh)$
+and $|k'(h)|\le C/h$. In addition $j(v)\le C+|\ln(T-v)|$
+by $u'(T)<0$. On $0<s-v\le\eta$ sum the increment bound for $Y$
+on dyadic shells. The integral of either logarithmic singularity
+against $\dd Y$ is at most $C\eta^{1/4}(1+|\ln\eta|)$ uniformly up
+to $T$. This extends \eqref{g:decomp} to closure by a left limit.
+
+For $f(0)=0$, extend $f$ by zero at negative times and put
+\[
+ \begin{aligned}
+ (\mathcal Q f)(s)={}&[k(T)-j(0)]f(s)
+     +\int_0^T[-k'(h)][f(s)-f(s-h)]\,\dd h\\
+ &-\int_0^s[f(s)-f(v)]\,\dd j(v).
+ \end{aligned}
+\]
+For $Y$ this is $\int_0^s[k(s-v)-j(v)]\,\dd Y(v)$ by Fubini.
+For $0<\beta<\alpha<1$, $\mathcal Q:C^\alpha_0\to C^\beta_0$
+is bounded, where the subscript means vanishing at the origin.
+Indeed, for an increment of size $r$ the first integrand's difference
+of brackets is bounded by $2[f]_\alpha\min(h^\alpha,r^\alpha)$.
+For the $j$ terms the increment between $s-r$ and $s$ is bounded
+by $[f]_\alpha$ times
+\[
+ j(s-r)r^\alpha+\int_{s-r}^s(s-v)^\alpha\,\dd j(v).
+\]
+Since $j'(v)\le C/(T-v)$, both estimates give at most
+$C\|f\|_{C^\alpha}r^\alpha(1+|\ln r|)$.
+
+With $U(s)=2s$, set $Z=Y-U-L^{-1}\mathcal QY$. Separate
+$h=s-v$ at $\eta=R^{-1/2}$ and apply the preceding bounds to
+\eqref{g:decomp}. Then
+\[
+ \|Z\|_\infty\le C\left[\frac LR+
+ \frac{\eta^{1/4}(1+|\ln\eta|)}L+\frac{1}{LR\eta}\right]=O(R^{-1/8}).
+\]
+Its $C^{1/8}$ norm is bounded, so interpolation gives
+$\|Z\|_{C^{1/16}}=O(R^{-1/16})$. Inserting the identity for $Y$ once
+in its own right-hand side leaves the bounded remainder
+$L^{-2}\mathcal Q^2Y+Z+L^{-1}\mathcal QZ=O(L^{-2})$.
+Consequently
+\[
+ F_0(s)=\frac{2s}{L}+\frac{2}{L^2}\int_0^s[k(v)-j(v)]\,\dd v
+       +O(L^{-3})
+\]
+uniformly. Integration by parts with $w=u-d$ preserves this order,
+and the birth atom is $O(1/R)$. The second coefficient does not
+depend on $R$. Subtraction at $L$ and $L+\ln 2$ proves
+\eqref{eq:instant}.
+
+\subsection{Time spent near the shrinking cone while still confined}
+
+Let $\beta=R\ell\to0$, $c(s)=-u'(s)$ and
+$D_0(s)=\Pr(\tau\le s<\sigma)$. The energy correction is
+$\epsilon_R=\int_0^T c D_0\,\dd s$. Define
+\[
+ y_s=\frac{R(1-\xi_s^2)}{\zeta(s)+\beta},\qquad
+ I=\int_0^T\frac{\zeta(s)}{\zeta(s)+\beta}
+           \Pr(y_s\le1,\ \sigma>s)\,\dd s .
+\]
+Put $h_\ell=4\kappa_{\max}\ell$. For $T-s\ge C_0\ell$ we claim
+that, on $\{\sigma>s,\,y_s\le1\}$,
+\begin{equation}\label{g:chance}
+ \Pr(s<\sigma\le s+h_\ell\mid\mathcal F_s)
+ \ge c_1\frac{\zeta(s)}{\zeta(s)+\beta}.
+\end{equation}
+Here $\mathcal F_s$ contains the full history. The survival condition
+is essential, since a free path near a pole may already have crossed.
+Measure angles from the current forward pole and consider the second
+section ahead, at distance $r_0\in[\ell,2\ell]$. On the first
+unidirectional segment of appendix~\ref{app:4}, travel takes between
+$\kappa_{\min}\ell$ and $h_\ell$. Since $\zeta(s)\ge c_*(T-s)$
+and $\zeta$ is Lipschitz, a fixed sufficiently large $C_0$ keeps
+$\zeta$ above $\zeta(s)/2$ throughout.
+
+Fix a large $B$. If $\zeta=\zeta(s)\le B\beta$, the initial
+$X_0=1-|\xi_s|$ satisfies $X_0\le(B+1)\ell$. Use
+\eqref{t4:laplace} with $\epsilon=\alpha_0\zeta/R\le\ell$,
+$0<\alpha_0\le1/B$. The main term is at least
+\[
+ \frac{\exp[-(B+1)/(2\kappa_{\min})]}{1+4\kappa_{\max}}
+ \frac{\epsilon}{\ell}.
+\]
+The remainder is $O(\epsilon)$. Thus the exponential moment is at
+least $c_B\epsilon/\ell$, whereas at $2\epsilon$ it is at most
+$C_B\epsilon/\ell$, independently of $\alpha_0$. On
+$X_{\rm hit}>\zeta/(4R)$ the first exponential is bounded by the
+second times $\ee^{-1/(8\alpha_0)}$. Choose $\alpha_0$ sufficiently
+small and subtract this tail. The remaining probability is at least
+a constant times $\zeta/\beta$ and the crossing qualifies.
+
+For $\zeta>B\beta$ use the largest admissible initial angle
+$\theta_+=\arcsin\sqrt{(\zeta+\beta)/R}$. Then $\theta_+\ge\sqrt{B\ell}$.
+Throughout the window the cap edge $\theta_b$ satisfies
+\[
+ 0\le\theta_+-\theta_b(s+h)
+ \le C\frac{\ell+h/R}{\sqrt{B\ell}}\le C'\sqrt{\ell/B}.
+\]
+Use the same Brownian driver for smaller angles. They cannot cross
+the comparison path by local pathwise uniqueness. From an interior
+point a pole is inaccessible, since stopping $H_0$ at height $n$
+bounds the probability of reaching it by $(H_0(m_0)+2T)/n$.
+At fixed $s$ the free direction has no polar atom. The event
+\[
+ \sup_{0\le t\le4\kappa_{\max}}
+ \left|-\sqrt2\,\frac{W_{s+\ell t}-W_s}{\sqrt\ell}-t\right|
+ <\kappa_{\min}/4
+\]
+has a fixed positive probability by Brownian scaling and full support.
+Stop first on leaving $[\theta_+/2,\upi/3]$. Before this stop the noise
+is bounded by $C\sqrt\ell$ and the non-negative accumulated drift by
+$C\sqrt{\ell/B}$. Taking $B$ large and then $R$ large prevents either
+endpoint from being reached. For $t\ge\kappa_{\min}$ the noise term
+is at most $-3\kappa_{\min}\sqrt\ell/4$, exceeding the drift and cap
+gap in magnitude. Hence every possible arrival at the second section
+qualifies. An earlier qualifying crossing only advances exit. This
+proves \eqref{g:chance}.
+
+Integrate the conditional bound with the survival indicator. Each first
+exit is counted for at most $h_\ell$ preceding time. In the last
+$C_0\ell$ use the free bound $\Pr(y_s\le1)\le(\zeta(s)+\beta)/R$.
+After multiplication by the weight this contributes $O(\ell^2/R)$.
+Thus by \eqref{t4:window},
+\begin{equation}\label{g:time}
+ I\le C\ell\Pr(\sigma<T)+C\ell^2/R\le C'\ell/L .
+\end{equation}
+
+\subsection{Energy lost during the delay}
+
+For $0<\delta<1/2$ let $\chi$ increase smoothly from zero at $1-\delta$
+to one at 1, constant outside, with $0\le\chi'\le C/\delta$.
+Choose $h(1)=0$, $h'(y)=-\chi(y)/y$, and $V=h(y_s)$.
+For $y_s\ge1$, $V=H_0-L+\ln(\zeta+\beta)$, while
+$0\le V\le C\delta$ for $y_s\le1$. Direct differentiation gives
+\[
+ \mathcal LV=2\chi(y_s)-\frac{4R\xi_s^2}{\zeta+\beta}\chi'(y_s),
+ \qquad
+ w\partial_s V=-c(1-\zeta)\frac{\zeta}{\zeta+\beta}\chi(y_s).
+\]
+Consequently $-cV\ge c(L-H_0-C)$, $w\partial_s V\ge-c$, and
+$w\mathcal LV\ge-(CR/\delta)\zeta\,\mathbf1_{\{y_s\le1\}}/(\zeta+\beta)$.
+Apply the stopped formula to $wV$ from $\tau\wedge T$ to
+$\sigma\wedge T$. At either hit $y_s\le1$ and $w(T)=0$.
+The endpoint expectations are $O(\delta/L)$ by the entry bound.
+The unnormalised $H_0$ moment on an event of probability $D_0$
+is at most $D_0(1-\ln D_0)$ by rearrangement under the free law.
+Jensen's inequality for $c\,\dd s/(1-d)$ gives
+$\int cD_0\ln D_0\,\dd s\ge\epsilon_R\ln(\epsilon_R/(1-d))$.
+Combining these bounds yields
+\[
+ (L-C+\ln\epsilon_R)\epsilon_R\le C\delta/L+CRI/\delta .
+\]
+If $\epsilon_R>R^{-1/2}$ the parenthesis is at least $L/2-C$.
+By \eqref{g:time}, taking $\delta=\sqrt\beta$ gives in both cases
+\[
+ 0\le\epsilon_R\le R^{-1/2}+C\sqrt{R\ell}/L^2=o(L^{-2}).
+\]
+Apply the same bound at $2R$ with unchanged $\ell$ to obtain the
+stated sufficient condition for the gain.
