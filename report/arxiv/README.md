@@ -2,7 +2,9 @@
 
 [阅读英文 PDF](fast-ion-loss.pdf) · [独立 LaTeX 源码包](fast-ion-loss-source.zip) · [主文件](fast-ion-loss.tex) · [参考文献库](references.bib) · [JPP 版](../jpp/README.md)
 
-这是供作者核读的独立英文预印本，尚未提交 arXiv 或期刊。正文、附录、图表、参考文献都在同一份 PDF 内。作者姓名、单位和联系方式留待作者确认。第 13 页说明了生成式 AI 参与推导、计算、查阅文献、写作和制图的范围。公开提交前还要由署名作者复核全文、确认署名和声明，并选择分发许可。
+**Qiu Rui** · 中国科学技术大学核科学技术学院 · [apollonius@mail.ustc.edu.cn](mailto:apollonius@mail.ustc.edu.cn)
+
+这份独立英文预印本已由作者确认署名、单位、联系方式以及主要结论和证明，尚未提交 arXiv 或期刊。正文、附录、图表和参考文献都在同一份 PDF 内。第 13 页说明了生成式 AI 参与推导、计算、查阅文献、写作和制图的范围。
 
 ## 阅读顺序
 
@@ -81,4 +83,4 @@ python code/checks/check_release.py
 
 ## 公开前的记录
 
-本版本地测试覆盖源文件、编译结果和已有数据，未通过 arXiv 服务端编译或审核。若决定发布，建议主分类为 `physics.plasm-ph`。更新作者信息和声明后重新构建，按当时的 [TeX 文件说明](https://info.arxiv.org/help/submit_tex.html)、[提交指南](https://info.arxiv.org/help/submit.html)和[审核说明](https://info.arxiv.org/help/moderation/index.html)核对元数据与最终预览。
+本版本地测试覆盖源文件、编译结果和已有数据。尚未在 arXiv 服务端编译或提交审核。若决定发布，建议主分类为 `physics.plasm-ph`。提交前由作者选择分发许可，按当时的 [TeX 文件说明](https://info.arxiv.org/help/submit_tex.html)、[提交指南](https://info.arxiv.org/help/submit.html)和[审核说明](https://info.arxiv.org/help/moderation/index.html)核对元数据与最终预览。
